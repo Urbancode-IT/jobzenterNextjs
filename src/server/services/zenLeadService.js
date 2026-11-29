@@ -185,7 +185,9 @@ export async function submitZenLead(body) {
   const rawCourseId = clean(body.course_id);
   const mode = clean(body.mode);
   const rawMessage = clean(body.message);
-  const leadSource = clean(body.source || body.leadSource || body.lead_source || "Course Brochure");
+  const specificSource = clean(body.source || body.leadSource || body.lead_source);
+  // CRM Source field must ALWAYS be "Website" for all Jobzenter website leads
+  const crmSource = "Website";
 
   if (!name || !mobile_number) {
     const err = new Error("Name and mobile number are required.");
@@ -201,11 +203,11 @@ export async function submitZenLead(body) {
 
   const resolved = await resolveZenCourse(rawCourse, rawCourseId, API_KEY);
   
-  // Format message: include Source and Topic if fallback used
+  // Format message: include specific form context if not generic website
   let message = rawMessage;
   const tags = [];
-  if (leadSource && !rawMessage.toLowerCase().includes(leadSource.toLowerCase())) {
-    tags.push(`[Source: ${leadSource}]`);
+  if (specificSource && !/^website$/i.test(specificSource) && !rawMessage.toLowerCase().includes(specificSource.toLowerCase())) {
+    tags.push(`[Form: ${specificSource}]`);
   }
   if (resolved.fallbackTopic) {
     tags.push(`[Topic: ${resolved.fallbackTopic}]`);
@@ -222,7 +224,8 @@ export async function submitZenLead(body) {
     ...(resolved.course && { course: resolved.course }),
     ...(resolved.course_id && { course_id: resolved.course_id }),
     ...(mode && { mode }),
-    ...(leadSource && { source: leadSource, lead_source: leadSource }),
+    source: crmSource,
+    lead_source: crmSource,
     ...(message && { message }),
   };
 
@@ -238,6 +241,8 @@ export async function submitZenLead(body) {
       ...payload,
       course: FALLBACK_OTHER_COURSE.name,
       course_id: FALLBACK_OTHER_COURSE.id,
+      source: crmSource,
+      lead_source: crmSource,
       message: `[Topic: ${rawCourse || rawCourseId}]${message ? ` ${message}` : ""}`,
     };
     ({ res, data } = await postToZen(API_KEY, retryPayload));

@@ -62,7 +62,7 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
         sectionName: "brochure-modal",
         formName: "brochure-form",
         buttonName: "Get Brochure",
-        leadSource: "Course Brochure",
+        leadSource: "Website",
       });
       const res = await fetch("/api/brochure", {
         method: "POST",
@@ -76,8 +76,8 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
           mode: formData.mode,
           message: formData.message || `Brochure request for: ${formData.course}`,
           idempotencyKey: createIdempotencyKey(),
-          leadSource: "Course Brochure",
-          source: "Course Brochure",
+          leadSource: "Website",
+          source: "Website",
           ...leadMeta,
         }),
       });

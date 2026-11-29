@@ -14,7 +14,7 @@ export function getLeadPageMeta({
       sectionName: sectionName || null,
       formName: formName || null,
       buttonName: buttonName || null,
-      leadSource: leadSource || "website",
+      leadSource: leadSource || "Website",
       campaign: campaign || null,
     };
   }
@@ -31,7 +31,7 @@ export function getLeadPageMeta({
     sectionName: sectionName || null,
     formName: formName || null,
     buttonName: buttonName || null,
-    leadSource: leadSource || "website",
+    leadSource: leadSource || "Website",
     campaign: utmCampaign,
   };
 }

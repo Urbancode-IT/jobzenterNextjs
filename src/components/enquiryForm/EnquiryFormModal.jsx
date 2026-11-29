@@ -1,15 +1,13 @@
 'use client';
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { sendForm } from '../../lib/emailjsClient';
 import { findExternalCourse, formatEnrollmentError } from '../../lib/externalCourseAliases';
+import { createIdempotencyKey, getLeadPageMeta } from '../../lib/leads/leadMeta';
 import "./EnquiryForm.css";
 
 const EXTRA_COURSE_OPTIONS = ["Help me choose my course", "Other"];
 
 const EnquiryFormModal = ({ isOpen, onClose, courseName }) => {
-  const formRef = useRef(null);
-
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -194,6 +192,13 @@ const EnquiryFormModal = ({ isOpen, onClose, courseName }) => {
         (typeof matchedCourse === "string" ? matchedCourse : "") ||
         formData.course;
 
+      const leadMeta = getLeadPageMeta({
+        sectionName: courseName ? "course-enquiry" : "enquiry-modal",
+        formName: "enquiry-form",
+        buttonName: "Submit Enquiry",
+        leadSource: "Website",
+      });
+
       const res = await fetch("/api/external-enrollment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -207,18 +212,16 @@ const EnquiryFormModal = ({ isOpen, onClose, courseName }) => {
           course_id: courseId || undefined,
           mode: formData.mode,
           message: formData.message.trim(),
+          idempotencyKey: createIdempotencyKey(),
+          source: "Website",
+          leadSource: "Website",
+          ...leadMeta,
         }),
       });
 
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) {
         throw new Error(data.error || "Failed to submit enquiry");
-      }
-
-      try {
-        await sendForm(formRef.current);
-      } catch {
-        // Enrollment API already saved the lead.
       }
 
       setStatus({
@@ -272,10 +275,7 @@ const EnquiryFormModal = ({ isOpen, onClose, courseName }) => {
               <button className="close-btn" onClick={onClose}>×</button>
             </div>
 
-            <form ref={formRef} onSubmit={handleSubmit} className="container">
-              {/* include hidden template fields required by EmailJS template */}
-              <input type="hidden" name="via" value="Course page Enquiry" />
-
+            <form onSubmit={handleSubmit} className="container">
               <div className="row g-3">
                 {/* Inputs */}
                 <div className="col-md-6">
@@ -413,7 +413,7 @@ const EnquiryFormModal = ({ isOpen, onClose, courseName }) => {
                   <button
                     type="submit"
                     className="btn btn-success px-5 py-2 rounded-pill submit-btn"
-                    disabled={loading || coursesLoading}
+                    disabled={loading}
                   >
                     {loading ? (
                       <span className="spinner-border spinner-border-sm me-2"></span>

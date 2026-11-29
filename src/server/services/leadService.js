@@ -90,7 +90,7 @@ function validateLeadInput(body) {
     email,
     phone,
     course,
-    leadSource: clean(body.leadSource || body.lead_source || body.source) || "website",
+    leadSource: clean(body.leadSource || body.lead_source || body.source) || "Website",
     pageUrl: clean(body.pageUrl || body.page_url) || null,
     sectionName: clean(body.sectionName || body.section_name) || null,
     formName: clean(body.formName || body.form_name) || "unknown-form",
@@ -185,9 +185,9 @@ export async function syncLeadToZen(lead) {
       course_id: lead.course_id || undefined,
       mode: lead.mode || undefined,
       message: lead.message || undefined,
-      source: lead.lead_source || "website",
-      leadSource: lead.lead_source || "website",
-      lead_source: lead.lead_source || "website",
+      source: "Website",
+      leadSource: "Website",
+      lead_source: "Website",
     });
     return await updateZenResult(lead.id, {
       zenLeadId: result.lead_id,
@@ -311,9 +311,9 @@ export async function captureLead(rawBody, { syncZen = true } = {}) {
         course_id: syntheticLead.course_id || undefined,
         mode: syntheticLead.mode || undefined,
         message: syntheticLead.message || undefined,
-        source: syntheticLead.lead_source || "website",
-        leadSource: syntheticLead.lead_source || "website",
-        lead_source: syntheticLead.lead_source || "website",
+        source: "Website",
+        leadSource: "Website",
+        lead_source: "Website",
       });
       syntheticLead.zen_lead_id = result.lead_id;
       syntheticLead.zen_sync_status = "synced";
