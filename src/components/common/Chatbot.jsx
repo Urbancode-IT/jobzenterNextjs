@@ -1,6 +1,8 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
+import Image from 'next/image';
 import { sendEmail } from '../../lib/emailjsClient';
+import { submitLeadToApi } from '../../lib/leads/submitLead';
 import './chat.css';
 
 const courses = [
@@ -213,7 +215,26 @@ function Chatbot() {
         };
 
         try {
-          // Use the centralized sendEmail wrapper which reads credentials from env vars
+          const leadResult = await submitLeadToApi(
+            {
+              name: enquiryData.name,
+              email: enquiryData.email,
+              phone: enquiryData.phone,
+              course: enquiryData.course || 'Chatbot Enquiry',
+              message: 'Submitted via chatbot',
+            },
+            {
+              sectionName: 'chatbot',
+              formName: 'chatbot-enquiry',
+              buttonName: 'Chatbot Submit',
+              leadSource: 'chatbot',
+            }
+          );
+          if (!leadResult.success) {
+            console.error('Lead capture failed:', leadResult.error);
+          }
+
+          // Keep EmailJS notifications working
           const res = await sendEmail(enquiryData);
           console.log('Email Sent:', res);
         } catch (sendErr) {
@@ -270,7 +291,7 @@ function Chatbot() {
         <div className="chatbot-header-modern">
           <div className="chatbot-header-left">
             <div className="chatbot-avatar-modern">
-              <img src="/log.png" alt="logo" />
+              <Image src="/log.webp" alt="logo" width={40} height={40} />
             </div>
             <div className="chatbot-title-container">
               <span className="chatbot-title-modern">Jobzenter Assistant</span>
@@ -308,7 +329,7 @@ function Chatbot() {
             <div key={i} className={`chatbot-msg-modern ${msg.role}`}>
               {msg.role === 'bot' && (
                 <div className="chatbot-avatar-small">
-                  <img src="/log.png" alt="Assistant" />
+                  <Image src="/log.webp" alt="Assistant" width={28} height={28} />
                 </div>
               )}
               <div className="chatbot-msg-content">

@@ -5,9 +5,13 @@
 const WEBSITE_TO_EXTERNAL_COURSE = {
   ".net fullstack development": { id: "CRS-.NE-001", name: ".Net Angular" },
   "java fullstack development": { id: "CRS-JAV-002", name: "Java Fullstack" },
+  "java fullstack": { id: "CRS-JAV-002", name: "Java Fullstack" },
   "mern stack development": { id: "CRS-MER-001", name: "MERN" },
+  "mern stack": { id: "CRS-MER-001", name: "MERN" },
   "mean stack development": { id: "CRS-MEA-001", name: "MEAN" },
+  "mean stack": { id: "CRS-MEA-001", name: "MEAN" },
   "python fullstack development": { id: "CRS-PYT-002", name: "Python full stack" },
+  "python fullstack": { id: "CRS-PYT-002", name: "Python full stack" },
 };
 
 function normalizeCourseName(courseName) {

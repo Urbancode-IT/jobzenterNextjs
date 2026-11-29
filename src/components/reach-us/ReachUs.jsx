@@ -1,10 +1,13 @@
 "use client";
 
 import { useState, useRef } from "react";
-import "bootstrap-icons/font/bootstrap-icons.css";
+import Image from "next/image";
 import Swal from "sweetalert2";
 import confetti from "canvas-confetti";
 import emailjs from "@emailjs/browser";
+import BiIcon from "@/components/common/BiIcon";
+import { submitLeadToApi } from "@/lib/leads/submitLead";
+import { trackLeadEvent } from "@/lib/leads/trackLeadEvent";
 import "./style.css";
 
 const WHATSAPP_HREF = "https://wa.me/919057770577";
@@ -32,7 +35,8 @@ const ReachUs = () => {
   const formRef = useRef(null);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
   };
 
   const validate = () => {
@@ -125,6 +129,26 @@ const ReachUs = () => {
         "Message:",
         form.message || "-",
       ].join("\n");
+
+      // Central Postgres + Zen dual-write (non-blocking for EmailJS success path)
+      const leadResult = await submitLeadToApi(
+        {
+          name: fullName,
+          email: form.email,
+          phone: form.phone,
+          course: form.subject || "General Enquiry",
+          message: form.message,
+        },
+        {
+          sectionName: "reach-us",
+          formName: "reach-us-contact",
+          buttonName: "Send Message",
+          leadSource: "reach-us",
+        }
+      );
+      if (!leadResult.success) {
+        console.error("Lead capture failed:", leadResult.error);
+      }
 
       await emailjs.send(
         EMAILJS_SERVICE_ID,
@@ -272,12 +296,19 @@ const ReachUs = () => {
           href={WHATSAPP_HREF}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() =>
+            trackLeadEvent("whatsapp_click", {
+              sectionName: "reach-us-hero",
+              buttonName: "WhatsApp",
+              leadSource: "whatsapp",
+            })
+          }
         >
-          <i className="bi bi-whatsapp" aria-hidden />
+          <BiIcon name="whatsapp" aria-hidden />
           WhatsApp
         </a>
         <a className="hero-badge" href={MAILTO_HREF}>
-          <i className="bi bi-envelope-fill" aria-hidden />
+          <BiIcon name="envelope-fill" aria-hidden />
           Email
         </a>
       </div>
@@ -285,9 +316,13 @@ const ReachUs = () => {
 
     {/* RIGHT SIDE IMAGE */}
     <div className="hero-right">
-      <img
-        src="/reach-us/reachushero.jpeg"
+      <Image
+        src="/reach-us/reachushero.webp"
         alt="Jobzenter team helping candidates in India"
+        width={1024}
+        height={1024}
+        priority
+        sizes="(max-width: 991px) 100vw, 50vw"
       />
     </div>
   </div>
@@ -306,17 +341,17 @@ const ReachUs = () => {
 
             <div className="big-info">
               <div className="info-item">
-                <i className="bi bi-telephone-fill"></i>
+                <BiIcon name="telephone-fill" />
                 <span>+91 90577 70577</span>
               </div>
 
               <div className="info-item">
-                <i className="bi bi-envelope-fill"></i>
+                <BiIcon name="envelope-fill" />
                 <a href={MAILTO_HREF}>{CONTACT_EMAIL}</a>
               </div>
 
               <div className="info-item">
-                <i className="bi bi-geo-alt-fill"></i>
+                <BiIcon name="geo-alt-fill" />
                 <span>
                   9/29, 5th St, Kamakoti Nagar,<br />
                   Pallikaranai, Chennai, Tamil Nadu 600100
@@ -416,14 +451,14 @@ const ReachUs = () => {
 
               {/* social icons moved here to sit below the button on the right */}
               <div className="form-bottom-social">
-                <i className="bi bi-twitter"></i>
+                <BiIcon name="twitter" />
 
                 <a
                   href="https://www.facebook.com/p/Jobzenter-61565616456345/"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <i className="bi bi-facebook"></i>
+                  <BiIcon name="facebook" />
                 </a>
 
                 <a
@@ -431,7 +466,7 @@ const ReachUs = () => {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <i className="bi bi-instagram"></i>
+                  <BiIcon name="instagram" />
                 </a>
               </div>
 

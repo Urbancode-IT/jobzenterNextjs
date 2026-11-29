@@ -51,71 +51,132 @@ function getAdminNotificationText(record) {
   return lines.join("\n");
 }
 
+/**
+ * Map course title/slug → curriculum PDF in public/curriculum.
+ * Related courses in the same track may share a category PDF when a dedicated file exists.
+ */
 export function resolveCurriculumPdf(courseName = "") {
   const norm = (courseName || "").toLowerCase().trim();
-  let filename = "mern-stack.pdf";
-  let displayFilename = "MERN_Stack_Curriculum.pdf";
+  if (!norm) return [];
 
+  /** @type {{ filename: string, displayFilename: string } | null} */
+  let match = null;
+
+  // Order: most specific first
   if (norm.includes(".net") || norm.includes("dotnet")) {
-    filename = ".net fullstack.pdf";
-    displayFilename = ".NET_Fullstack_Curriculum.pdf";
+    match = { filename: ".net fullstack.pdf", displayFilename: ".NET_Fullstack_Curriculum.pdf" };
   } else if (norm.includes("mern")) {
-    filename = "mern-stack.pdf";
-    displayFilename = "MERN_Stack_Curriculum.pdf";
+    match = { filename: "mern-stack.pdf", displayFilename: "MERN_Stack_Curriculum.pdf" };
   } else if (norm.includes("mean")) {
-    filename = "mean-stack.pdf";
-    displayFilename = "MEAN_Stack_Curriculum.pdf";
-  } else if (norm.includes("java") && (norm.includes("full") || norm.includes("stack"))) {
-    filename = "java fullstack.pdf";
-    displayFilename = "Java_Fullstack_Curriculum.pdf";
-  } else if (norm.includes("react")) {
-    filename = "react native.pdf";
-    displayFilename = "React_Native_Curriculum.pdf";
+    match = { filename: "mean-stack.pdf", displayFilename: "MEAN_Stack_Curriculum.pdf" };
+  } else if (
+    norm.includes("java") &&
+    (norm.includes("full") ||
+      norm.includes("stack") ||
+      norm.includes("core java") ||
+      norm.includes("advanced java"))
+  ) {
+    match = { filename: "java fullstack.pdf", displayFilename: "Java_Fullstack_Curriculum.pdf" };
+  } else if (norm.includes("react native") || norm === "react-fullstack") {
+    match = { filename: "react native.pdf", displayFilename: "React_Native_Curriculum.pdf" };
   } else if (
     norm.includes("selenium") ||
     norm.includes("playwright") ||
     norm.includes("typescript") ||
-    norm.includes("testing") ||
-    (norm.includes("java") && !norm.includes("full"))
+    norm.includes("software testing") ||
+    norm.includes("test automation") ||
+    norm === "java" ||
+    norm === "java-for-test-automation"
   ) {
-    filename = "software-testing.pdf";
-    displayFilename = "Software_Testing_Curriculum.pdf";
-  } else if (norm.includes("aws") || (norm.includes("cloud") && norm.includes("devops"))) {
-    if (norm.includes("aws")) {
-      filename = "aws devops.pdf";
-      displayFilename = "AWS_DevOps_Curriculum.pdf";
-    } else {
-      filename = "cloud devops.pdf";
-      displayFilename = "Cloud_DevOps_Curriculum.pdf";
-    }
-  } else if (norm.includes("azure")) {
-    filename = "azure.pdf";
-    displayFilename = "Azure_Curriculum.pdf";
-  } else if (norm.includes("google cloud") || norm.includes("gcp")) {
-    filename = "google cloud.pdf";
-    displayFilename = "Google_Cloud_Curriculum.pdf";
+    match = { filename: "software-testing.pdf", displayFilename: "Software_Testing_Curriculum.pdf" };
+  } else if (norm.includes("aws")) {
+    match = { filename: "aws devops.pdf", displayFilename: "AWS_DevOps_Curriculum.pdf" };
+  } else if (
+    (norm.includes("cloud") && norm.includes("devops")) ||
+    norm === "devops" ||
+    norm.includes("kubernetes") ||
+    norm.includes("jenkins") ||
+    norm.includes("terraform")
+  ) {
+    // cloud devops.pdf — DevOps track courses
+    match = { filename: "cloud devops.pdf", displayFilename: "Cloud_DevOps_Curriculum.pdf" };
+  } else if (norm.includes("data engineering") && !norm.includes("gcp")) {
+    match = {
+      filename: "data engineering azure.pdf",
+      displayFilename: "Data_Engineering_Azure_Curriculum.pdf",
+    };
+  } else if (norm.includes("azure") && !norm.includes("data")) {
+    match = { filename: "azure.pdf", displayFilename: "Azure_Curriculum.pdf" };
+  } else if (
+    (norm.includes("google cloud") || norm.includes("gcp")) &&
+    !norm.includes("data engineering")
+  ) {
+    match = { filename: "google cloud.pdf", displayFilename: "Google_Cloud_Curriculum.pdf" };
   } else if (norm.includes("python")) {
-    filename = "core python.pdf";
-    displayFilename = "Python_Curriculum.pdf";
-  } else if (norm.includes("sql")) {
-    filename = "sql.pdf";
-    displayFilename = "SQL_Curriculum.pdf";
+    match = { filename: "core python.pdf", displayFilename: "Python_Curriculum.pdf" };
+  } else if (
+    norm === "sql" ||
+    norm.includes("sql ") ||
+    norm.endsWith(" sql") ||
+    norm.includes("-sql") ||
+    norm.includes("mssql") ||
+    norm.includes("mysql") ||
+    norm.includes("postgresql")
+  ) {
+    match = { filename: "sql.pdf", displayFilename: "SQL_Curriculum.pdf" };
+  } else if (norm.includes("power automate") || norm.includes("powerautomation")) {
+    match = { filename: "power automate.pdf", displayFilename: "Power_Automate_Curriculum.pdf" };
   } else if (norm.includes("power bi") || norm.includes("powerbi")) {
-    filename = "power bi.pdf";
-    displayFilename = "Power_BI_Curriculum.pdf";
+    match = { filename: "power bi.pdf", displayFilename: "Power_BI_Curriculum.pdf" };
   } else if (
     norm.includes("ethical hacking") ||
     norm.includes("cyber security") ||
     norm.includes("cybersecurity") ||
     norm.includes("hacking")
   ) {
-    filename = "ethical hacking.pdf";
-    displayFilename = "Ethical_Hacking_Curriculum.pdf";
+    match = { filename: "ethical hacking.pdf", displayFilename: "Ethical_Hacking_Curriculum.pdf" };
+  } else if (
+    norm.includes("digital marketing") ||
+    norm === "dm" ||
+    norm.includes("seo") ||
+    norm.includes("social media") ||
+    norm.includes("linkedin marketing") ||
+    norm.includes("meta campaign")
+  ) {
+    // digital marketing.pdf — Digital Marketing category courses
+    match = { filename: "digital marketing.pdf", displayFilename: "Digital_Marketing_Curriculum.pdf" };
+  } else if (norm.includes("salesforce")) {
+    match = { filename: "salesforce.pdf", displayFilename: "Salesforce_Curriculum.pdf" };
+  } else if (
+    norm.includes("ui/ux") ||
+    norm.includes("ui ux") ||
+    norm.includes("uiux") ||
+    (norm.includes("ui") && norm.includes("ux")) ||
+    norm.includes("figma") ||
+    norm.includes("photoshop") ||
+    norm.includes("graphic design") ||
+    norm.includes("canva")
+  ) {
+    // ui ux.pdf — UI/UX Designing category courses
+    match = { filename: "ui ux.pdf", displayFilename: "UI_UX_Curriculum.pdf" };
+  } else if (norm.includes("spoken english") || norm.includes("spoken")) {
+    match = { filename: "spoken english.pdf", displayFilename: "Spoken_English_Curriculum.pdf" };
+  } else if (
+    norm.includes("c programming") ||
+    norm === "c-programming" ||
+    norm.includes("c and c++") ||
+    norm.includes("c/c++") ||
+    norm.includes("c++")
+  ) {
+    // c programming.pdf — C / C++ track
+    match = { filename: "c programming.pdf", displayFilename: "C_Programming_Curriculum.pdf" };
   }
 
-  const filePath = path.join(process.cwd(), "public", "curriculum", filename);
+  if (!match) return [];
+
+  const filePath = path.join(process.cwd(), "public", "curriculum", match.filename);
   if (fs.existsSync(filePath)) {
-    return [{ filename: displayFilename, path: filePath }];
+    return [{ filename: match.displayFilename, path: filePath }];
   }
   return [];
 }
@@ -178,7 +239,21 @@ export async function sendBrochureEmails(record) {
     html: getBrochureAdminHtml(record),
   });
 
-  await Promise.allSettled([studentPromise, adminPromise]);
+  const results = await Promise.allSettled([studentPromise, adminPromise]);
+  const studentResult = results[0];
+  const adminResult = results[1];
+
+  if (studentResult.status === "rejected") {
+    console.error("[sendBrochureEmails] Student email failed:", studentResult.reason?.message || studentResult.reason);
+    throw new Error(
+      studentResult.reason?.message ||
+        "Failed to send curriculum PDF to the student email."
+    );
+  }
+  if (adminResult.status === "rejected") {
+    console.error("[sendBrochureEmails] Admin email failed:", adminResult.reason?.message || adminResult.reason);
+    // Student mail already sent — don't fail the whole request for admin notify only
+  }
 }
 
 export function isEmailConfigured() {

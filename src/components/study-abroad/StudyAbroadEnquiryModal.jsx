@@ -1,12 +1,19 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import "bootstrap-icons/font/bootstrap-icons.css";
 import emailjs from "@emailjs/browser";
+import { submitLeadToApi } from "@/lib/leads/submitLead";
+import BiIcon from "@/components/common/BiIcon";
 import "./StudyAbroadEnquiryModal.css";
 
-const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
+const StudyAbroadEnquiryModal = ({
+  isOpen,
+  onClose,
+  selectedCountry,
+  interest = "",
+}) => {
   const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
   const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
   const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -19,15 +26,38 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
     educationLevel: "",
     email: "",
   });
-
-  useEffect(() => {
-    if (isOpen) {
-      setFormData((prev) => ({ ...prev, country: selectedCountry || "" }));
-    }
-  }, [isOpen, selectedCountry]);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
+
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      // Only prefill country when it is a real destination — not a course label
+      setFormData((prev) => ({
+        ...prev,
+        country: selectedCountry || "",
+      }));
+      setErrors({});
+      setStatus({ type: "", message: "" });
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, selectedCountry]);
+
+  const enquiryInterest = (interest || "").trim();
+  const mailSubject = enquiryInterest
+    ? `Study Abroad Enquiry — ${enquiryInterest}`
+    : "Study Abroad Enquiry";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -68,28 +98,60 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
 
     const fullMessage = [
       "Study Abroad Enquiry",
+      enquiryInterest
+        ? `Enroll / Interest: ${enquiryInterest}`
+        : null,
+      enquiryInterest
+        ? "Section: Master your English score for global admissions"
+        : null,
       `Name: ${formData.name}`,
       `Email: ${formData.email}`,
       `Phone: ${formData.phone}`,
       `Country: ${formData.country || "-"}`,
       `Education Level: ${formData.educationLevel || "-"}`,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    const emailPayload = {
+      first_name: formData.name,
+      last_name: "",
+      from_email: formData.email,
+      phone: formData.phone,
+      subject: mailSubject,
+      message: fullMessage,
+      source: enquiryInterest
+        ? "EnglishTrainingEnroll"
+        : "StudyAbroadEnquiry",
+      interest: enquiryInterest || "-",
+      country: formData.country || "-",
+      education_level: formData.educationLevel || "-",
+    };
 
     try {
+      const leadResult = await submitLeadToApi(
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          course: enquiryInterest || formData.country || "Study Abroad Enquiry",
+          message: fullMessage,
+        },
+        {
+          sectionName: enquiryInterest ? "english-training" : "study-abroad-enquiry",
+          formName: "study-abroad-enquiry",
+          buttonName: "Submit Enquiry",
+          leadSource: enquiryInterest ? "EnglishTrainingEnroll" : "StudyAbroadEnquiry",
+        }
+      );
+      if (!leadResult.success) {
+        console.error("Lead capture failed:", leadResult.error);
+      }
+
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        {
-          first_name: formData.name,
-          last_name: "",
-          from_email: formData.email,
-          phone: formData.phone,
-          subject: "Study Abroad Enquiry",
-          message: fullMessage,
-          source: "StudyAbroadEnquiry",
-          country: formData.country || "-",
-          education_level: formData.educationLevel || "-",
-        },
+        emailPayload,
         { publicKey: EMAILJS_PUBLIC_KEY }
       );
       if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
@@ -97,17 +159,9 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
           EMAILJS_SERVICE_ID,
           EMAILJS_AUTO_REPLY_TEMPLATE_ID,
           {
+            ...emailPayload,
             to_email: formData.email,
             to_name: formData.name,
-            first_name: formData.name,
-            last_name: "",
-            from_email: formData.email,
-            phone: formData.phone,
-            subject: "Study Abroad Enquiry",
-            message: fullMessage,
-            source: "StudyAbroadEnquiry",
-            country: formData.country || "-",
-            education_level: formData.educationLevel || "-",
           },
           { publicKey: EMAILJS_PUBLIC_KEY }
         );
@@ -161,7 +215,9 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
     "Diploma",
   ];
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -192,12 +248,17 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
               <p className="study-abroad-enquiry-subtitle">
                 Take the first step towards your global education.
               </p>
+              {enquiryInterest ? (
+                <p className="study-abroad-enquiry-interest" role="status">
+                  Enrolling for: <strong>{enquiryInterest}</strong>
+                </p>
+              ) : null}
             </div>
 
             <form ref={formRef} onSubmit={handleSubmit} className="study-abroad-enquiry-form">
               <div className="study-abroad-enquiry-field">
                 <div className="study-abroad-enquiry-input-wrap">
-                  <i className="bi bi-person study-abroad-enquiry-icon" aria-hidden />
+                  <BiIcon name="person" className="study-abroad-enquiry-icon" aria-hidden />
                   <input
                     type="text"
                     name="name"
@@ -214,7 +275,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
 
               <div className="study-abroad-enquiry-field">
                 <div className="study-abroad-enquiry-input-wrap">
-                  <i className="bi bi-telephone study-abroad-enquiry-icon" aria-hidden />
+                  <BiIcon name="telephone" className="study-abroad-enquiry-icon" aria-hidden />
                   <input
                     type="tel"
                     name="phone"
@@ -231,7 +292,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
 
               <div className="study-abroad-enquiry-field">
                 <div className="study-abroad-enquiry-input-wrap">
-                  <i className="bi bi-globe study-abroad-enquiry-icon" aria-hidden />
+                  <BiIcon name="globe" className="study-abroad-enquiry-icon" aria-hidden />
                   <select
                     name="country"
                     value={formData.country}
@@ -243,7 +304,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
                       <option key={c} value={c}>{c}</option>
                     ))}
                   </select>
-                  <i className="bi bi-chevron-down study-abroad-enquiry-chevron" aria-hidden />
+                  <BiIcon name="chevron-down" className="study-abroad-enquiry-chevron" aria-hidden />
                 </div>
                 {errors.country && (
                   <span className="study-abroad-enquiry-error">{errors.country}</span>
@@ -252,7 +313,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
 
               <div className="study-abroad-enquiry-field">
                 <div className="study-abroad-enquiry-input-wrap">
-                  <i className="bi bi-mortarboard study-abroad-enquiry-icon" aria-hidden />
+                  <BiIcon name="mortarboard" className="study-abroad-enquiry-icon" aria-hidden />
                   <select
                     name="educationLevel"
                     value={formData.educationLevel}
@@ -264,7 +325,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
                       <option key={l} value={l}>{l}</option>
                     ))}
                   </select>
-                  <i className="bi bi-chevron-down study-abroad-enquiry-chevron" aria-hidden />
+                  <BiIcon name="chevron-down" className="study-abroad-enquiry-chevron" aria-hidden />
                 </div>
                 {errors.educationLevel && (
                   <span className="study-abroad-enquiry-error">{errors.educationLevel}</span>
@@ -273,7 +334,7 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
 
               <div className="study-abroad-enquiry-field">
                 <div className="study-abroad-enquiry-input-wrap">
-                  <i className="bi bi-envelope study-abroad-enquiry-icon" aria-hidden />
+                  <BiIcon name="envelope" className="study-abroad-enquiry-icon" aria-hidden />
                   <input
                     type="email"
                     name="email"
@@ -305,7 +366,8 @@ const StudyAbroadEnquiryModal = ({ isOpen, onClose, selectedCountry }) => {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

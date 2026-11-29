@@ -1,5 +1,6 @@
 import { createContactMessage } from "@/server/repositories/contactRepository.js";
 import { sendAdminNotification, sendStudentConfirmation } from "@/server/services/emailService.js";
+import { captureLead } from "@/server/services/leadService.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -79,17 +80,50 @@ export async function submitContact(body) {
   }
   const data = validation.data;
 
-  const record = await createContactMessage({
-    first_name: data.first_name,
-    last_name: data.last_name,
-    email: data.email,
-    phone: data.phone,
-    subject: data.subject,
-    message: data.message,
-    source: data.source,
-    country: data.country,
-    education_level: data.education_level,
-  });
+  let record = null;
+  try {
+    record = await createContactMessage({
+      first_name: data.first_name,
+      last_name: data.last_name,
+      email: data.email,
+      phone: data.phone,
+      subject: data.subject,
+      message: data.message,
+      source: data.source,
+      country: data.country,
+      education_level: data.education_level,
+    });
+  } catch (dbErr) {
+    console.warn("Contact: Postgres contact_messages insert skipped –", dbErr.message);
+    record = {
+      id: null,
+      ...data,
+    };
+  }
+
+  const fullName = [data.first_name, data.last_name].filter(Boolean).join(" ").trim();
+  let leadCapture = null;
+  try {
+    leadCapture = await captureLead(
+      {
+        studentName: fullName || data.first_name,
+        email: data.email,
+        phone: data.phone,
+        course: data.subject || data.country || "General Enquiry",
+        message: data.message,
+        leadSource: data.source || "reach-us",
+        pageUrl: body.pageUrl || body.page_url,
+        sectionName: body.sectionName || body.section_name || data.source || "contact",
+        formName: body.formName || body.form_name || "contact-form",
+        buttonName: body.buttonName || body.button_name || "Submit",
+        campaign: body.campaign,
+        idempotencyKey: body.idempotencyKey || body.idempotency_key,
+      },
+      { syncZen: true }
+    );
+  } catch (e) {
+    console.error("Contact: centralized lead capture failed –", e.message);
+  }
 
   try {
     await sendAdminNotification(record);
@@ -102,5 +136,10 @@ export async function submitContact(body) {
     console.error("Contact: student confirmation email failed –", e.code === "EAUTH" ? "SMTP login rejected. Use Gmail App Password in .env.local (SMTP_PASSWORD)." : e.message);
   }
 
-  return { success: true, data: record };
+  return {
+    success: true,
+    data: record,
+    lead: leadCapture?.lead || null,
+    zen_sync_status: leadCapture?.lead?.zen_sync_status || null,
+  };
 }

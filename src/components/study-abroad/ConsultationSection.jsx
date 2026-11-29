@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
 import emailjs from "@emailjs/browser";
+import { submitLeadToApi } from "@/lib/leads/submitLead";
 import "./ConsultationSection.css";
 
 const ConsultationSection = () => {
@@ -77,6 +77,25 @@ const ConsultationSection = () => {
       "", "Message / Query:", formData.message || "-",
     ].join("\n");
     try {
+      const leadResult = await submitLeadToApi(
+        {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          course: formData.preferredCourse || formData.preferredCountry || "Study Abroad Consultation",
+          message: fullMessage,
+        },
+        {
+          sectionName: "free-consultation",
+          formName: "consultation-form",
+          buttonName: "Book Free Consultation",
+          leadSource: "consultation",
+        }
+      );
+      if (!leadResult.success) {
+        console.error("Lead capture failed:", leadResult.error);
+      }
+
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,

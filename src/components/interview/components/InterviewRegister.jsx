@@ -1,8 +1,10 @@
 'use client';
 import Link from "next/link";
+import BiIcon from "@/components/common/BiIcon";
 import "./InterviewRegister.css";
 import React, { useState, useEffect, useRef } from "react";
 import { sendEmail } from '../../../lib/emailjsClient';
+import { submitLeadToApi } from '../../../lib/leads/submitLead';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -69,16 +71,36 @@ const Register = () => {
       via: 'InterviewRegister',
     };
 
-    sendEmail(templateParams)
-      .then(() => {
+    (async () => {
+      const leadResult = await submitLeadToApi(
+        {
+          name: templateParams.name,
+          email: templateParams.email,
+          phone: templateParams.phone,
+          course: "Interview Preparation",
+          message: "Interview preparation registration",
+        },
+        {
+          sectionName: "interview-register",
+          formName: "interview-register",
+          buttonName: "Register",
+          leadSource: "InterviewRegister",
+        }
+      );
+      if (!leadResult.success) {
+        console.error("Lead capture failed:", leadResult.error);
+      }
+
+      try {
+        await sendEmail(templateParams);
         setSuccess("✅ Registration successful! Email sent to admin.");
         setError("");
         setFormData({ name: "", email: "", mobile: "", agree: false });
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("EmailJS Error:", err);
         setError("❌ Something went wrong while sending the email. Please try again.");
-      });
+      }
+    })();
   };
 
   return (
@@ -96,15 +118,15 @@ const Register = () => {
           {/* Info Cards */}
           <div className="info-card-wrapper">
             <div className={`info-card ${visible ? 'slide-in-left' : 'hidden'}`} style={{ transitionDelay: '0.2s' }}>
-              <i className="bi bi-cloud-check-fill icon"></i>
+              <BiIcon name="cloud-check-fill" className="icon" size={30} aria-hidden />
               <p className="info-text">Complete your registration details</p>
             </div>
             <div className={`info-card ${visible ? 'slide-in-left' : 'hidden'}`} style={{ transitionDelay: '0.4s' }}>
-              <i className="bi bi-shield-check icon"></i>
+              <BiIcon name="shield-check" className="icon" size={30} aria-hidden />
               <p className="info-text">It’s safe with us and will not be used for marketing.</p>
             </div>
             <div className={`info-card ${visible ? 'slide-in-left' : 'hidden'}`} style={{ transitionDelay: '0.6s' }}>
-              <i className="bi bi-clock-history icon"></i>
+              <BiIcon name="clock-history" className="icon" size={30} aria-hidden />
               <p className="info-text">You will receive a confirmation email in less than 24h.</p>
             </div>
           </div>

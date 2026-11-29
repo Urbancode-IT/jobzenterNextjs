@@ -1,8 +1,10 @@
 'use client';
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import BiIcon from "@/components/common/BiIcon";
 import "./ResumeRegister.css";
 import { sendEmail } from '../../../lib/emailjsClient';
+import { submitLeadToApi } from '../../../lib/leads/submitLead';
 
 const defaultSubtext =
   "It's easy to register for the bootcamp — just fill out the form and click submit. " +
@@ -83,16 +85,36 @@ const Register = ({
       via: emailVia,
     };
 
-    sendEmail(templateParams)
-      .then(() => {
+    (async () => {
+      const leadResult = await submitLeadToApi(
+        {
+          name: templateParams.name,
+          email: templateParams.email,
+          phone: templateParams.phone,
+          course: "Resume Building",
+          message: "Resume building registration",
+        },
+        {
+          sectionName: sectionId,
+          formName: "resume-register",
+          buttonName: "Register",
+          leadSource: emailVia || "ResumeRegister",
+        }
+      );
+      if (!leadResult.success) {
+        console.error("Lead capture failed:", leadResult.error);
+      }
+
+      try {
+        await sendEmail(templateParams);
         setSuccess("✅ Registration successful! Email sent to admin.");
         setError("");
         setFormData({ name: "", email: "", mobile: "", agree: false });
-      })
-      .catch((err) => {
+      } catch (err) {
         console.error("EmailJS Error:", err);
         setError("❌ Something went wrong while sending the email. Please try again.");
-      });
+      }
+    })();
   };
 
   return (
@@ -109,9 +131,9 @@ const Register = ({
           {/* Info Cards */}
           <div className="info-card-wrapper">
             {[
-              { icon: "bi-cloud-check-fill", text: "Complete your registration details" },
-              { icon: "bi-shield-check", text: "It's safe with us and will not be used for marketing." },
-              { icon: "bi-clock-history", text: "You will receive a confirmation email in less than 24h." },
+              { icon: "cloud-check-fill", text: "Complete your registration details" },
+              { icon: "shield-check", text: "It's safe with us and will not be used for marketing." },
+              { icon: "clock-history", text: "You will receive a confirmation email in less than 24h." },
             ].map((card, i) => (
               <div
                 key={i}
@@ -119,7 +141,7 @@ const Register = ({
                 ref={(el) => (cardsRef.current[i] = el)}
                 style={{ transitionDelay: `${0.2 + i * 0.15}s` }}
               >
-                <i className={`bi ${card.icon} icon`}></i>
+                <BiIcon name={card.icon} className="icon" size={30} aria-hidden />
                 <p className="info-text">{card.text}</p>
               </div>
             ))}
