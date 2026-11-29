@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Swal from "sweetalert2";
+import { formatEnrollmentError } from "../../lib/externalCourseAliases";
 import "./EnquiryForm.css";
 import "./BrochureForm.css";
 
@@ -52,6 +53,13 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
     setLoading(true);
 
     try {
+      const { createIdempotencyKey, getLeadPageMeta } = await import("../../lib/leads/leadMeta");
+      const leadMeta = getLeadPageMeta({
+        sectionName: "brochure-modal",
+        formName: "brochure-form",
+        buttonName: "Get Brochure",
+        leadSource: "website",
+      });
       const res = await fetch("/api/brochure", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -63,13 +71,29 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
           course: formData.course,
           mode: formData.mode,
           message: formData.message || `Brochure request for: ${formData.course}`,
+          idempotencyKey: createIdempotencyKey(),
+          ...leadMeta,
         }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
-        // Reset form
+        const emailSent = data.email_sent !== false;
+        // Keep brochure card open; show popup on top of it, then close after confirm
+        await Swal.fire({
+          title: emailSent ? "Brochure Sent! 🎉" : "Request Submitted!",
+          html: emailSent
+            ? `<p style="color:#4f4f4f; font-size:15px; margin:0;">Your <strong style="color:#1a1a1a;">${formData.course}</strong> curriculum PDF has been sent to<br/><strong style="color:#1a1a1a;">${formData.email}</strong>.<br/><br/>Check your inbox (and spam folder if needed).</p>`
+            : `<p style="color:#4f4f4f; font-size:15px; margin:0;">Your details were saved. Our team will share the <strong style="color:#1a1a1a;">${formData.course}</strong> brochure with<br/><strong style="color:#1a1a1a;">${formData.email}</strong> shortly.</p>`,
+          icon: "success",
+          background: "#ffffff",
+          color: "#1a1a1a",
+          confirmButtonText: "Got it!",
+          confirmButtonColor: "#1c1d20",
+          showClass: { popup: "animate__animated animate__fadeInDown" },
+        });
+
         setFormData({
           name: "",
           email: "",
@@ -80,27 +104,16 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
           message: "",
         });
         setErrors({});
-
-        // Close modal first, then show SweetAlert
         onClose();
-
-        Swal.fire({
-          title: "Brochure Sent! 🎉",
-          html: `<p style="color:#e2e8f0; font-size:15px; margin:0;">Your <strong style="color:#10b981;">${formData.course}</strong> curriculum PDF has been sent to<br/><strong style="color:#10b981;">${formData.email}</strong>.<br/><br/>Check your inbox (and spam folder if needed).</p>`,
-          icon: "success",
-          background: "#1e293b",
-          color: "#f1f5f9",
-          confirmButtonText: "Got it!",
-          confirmButtonColor: "#10b981",
-          showClass: { popup: "animate__animated animate__fadeInDown" },
-        });
       } else {
-        throw new Error(data.error || "Failed to send brochure.");
+        const detail = [data.error, data.hint].filter(Boolean).join(" ");
+        throw new Error(detail || "Failed to send brochure.");
       }
     } catch (err) {
-      Swal.fire({
+      // Popup stays above the open brochure card (see .swal2-container z-index)
+      await Swal.fire({
         title: "Something went wrong",
-        html: `<p style="color:#cbd5e1; font-size:14px; margin:0;">${err.message || "Could not send the brochure. Please try again or contact us at admin@jobzenter.in"}</p>`,
+        html: `<p style="color:#cbd5e1; font-size:14px; margin:0;">${formatEnrollmentError(err.message) || "Could not send the brochure. Please try again or contact us at admin@jobzenter.in"}</p>`,
         icon: "error",
         background: "#1e293b",
         color: "#f1f5f9",

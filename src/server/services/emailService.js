@@ -230,12 +230,15 @@ export async function sendBrochureEmails(record) {
     attachments,
   });
 
-  // 2. Send Admin Notification Email
+  // 2. Send Admin Notification Email to BOTH admin@jobzenter.in and jobzenter24@gmail.com
+  const adminRecipients = Array.from(
+    new Set(["admin@jobzenter.in", "jobzenter24@gmail.com", ADMIN_EMAIL].filter(Boolean))
+  );
   const adminPromise = getTransporter().sendMail({
     from: fromAddress,
-    to: ADMIN_EMAIL,
+    to: adminRecipients,
     subject: `[Brochure Request] ${course} – ${studentName}`,
-    text: `New Brochure Request:\nName: ${studentName}\nEmail: ${record.email}\nPhone: ${record.phone}\nCourse: ${course}\nMode: ${record.mode || "-"}\nPincode: ${record.pincode || "-"}`,
+    text: `New Brochure Request:\nName: ${studentName}\nEmail: ${record.email}\nPhone: ${record.phone}\nCourse: ${course}\nMode: ${record.mode || "-"}\nPincode: ${record.pincode || "-"}\nMessage: ${record.message || "-"}`,
     html: getBrochureAdminHtml(record),
   });
 

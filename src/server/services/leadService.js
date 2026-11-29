@@ -208,12 +208,41 @@ export async function syncLeadToZen(lead) {
   }
 }
 
+// In-memory idempotency cache for fast deduplication (active even if DB is temporarily unreachable)
+const inMemoryIdempotencyCache = new Map();
+const IDEMPOTENCY_TTL_MS = 15 * 60 * 1000; // 15 minutes
+
+function getCachedLead(key) {
+  if (!key) return null;
+  const entry = inMemoryIdempotencyCache.get(key);
+  if (!entry) return null;
+  if (Date.now() - entry.timestamp > IDEMPOTENCY_TTL_MS) {
+    inMemoryIdempotencyCache.delete(key);
+    return null;
+  }
+  return entry.lead;
+}
+
+function setCachedLead(key, lead) {
+  if (!key || !lead) return;
+  if (inMemoryIdempotencyCache.size > 2000) {
+    const oldestKey = inMemoryIdempotencyCache.keys().next().value;
+    inMemoryIdempotencyCache.delete(oldestKey);
+  }
+  inMemoryIdempotencyCache.set(key, { lead, timestamp: Date.now() });
+}
+
 /**
  * Capture a lead in PostgreSQL first, then dual-write to Zen.
  * If PostgreSQL is unavailable/unconfigured, still syncs to Zen CRM when syncZen is true.
  */
 export async function captureLead(rawBody, { syncZen = true } = {}) {
   const data = validateLeadInput(rawBody);
+
+  const cached = getCachedLead(data.idempotencyKey);
+  if (cached) {
+    return { lead: cached, duplicate: true, created: false, db_saved: Boolean(cached.id) };
+  }
 
   let existing = null;
   let dbUnavailableError = null;
@@ -231,6 +260,7 @@ export async function captureLead(rawBody, { syncZen = true } = {}) {
     ) {
       lead = await syncLeadToZen(existing);
     }
+    setCachedLead(data.idempotencyKey, lead);
     return { lead, duplicate: true, created: false, db_saved: true };
   }
 
@@ -290,6 +320,7 @@ export async function captureLead(rawBody, { syncZen = true } = {}) {
       }
       syntheticLead.zen_error = msg;
     }
+    setCachedLead(data.idempotencyKey, syntheticLead);
     return {
       lead: syntheticLead,
       duplicate: syntheticLead.zen_sync_status === "duplicate",
@@ -314,6 +345,7 @@ export async function captureLead(rawBody, { syncZen = true } = {}) {
     ) {
       updated = await syncLeadToZen(raced);
     }
+    setCachedLead(data.idempotencyKey, updated);
     return { lead: updated, duplicate: true, created: false, db_saved: true };
   }
 
@@ -321,6 +353,7 @@ export async function captureLead(rawBody, { syncZen = true } = {}) {
     lead = await syncLeadToZen(lead);
   }
 
+  setCachedLead(data.idempotencyKey, lead);
   return { lead, duplicate: false, created: true, db_saved: true };
 }
 
