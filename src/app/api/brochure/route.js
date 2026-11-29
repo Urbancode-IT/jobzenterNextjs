@@ -70,6 +70,8 @@ export async function POST(request) {
         pincode: record.pincode,
         message: record.message,
         leadSource: "Course Brochure",
+        lead_source: "Course Brochure",
+        source: "Course Brochure",
         pageUrl: body.pageUrl,
         sectionName: body.sectionName || "brochure-modal",
         formName: body.formName || "brochure-form",

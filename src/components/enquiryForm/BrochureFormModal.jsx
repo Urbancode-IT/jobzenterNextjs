@@ -3,6 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Swal from "sweetalert2";
 import { formatEnrollmentError } from "../../lib/externalCourseAliases";
+import { createIdempotencyKey, getLeadPageMeta } from "../../lib/leads/leadMeta";
 import "./EnquiryForm.css";
 import "./BrochureForm.css";
 
@@ -20,10 +21,14 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // Sync courseName prop when it changes
+  // Sync courseName prop when modal opens or courseName changes
   useEffect(() => {
-    setFormData((prev) => ({ ...prev, course: courseName || "" }));
-  }, [courseName]);
+    if (isOpen && courseName) {
+      setFormData((prev) => ({ ...prev, course: courseName }));
+    } else if (courseName && !formData.course) {
+      setFormData((prev) => ({ ...prev, course: courseName }));
+    }
+  }, [isOpen, courseName]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -53,12 +58,11 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
     setLoading(true);
 
     try {
-      const { createIdempotencyKey, getLeadPageMeta } = await import("../../lib/leads/leadMeta");
       const leadMeta = getLeadPageMeta({
         sectionName: "brochure-modal",
         formName: "brochure-form",
         buttonName: "Get Brochure",
-        leadSource: "website",
+        leadSource: "Course Brochure",
       });
       const res = await fetch("/api/brochure", {
         method: "POST",
@@ -72,6 +76,8 @@ const BrochureFormModal = ({ isOpen, onClose, courseName }) => {
           mode: formData.mode,
           message: formData.message || `Brochure request for: ${formData.course}`,
           idempotencyKey: createIdempotencyKey(),
+          leadSource: "Course Brochure",
+          source: "Course Brochure",
           ...leadMeta,
         }),
       });

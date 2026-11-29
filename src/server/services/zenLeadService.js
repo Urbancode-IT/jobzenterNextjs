@@ -1,4 +1,4 @@
-import { getWebsiteCourseAlias } from "@/lib/externalCourseAliases.js";
+import { getWebsiteCourseAlias, normalizeCourseName } from "../../lib/externalCourseAliases.js";
 
 /**
  * Submit a lead to Zen CRM (external enrollment API).
@@ -78,7 +78,7 @@ function normalizePhoneForZen(phone) {
 }
 
 function normalizeKey(value) {
-  return clean(value).toLowerCase().replace(/\s+/g, " ");
+  return normalizeCourseName(value);
 }
 
 async function getZenCourses(apiKey) {
@@ -111,21 +111,24 @@ async function resolveZenCourse(course, courseId, apiKey) {
   const rawCourse = clean(course);
   const rawCourseId = clean(courseId);
 
+  // If both or courseId is given, resolve alias if available
+  const alias = getWebsiteCourseAlias(rawCourse);
+
   if (rawCourseId) {
     return {
-      course: rawCourse || undefined,
+      course: alias?.name || rawCourse || undefined,
       course_id: rawCourseId,
       fallbackTopic: null,
     };
   }
 
   const key = normalizeKey(rawCourse);
-  const alias = getWebsiteCourseAlias(rawCourse) || EXTRA_COURSE_ALIASES[key];
-  if (alias) {
+  const resolvedAlias = alias || EXTRA_COURSE_ALIASES[key];
+  if (resolvedAlias) {
     return {
-      course: alias.name,
-      course_id: alias.id,
-      fallbackTopic: alias.id === FALLBACK_OTHER_COURSE.id && key !== "other" ? rawCourse : null,
+      course: resolvedAlias.name,
+      course_id: resolvedAlias.id,
+      fallbackTopic: resolvedAlias.id === FALLBACK_OTHER_COURSE.id && key !== "other" ? rawCourse : null,
     };
   }
 
@@ -161,7 +164,7 @@ async function postToZen(apiKey, payload) {
 }
 
 /**
- * @param {{ name: string, mobile_number?: string, phone?: string, email?: string, pincode?: string, course?: string, course_id?: string, mode?: string, message?: string }} body
+ * @param {{ name: string, mobile_number?: string, phone?: string, email?: string, pincode?: string, course?: string, course_id?: string, mode?: string, message?: string, source?: string, leadSource?: string, lead_source?: string }} body
  * @returns {Promise<{ lead_id: string|null, message: string }>}
  */
 export async function submitZenLead(body) {
@@ -182,6 +185,7 @@ export async function submitZenLead(body) {
   const rawCourseId = clean(body.course_id);
   const mode = clean(body.mode);
   const rawMessage = clean(body.message);
+  const leadSource = clean(body.source || body.leadSource || body.lead_source || "Course Brochure");
 
   if (!name || !mobile_number) {
     const err = new Error("Name and mobile number are required.");
@@ -196,9 +200,19 @@ export async function submitZenLead(body) {
   }
 
   const resolved = await resolveZenCourse(rawCourse, rawCourseId, API_KEY);
-  const message = resolved.fallbackTopic
-    ? `[Topic: ${resolved.fallbackTopic}]${rawMessage ? ` ${rawMessage}` : ""}`
-    : rawMessage;
+  
+  // Format message: include Source and Topic if fallback used
+  let message = rawMessage;
+  const tags = [];
+  if (leadSource && !rawMessage.toLowerCase().includes(leadSource.toLowerCase())) {
+    tags.push(`[Source: ${leadSource}]`);
+  }
+  if (resolved.fallbackTopic) {
+    tags.push(`[Topic: ${resolved.fallbackTopic}]`);
+  }
+  if (tags.length > 0) {
+    message = `${tags.join(" ")}${rawMessage ? ` ${rawMessage}` : ""}`;
+  }
 
   const payload = {
     name,
@@ -208,6 +222,7 @@ export async function submitZenLead(body) {
     ...(resolved.course && { course: resolved.course }),
     ...(resolved.course_id && { course_id: resolved.course_id }),
     ...(mode && { mode }),
+    ...(leadSource && { source: leadSource, lead_source: leadSource }),
     ...(message && { message }),
   };
 
@@ -223,7 +238,7 @@ export async function submitZenLead(body) {
       ...payload,
       course: FALLBACK_OTHER_COURSE.name,
       course_id: FALLBACK_OTHER_COURSE.id,
-      message: `[Topic: ${rawCourse || rawCourseId}]${rawMessage ? ` ${rawMessage}` : ""}`,
+      message: `[Topic: ${rawCourse || rawCourseId}]${message ? ` ${message}` : ""}`,
     };
     ({ res, data } = await postToZen(API_KEY, retryPayload));
   }
