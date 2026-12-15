@@ -11,10 +11,12 @@ const {
     getTopicsSummary,
     clearAllProblems
 } = require('../controllers/problemController');
+const { requireAdminAuth } = require('../middleware/adminAuth');
 
 /**
  * Problem Routes
  * All routes are prefixed with /api/problems
+ * Mutations require compiler-admin auth.
  */
 
 // @route   GET /api/problems/topics/summary
@@ -22,8 +24,8 @@ const {
 router.get('/topics/summary', getTopicsSummary);
 
 // @route   DELETE /api/problems/clear/all
-// @desc    Clear all problems
-router.delete('/clear/all', clearAllProblems);
+// @desc    Clear all problems (admin only)
+router.delete('/clear/all', requireAdminAuth, clearAllProblems);
 
 // @route   GET /api/problems
 // @desc    Get all problems
@@ -42,15 +44,15 @@ router.get('/difficulty/:level', getProblemsByDifficulty);
 router.get('/:id', getProblemById);
 
 // @route   POST /api/problems
-// @desc    Create new problem
-router.post('/', createProblem);
+// @desc    Create new problem (admin only)
+router.post('/', requireAdminAuth, createProblem);
 
 // @route   PUT /api/problems/:id
-// @desc    Update problem
-router.put('/:id', updateProblem);
+// @desc    Update problem (admin only)
+router.put('/:id', requireAdminAuth, updateProblem);
 
 // @route   DELETE /api/problems/:id
-// @desc    Delete problem
-router.delete('/:id', deleteProblem);
+// @desc    Delete problem (admin only)
+router.delete('/:id', requireAdminAuth, deleteProblem);
 
 module.exports = router;

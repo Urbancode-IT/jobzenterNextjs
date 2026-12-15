@@ -1,60 +1,75 @@
+# Jobzenter
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Next.js institute website with a centralized **Lead Management** system.
 
-## Getting Started
+- Public site: course pages, enquiry/brochure modals, Reach Us, Study Abroad, Career Lab, compiler
+- Lead Admin: [`/lead-admin`](http://localhost:3000/lead-admin) (password-protected)
+- Architecture: **PostgreSQL = source of truth**, **Zen CRM = dual-write destination**, EmailJS/SMTP kept where already used
 
-First, run the development server:
+## Getting started
 
 ```bash
+npm install
+cp .env.local.example .env.local
+# Fill DATABASE_URL (or DB_*), Zen key, admin credentials, EmailJS, SMTP
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Required environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.local.example` for the full list. Minimum for leads:
 
-## Learn More
+| Variable | Purpose |
+|----------|---------|
+| `DATABASE_URL` or `DB_*` | PostgreSQL |
+| `EXTERNAL_COURSES_API_KEY` | Zen CRM dual-write |
+| `EXTERNAL_ENROLLMENT_API_URL` | Zen enrollment endpoint (optional override) |
+| `COMPILER_ADMIN_ID` / `COMPILER_ADMIN_PASSWORD` | `/lead-admin` + compiler admin login |
+| `COMPILER_ADMIN_TOKEN_SECRET` | HMAC session tokens |
+| `MIGRATE_SECRET` | One-time migration URLs (optional) |
+| `NEXT_PUBLIC_EMAILJS_*` | Existing EmailJS forms |
+| `SMTP_*` / `ADMIN_EMAIL` | Brochure + contact SMTP mail |
 
-To learn more about Next.js, take a look at the following resources:
+Optional: `COMPILER_ADMIN_PASSWORD_HASH` (scrypt) instead of plaintext password.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create Postgres DB (local `Jobzenter` or Render `jobzenter_db`).
+2. Run migrations in order:
+   - `database/migrations/001_initial.sql`
+   - `database/migrations/002_contact_messages.sql`
+   - `database/migrations/003_leads.sql`
+3. Or after deploy with `MIGRATE_SECRET` set:
+   - `/api/admin/migrate-contact?key=...`
+   - `/api/admin/migrate-leads?key=...`
 
-## Deploy on Vercel
+Details: `database/README.md`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Lead Admin
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Ensure admin env vars are set.
+2. Open `/lead-admin` and sign in with `COMPILER_ADMIN_ID` + password.
+3. View stats, filter leads, open details, retry failed Zen syncs, export CSV/Excel, inspect lead sources.
 
-## Deploy on Render (database connection)
+API docs: `docs/LEAD_ADMIN_API.md`.
 
-If the contact form shows "Database connection failed" after deploy:
+## Scripts
 
-1. **Use Render PostgreSQL**  
-   In Render Dashboard: create a **PostgreSQL** database (or use an existing one).
+```bash
+npm run dev        # development
+npm run build      # production build
+npm run start      # production server
+npm run lint
+npm test           # Playwright (e2e + api)
+npm run test:api
+```
 
-2. **Set one variable on the Web Service**  
-   In your **Web Service** → **Environment**:
-   - Add **`DATABASE_URL`** and paste the **Internal Database URL** from your Postgres service (Info tab).  
-   Do not use the External URL from the same datacenter; use **Internal**.
+## Deploy notes (Vercel + Render Postgres)
 
-3. **Redeploy**  
-   After saving Environment, click **Manual Deploy** (or push a commit) so the new variable is applied.
-
-4. **Run migrations**  
-   In Render: Postgres service → **Shell** (or connect with psql), then run the SQL from `database/migrations/001_initial.sql` and `002_contact_messages.sql` so the `enquiries` and `contact_messages` tables exist.
-
-5. **Test**  
-   Open `https://yourservice.onrender.com/api/health`. You should see `"db": "connected"`. Then try the Reach Us form.
-
-If you use your own database (not Render Postgres), set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` in Environment and ensure the database is reachable from the internet and allows SSL (the app enables SSL for non-localhost).
+1. Set `DATABASE_URL` to the Render Postgres URL reachable from Vercel (External/Pooler).
+2. Set Zen + admin + EmailJS/SMTP env vars on the host (never commit secrets).
+3. Run migrations (Shell or migrate endpoints).
+4. Confirm `/api/health` shows `"db": "connected"`.
+5. Open `/lead-admin` and submit a test enquiry from the site.

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { getFeedbackModels, isFeedbackEnabled } = require('../config/feedbackDb');
+const { requireAdminAuth } = require('../middleware/adminAuth');
 
 /**
  * GET /api/questions - List all feedback questions
@@ -17,9 +18,9 @@ router.get('/questions', async (req, res) => {
 });
 
 /**
- * POST /api/questions - Create new question
+ * POST /api/questions - Create new question (admin only)
  */
-router.post('/questions', async (req, res) => {
+router.post('/questions', requireAdminAuth, async (req, res) => {
     if (!isFeedbackEnabled()) return res.status(503).json({ message: 'Feedback service not configured.' });
     try {
         const { Question } = getFeedbackModels();
@@ -31,9 +32,9 @@ router.post('/questions', async (req, res) => {
 });
 
 /**
- * PUT /api/questions/:id - Update question
+ * PUT /api/questions/:id - Update question (admin only)
  */
-router.put('/questions/:id', async (req, res) => {
+router.put('/questions/:id', requireAdminAuth, async (req, res) => {
     if (!isFeedbackEnabled()) return res.status(503).json({ message: 'Feedback service not configured.' });
     try {
         const { Question } = getFeedbackModels();
@@ -45,9 +46,9 @@ router.put('/questions/:id', async (req, res) => {
 });
 
 /**
- * DELETE /api/questions/:id - Delete question
+ * DELETE /api/questions/:id - Delete question (admin only)
  */
-router.delete('/questions/:id', async (req, res) => {
+router.delete('/questions/:id', requireAdminAuth, async (req, res) => {
     if (!isFeedbackEnabled()) return res.status(503).json({ message: 'Feedback service not configured.' });
     try {
         const { Question } = getFeedbackModels();
@@ -59,9 +60,9 @@ router.delete('/questions/:id', async (req, res) => {
 });
 
 /**
- * GET /api/responses/all - Get all responses
+ * GET /api/responses/all - Get all responses (admin only)
  */
-router.get('/responses/all', async (req, res) => {
+router.get('/responses/all', requireAdminAuth, async (req, res) => {
     if (!isFeedbackEnabled()) return res.status(503).json({ message: 'Feedback service not configured.' });
     try {
         const { Response } = getFeedbackModels();
@@ -73,9 +74,9 @@ router.get('/responses/all', async (req, res) => {
 });
 
 /**
- * GET /api/responses/analytics - Get summary stats
+ * GET /api/responses/analytics - Get summary stats (admin only)
  */
-router.get('/responses/analytics', async (req, res) => {
+router.get('/responses/analytics', requireAdminAuth, async (req, res) => {
     if (!isFeedbackEnabled()) return res.status(503).json({ message: 'Feedback service not configured.' });
     try {
         const { Response } = getFeedbackModels();

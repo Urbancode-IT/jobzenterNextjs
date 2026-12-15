@@ -3,13 +3,14 @@ const mongoose = require('mongoose');
 /**
  * Optional second MongoDB connection for Feedback form (questions, trainers, responses).
  * Set FEEDBACK_MONGODB_URI in env to enable feedback API on this backend.
+ * No hardcoded credentials — feedback stays disabled until the env var is set.
  */
 let feedbackConnection = null;
 let Question = null;
 let Trainer = null;
 let Response = null;
 
-const FEEDBACK_URI = process.env.FEEDBACK_MONGODB_URI || "mongodb+srv://urbancodecompiler_db_user:Urbancode123@cluster0.ftwenuo.mongodb.net/feedbackDB?retryWrites=true&w=majority";
+const FEEDBACK_URI = String(process.env.FEEDBACK_MONGODB_URI || '').trim();
 
 if (FEEDBACK_URI) {
     try {
@@ -52,7 +53,13 @@ if (FEEDBACK_URI) {
         Response = feedbackConnection.model('Response', responseSchema, 'responses');
     } catch (err) {
         console.error('Feedback DB init error:', err.message);
+        feedbackConnection = null;
+        Question = null;
+        Trainer = null;
+        Response = null;
     }
+} else {
+    console.warn('⚠️  FEEDBACK_MONGODB_URI not set — feedback API disabled.');
 }
 
 function getFeedbackModels() {

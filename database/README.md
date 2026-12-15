@@ -13,6 +13,9 @@
    In pgAdmin, open a Query Tool for the `Jobzenter` database and run in order:
    - `database/migrations/001_initial.sql` (enquiries table)
    - `database/migrations/002_contact_messages.sql` (contact_messages table)
+   - `database/migrations/003_leads.sql` (central `leads`, `lead_events`, `admin_users`)
+
+   Or after deploy: `GET /api/admin/migrate-leads?key=MIGRATE_SECRET`
 
 4. **Email (contact form)**  
    Set in `.env.local`: `ADMIN_EMAIL`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`.  
@@ -25,7 +28,11 @@
    `npm run dev`  
    - Health: [http://localhost:3000/api/health](http://localhost:3000/api/health)  
    - Enquiries: [http://localhost:3000/api/enquiries](http://localhost:3000/api/enquiries) (GET list, POST create)  
-   - Contact: `POST /api/contact` – Reach Us and Study Abroad forms submit here (store in DB + email admin + confirmation to student).
+   - Leads: `POST /api/leads` – central Postgres + Zen dual-write  
+   - Lead Admin UI: [http://localhost:3000/lead-admin](http://localhost:3000/lead-admin)  
+   - Contact: `POST /api/contact` – store in DB + email admin + confirmation to student + lead dual-write  
+
+   Full API reference: `docs/LEAD_ADMIN_API.md`
 
 ### Deploy (e.g. Render)
 

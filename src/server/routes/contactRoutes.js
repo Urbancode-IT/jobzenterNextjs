@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { submitContact } from "@/server/controllers/contactController.js";
+import { enforceRateLimit } from "@/server/security/rateLimit.js";
 
 /**
  * POST /api/contact – contact form submission (Reach Us + Study Abroad).
@@ -7,6 +8,13 @@ import { submitContact } from "@/server/controllers/contactController.js";
  * For Study Abroad: first_name = full name, last_name optional, source = 'study-abroad' or 'StudyAbroadEnquiry'.
  */
 export async function handlePostContact(request) {
+  const limited = enforceRateLimit(request, {
+    name: "contact",
+    limit: 8,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   let body;
   try {
     body = await request.json();

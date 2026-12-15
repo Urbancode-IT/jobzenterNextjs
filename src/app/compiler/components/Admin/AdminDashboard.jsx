@@ -14,8 +14,11 @@ const AdminDashboard = () => {
     const [problems, setProblems] = useState([]);
     const [loading, setLoading] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-    const [isAuthenticated, setIsAuthenticated] = useState(sessionStorage.getItem('adminAuth') === 'true');
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        typeof window !== 'undefined' && Boolean(sessionStorage.getItem('adminAuthToken'))
+    );
     const [loginData, setLoginData] = useState({ id: '', password: '' });
+    const [isLoggingIn, setIsLoggingIn] = useState(false);
     const [isBulkUploading, setIsBulkUploading] = useState(false);
     const [uploadProgress, setUploadProgress] = useState({ current: 0, total: 0 });
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -67,19 +70,38 @@ const AdminDashboard = () => {
         }
     }, [activeTab, newProblem.topic, isAuthenticated]);
 
-    const handleLogin = (e) => {
+    const handleLogin = async (e) => {
         e.preventDefault();
-        if (loginData.id === 'Urbancode' && loginData.password === 'Codeurban@123') {
+        if (isLoggingIn) return;
+        setIsLoggingIn(true);
+        try {
+            const response = await fetch('/api/compiler-admin/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    id: loginData.id,
+                    password: loginData.password,
+                }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data?.token) {
+                toast.error(data?.error || 'Invalid Credentials');
+                return;
+            }
+            sessionStorage.setItem('adminAuthToken', data.token);
+            sessionStorage.removeItem('adminAuth');
             setIsAuthenticated(true);
-            sessionStorage.setItem('adminAuth', 'true');
             toast.success('Welcome Back, Admin!');
-        } else {
-            toast.error('Invalid Credentials');
+        } catch {
+            toast.error('Login failed. Please try again.');
+        } finally {
+            setIsLoggingIn(false);
         }
     };
 
     const handleLogout = () => {
         setIsAuthenticated(false);
+        sessionStorage.removeItem('adminAuthToken');
         sessionStorage.removeItem('adminAuth');
         toast.success('Logged out');
     };
@@ -293,8 +315,8 @@ const AdminDashboard = () => {
                                 </button>
                             </div>
                         </div>
-                        <button type="submit" className="login-submit-btn">
-                            Sign In
+                        <button type="submit" className="login-submit-btn" disabled={isLoggingIn}>
+                            {isLoggingIn ? 'Signing In...' : 'Sign In'}
                         </button>
                     </form>
                     <div className="login-footer">

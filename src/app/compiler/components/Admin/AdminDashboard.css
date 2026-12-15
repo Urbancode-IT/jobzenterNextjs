@@ -41,8 +41,8 @@
 }
 
 :root {
-    --primary-color: #10b981;
-    --primary-hover: #059669;
+    --primary-color: #fdf001;
+    --primary-hover: #1a1a1a;
     --bg-dashboard: #f8fafc;
     --bg-sidebar: #1e293b;
     --sidebar-width: 280px;
@@ -78,7 +78,7 @@
 
 .bubble {
     position: absolute;
-    background: rgba(16, 185, 129, 0.1);
+    background: rgba(253, 240, 1, 0.1);
     border-radius: 50%;
     filter: blur(40px);
     animation: float 15s infinite ease-in-out;
@@ -115,7 +115,7 @@
     right: 20%;
     top: 10%;
     animation-delay: -8s;
-    background: rgba(16, 185, 129, 0.05);
+    background: rgba(253, 240, 1, 0.05);
 }
 
 .bubble:nth-child(5) {
@@ -205,7 +205,7 @@
     font-weight: 800;
     font-size: 1.5rem;
     margin: 0 auto 24px;
-    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 8px 16px rgba(253, 240, 1, 0.3);
 }
 
 .login-header {
@@ -247,7 +247,7 @@
 .login-card .input-wrapper input:focus {
     background: rgba(255, 255, 255, 0.08);
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+    box-shadow: 0 0 0 4px rgba(253, 240, 1, 0.15);
 }
 
 .login-submit-btn {
@@ -262,14 +262,14 @@
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     margin-top: 12px;
-    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 10px 15px -3px rgba(253, 240, 1, 0.3);
     letter-spacing: 0.01em;
 }
 
 .login-submit-btn:hover {
-    background: linear-gradient(135deg, var(--primary-hover) 0%, #059669 100%);
+    background: linear-gradient(135deg, var(--primary-hover) 0%, #1a1a1a 100%);
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 20px 25px -5px rgba(253, 240, 1, 0.4);
 }
 
 .login-submit-btn:active {
@@ -327,7 +327,7 @@
     display: flex;
     min-height: 100vh;
     background-color: var(--bg-dashboard);
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
 }
 
 /* Sidebar Styling */
@@ -391,7 +391,7 @@
 .nav-item.active {
     background: var(--primary-color);
     color: var(--text-white);
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 4px 12px rgba(253, 240, 1, 0.3);
 }
 
 .sidebar-footer {
@@ -474,7 +474,7 @@
 
 .nav-tab:hover {
     color: var(--primary-color);
-    background: rgba(16, 185, 129, 0.05);
+    background: rgba(253, 240, 1, 0.05);
 }
 
 .nav-tab.active {
@@ -569,7 +569,7 @@
 .stat-card:hover {
     transform: translateY(-6px);
     border-color: var(--primary-color);
-    box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1), 0 10px 10px -5px rgba(16, 185, 129, 0.04);
+    box-shadow: 0 20px 25px -5px rgba(253, 240, 1, 0.1), 0 10px 10px -5px rgba(253, 240, 1, 0.04);
 }
 
 .stat-icon {
@@ -583,13 +583,13 @@
 }
 
 .stat-icon.emerald {
-    background: #ecfdf5;
-    color: #10b981;
+    background: #fffce8;
+    color: #fdf001;
 }
 
 .stat-icon.blue {
-    background: #eff6ff;
-    color: #3b82f6;
+    background: #fdf894;
+    color: #1a1a1a;
 }
 
 .stat-icon.amber {
@@ -662,7 +662,7 @@
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 0 4px rgba(253, 240, 1, 0.1);
     background: white;
 }
 
@@ -696,16 +696,16 @@
 }
 
 .admin-btn.primary {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    background: #1c1d20;
     color: white;
     width: 100%;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+    box-shadow: 0 4px 12px rgba(253, 240, 1, 0.2);
 }
 
 .admin-btn.primary:hover {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, #111111 100%);
     transform: translateY(-2px) scale(1.01);
-    box-shadow: 0 12px 20px -5px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 12px 20px -5px rgba(253, 240, 1, 0.4);
 }
 
 .admin-btn.primary:active {
@@ -753,7 +753,7 @@
 .search-box input:focus {
     background: white;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 0 4px rgba(253, 240, 1, 0.1);
     outline: none;
 }
 
@@ -825,9 +825,9 @@
 }
 
 .admin-btn.icon.edit:hover {
-    border-color: #10b981;
-    color: #10b981;
-    background: #ecfdf5;
+    border-color: #fdf001;
+    color: #fdf001;
+    background: #fffce8;
 }
 
 .admin-btn.icon.delete:hover {
@@ -940,7 +940,7 @@
     background: white;
     border-color: var(--primary-color);
     transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 10px 15px -3px rgba(253, 240, 1, 0.1);
     color: var(--primary-color);
 }
 
@@ -969,7 +969,7 @@
 
 .progress-bar-fill {
     height: 100%;
-    background: #10b981;
+    background: #fdf001;
     transition: width 0.3s ease;
 }
 

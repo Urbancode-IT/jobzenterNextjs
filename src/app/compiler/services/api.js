@@ -97,6 +97,13 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
     config.baseURL = getApiBaseUrl();
+    if (typeof window !== 'undefined') {
+        const token = sessionStorage.getItem('adminAuthToken');
+        if (token) {
+            config.headers = config.headers || {};
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+    }
     return config;
 });
 

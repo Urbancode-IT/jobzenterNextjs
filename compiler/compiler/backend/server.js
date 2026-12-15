@@ -14,6 +14,7 @@ const userProgressRoutes = require('./routes/userProgressRoutes');
 const studentRoutes = require('./routes/studentRoutes');
 const quizRoutes = require('./routes/quizRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 
 // Initialize Express app
 const app = express();
@@ -67,6 +68,7 @@ app.get('/', (req, res) => {
 });
 
 // API Routes
+app.use('/api/admin', adminRoutes);
 app.use('/api/problems', problemRoutes);
 app.use('/api/progress', userProgressRoutes);
 app.use('/api/students', studentRoutes);

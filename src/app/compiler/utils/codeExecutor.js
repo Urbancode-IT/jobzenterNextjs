@@ -1025,7 +1025,7 @@ def input(prompt=None):
   <script src="https://unpkg.com/@angular/forms@12.2.16/bundles/forms.umd.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; padding: 20px; margin: 0; background: #fff; color: #1e293b; }
+    body { font-family: system-ui, sans-serif; padding: 20px; margin: 0; background: #fff; color: #1e293b; }
     .status-container { text-align: center; padding: 40px; color: #64748b; font-size: 14px; background: #f8fafc; border-radius: 12px; margin: 20px; border: 1px dashed #e2e8f0; }
     #console-logs { 
         position: fixed; bottom: 0; left: 0; right: 0;

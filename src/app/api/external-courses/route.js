@@ -1,16 +1,29 @@
 import { NextResponse } from "next/server";
 
+/**
+ * GET /api/external-courses
+ *
+ * Required env:
+ * - EXTERNAL_COURSES_API_KEY (required; no insecure default)
+ * - EXTERNAL_COURSES_API_URL (optional override)
+ */
+
 const API_URL =
   process.env.EXTERNAL_COURSES_API_URL ||
   "https://api.zen-urbancode.in/leads/external-courses/jobzenter";
 
 function resolveApiKey(raw) {
-  const value = String(raw || "MY_SUPER_SECRET_KEY").trim().replace(/^["']|["']$/g, "");
+  if (raw == null || String(raw).trim() === "") {
+    return null;
+  }
+  const value = String(raw).trim().replace(/^["']|["']$/g, "");
   const match = value.match(/^x-api-key\s*:\s*(.+)$/i);
-  return (match ? match[1] : value).trim();
+  return (match ? match[1] : value).trim() || null;
 }
 
-const API_KEY = resolveApiKey(process.env.EXTERNAL_COURSES_API_KEY);
+function getApiKey() {
+  return resolveApiKey(process.env.EXTERNAL_COURSES_API_KEY);
+}
 
 function pickCourse(item) {
   if (typeof item === "string") {
@@ -56,6 +69,18 @@ function extractList(payload) {
 }
 
 export async function GET() {
+  const API_KEY = getApiKey();
+  if (!API_KEY) {
+    return NextResponse.json(
+      {
+        error:
+          "Courses service is not configured. Set EXTERNAL_COURSES_API_KEY on the server.",
+        courses: [],
+      },
+      { status: 503 }
+    );
+  }
+
   try {
     const res = await fetch(API_URL, {
       headers: {
