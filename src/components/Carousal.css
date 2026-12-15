@@ -2,265 +2,225 @@
   margin-top: 30px;
   padding: 0 0 40px;
   width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-inter), sans-serif;
+  box-sizing: border-box;
 }
 
 .placement-home-card {
-  background: transparent;
-  border-radius: 0;
-  padding: 24px 24px 28px;
-  box-shadow: none;
+  background: #fff7cc;
+  border-radius: 24px;
+  padding: 36px 40px 44px;
   position: relative;
-  overflow: visible;
+  overflow: hidden;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   text-align: center;
 }
 
-.placement-home-card::after {
-  content: none;
-}
-
-.placement-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border: 1px solid #efab2b;
-  border-radius: 999px;
-  color: #9a5a00;
-  font-weight: 600;
-  background: #fff8de;
-  font-size: 0.95rem;
-  margin: 0 auto;
-}
-
 .placement-main-title {
-  margin: 14px 0 10px;
-  color: #20150f;
+  margin: 0 0 10px;
+  color: #ffb800;
   font-size: 2.55rem;
   line-height: 1.2;
   font-weight: 600;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 .placement-main-title.title-sweep {
-  background: linear-gradient(
-    90deg,
-    #1a1a1a 0%,
-    #1a1a1a 20%,
-    #f4ea17 50%,
-    #1a1a1a 80%,
-    #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: placementTitleSweep 1.5s ease forwards;
+  color: #ffb800;
+  animation: placementTitleIn 0.8s ease forwards;
 }
 
-@keyframes placementTitleSweep {
-  0% {
-    background-position: 100% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
+@keyframes placementTitleIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .placement-quote {
   margin: 0;
-  color: #6f6a62;
-  font-size: clamp(1rem, 1.25vw, 1.35rem);
-  font-style: normal;
-  max-width: 760px;
-  font-family: inherit;
-  margin-left: auto;
-  margin-right: auto;
+  color: #4f4f4f;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  font-family: var(--font-inter), sans-serif;
 }
 
-.placement-stats-row {
-  display: flex;
-  gap: 24px;
-  margin-top: 24px;
-  align-items: stretch;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.placement-stat-item h3 {
-  margin: 0;
-  color: #231710;
-  font-weight: 700;
-  font-size: clamp(1.55rem, 2.4vw, 2.25rem);
-  line-height: 1;
-  font-family: inherit;
-}
-
-.placement-stat-item h3 span {
-  color: #d67b00;
-}
-
-.placement-stat-item p {
-  margin: 6px 0 0;
-  text-transform: uppercase;
-  letter-spacing: 1.1px;
-  color: #a39a8f;
-  font-size: 0.8rem;
-  font-family: inherit;
-}
-
-.placement-stat-divider {
-  width: 1px;
-  min-height: 74px;
-  background: #d5cfbf;
-}
-
-.placement-logo-train {
-  margin-top: 24px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.placement-logo-row {
+/* ---- Continuous logo train (right to left, slow) ---- */
+.placement-marquee {
+  margin-top: 30px;
   overflow: hidden;
   width: 100%;
-  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-  padding-top: 6px;
-  padding-bottom: 6px;
+  cursor: pointer;
+  text-align: left;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
 }
 
-.placement-logo-track {
-  width: max-content;
+.placement-marquee-track {
   display: flex;
-  gap: 8px;
-  animation: logoTrainLeft 36s linear infinite;
+  width: max-content;
+  animation: placementTrainLeft var(--placement-marquee-duration, 70s) linear infinite;
   will-change: transform;
 }
 
-.placement-logo-row.is-reverse .placement-logo-track {
-  animation-name: logoTrainRight;
+/* Click to pause / resume (toggled from JSX) */
+.placement-marquee-track.is-paused {
+  animation-play-state: paused;
 }
 
-.placement-logo-item {
-  flex: 0 0 158px;
-  padding: 0;
+/* Hover also pauses on devices with a real pointer */
+@media (hover: hover) and (pointer: fine) {
+  .placement-marquee:hover .placement-marquee-track {
+    animation-play-state: paused;
+  }
 }
 
-.placement-logo-box {
-  background: #f8f7f3;
-  border: 1px solid #ecdca2;
-  border-radius: 10px;
-  padding: 9px 9px;
-  min-height: 72px;
+/* One full set of companies = 25% of the 4-copy track */
+@keyframes placementTrainLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+/* Fixed-width slots keep the loop seamless for any number of companies */
+.placement-company-item {
+  flex: 0 0 360px;
+  padding: 0 11px;
+  box-sizing: border-box;
   display: flex;
-  flex-direction: column;
+}
+
+.placement-company-card {
+  border-radius: 20px;
+  padding: 24px 24px 26px;
+  min-height: 190px;
+  flex: 1;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.placement-company-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.placement-company-card--tcs {
+  background: linear-gradient(135deg, #f9f697 0%, #FFD400 100%);
+}
+
+.placement-company-card--zoho {
+  background: linear-gradient(135deg, #b7a6e3 0%, #d3c6f0 100%);
+}
+
+.placement-company-card--infosys {
+  background: linear-gradient(135deg, #7dd3f0 0%, #aee9fb 100%);
+}
+
+.placement-company-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+  margin-bottom: 16px;
+  padding: 8px;
 }
 
-.placement-logo-box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(115, 84, 34, 0.1);
-}
-
-.placement-logo-wrap {
-  width: 120px;
-  height: 32px;
-  position: relative;
-}
-
-.placement-logo-image {
+.placement-company-logo-img {
+  width: 100%;
+  height: auto;
   object-fit: contain;
+  display: block;
 }
 
-.placement-logo-box p {
-  margin: 8px 0 0;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: #a9a39c;
-  font-size: 0.78rem;
-  font-weight: 600;
-  font-family: inherit;
+.placement-company-title {
+  margin: 0 0 10px;
+  color: #1a1a1a;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-family: var(--font-inter), sans-serif;
 }
 
-@keyframes logoTrainLeft {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes logoTrainRight {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
+.placement-company-text {
+  margin: 0;
+  color: #333333;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.55;
+  font-family: var(--font-inter), sans-serif;
 }
 
 @media (max-width: 991px) {
-  .placement-home-section {
-    margin-top: 22px;
-  }
-
   .placement-home-card {
-    padding: 24px 14px 28px;
+    padding: 32px 24px 36px;
   }
 
-  .placement-stat-divider {
-    display: none;
+  .placement-company-item {
+    flex-basis: 320px;
+  }
+  .placement-company-card { min-height: 0; }
+}
+
+@media (max-width: 768px) {
+  .placement-home-card {
+    padding: 28px 20px 32px;
+    border-radius: 20px;
   }
 
-  .placement-stats-row {
-    gap: 16px;
+  .placement-main-title {
+    font-size: 2rem;
   }
 
-  .placement-logo-item {
-    flex-basis: 144px;
+  .placement-marquee {
+    margin-top: 24px;
+  }
+
+  .placement-company-item {
+    flex: 0 0 288px;
+    flex-basis: 288px;
+  }
+
+  .placement-company-card {
+    padding: 20px 18px 22px;
   }
 }
 
 @media (max-width: 575px) {
-  .placement-main-title {
-    font-size: 1.75rem;
-  }
-
-  .placement-quote {
-    font-size: 1rem;
-    padding: 0 4px;
-  }
-
-  .placement-stat-item h3 {
-    font-size: 1.45rem;
-  }
-
-  .placement-logo-wrap {
-    width: 106px;
-    height: 30px;
-  }
-
-  .placement-stats-row {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .placement-stat-item {
-    text-align: center;
+  .placement-home-card { padding: 28px 18px 30px; border-radius: 20px; }
+  .placement-main-title { font-size: 1.75rem; }
+  .placement-quote { font-size: 0.9rem; }
+  .placement-company-item {
+    flex: 0 0 260px;
+    flex-basis: 260px;
+    padding: 0 7px;
   }
 }
 
-@media (max-width: 375px) {
+@media (max-width: 480px) {
   .placement-home-card {
-    padding: 20px 10px 24px;
+    padding: 24px 14px 28px;
   }
 
   .placement-main-title {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
+  }
+
+  .placement-company-item {
+    flex: 0 0 240px;
+    flex-basis: 240px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .placement-marquee-track {
+    animation: none;
   }
 }

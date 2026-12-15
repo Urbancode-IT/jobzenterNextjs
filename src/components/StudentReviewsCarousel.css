@@ -1,41 +1,115 @@
 .student-reviews-section {
-  background: transparent;
+  background: #ffffff;
   padding: 72px 0 96px;
-  overflow-x: hidden; /* avoid any horizontal scrollbars */
+  overflow-x: clip; /* no side scroll from the sliding track */
+  font-family: var(--font-inter), sans-serif;
 }
 
 .student-reviews-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 16px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .student-reviews-header {
   text-align: center;
-  margin-bottom: 56px;
+  margin-bottom: 48px;
+}
+
+.student-reviews-heading-block {
+  max-width: 100%;
+}
+
+.student-reviews-eyebrow {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e5b91f;
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
 }
 
 .student-reviews-title {
   margin: 0;
   font-size: 2.55rem;
   font-weight: 600;
+  line-height: 1.15;
   color: #000000;
-  display: inline-block;
-  width: fit-content;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.student-reviews-subtitle {
+  margin: 14px auto 0;
+  max-width: 720px;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #333333;
+}
+
+/* Courses page: keep SS section content, same card size as home */
+.student-reviews-section--courses {
+  background: #fefbf6;
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+}
+
+.student-reviews-section--courses .student-reviews-title {
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.student-reviews-header--split {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  text-align: left;
+  margin-bottom: 2.25rem;
+  /* Match first card left edge (carousel side padding 56px + viewport 6px) */
+  padding-left: 62px;
+  padding-right: 62px;
+  box-sizing: border-box;
+}
+
+.student-reviews-header--split .student-reviews-heading-block {
+  max-width: 520px;
+}
+
+.student-reviews-header--split .student-reviews-subtitle {
+  margin: 0;
+  max-width: 280px;
+  font-size: 0.9rem;
+  color: #888888;
+  text-align: right;
+  font-family: var(--font-manrope), var(--font-inter), sans-serif;
+}
+
+.student-reviews-section--courses .student-reviews-title .accent {
+  background: linear-gradient(90deg, #ffc928 0%, #c9a116 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .student-reviews-carousel-wrap {
   position: relative;
   padding: 0 56px;
-  padding-bottom: 24px; /* keep layout stable without forcing vertical scroll */
 }
 
 .student-reviews-viewport {
-  /* Hide horizontal sliding, but allow the overlapping bottom pill to show */
-  overflow-x: hidden;
-  overflow-y: visible;
+  /* Small padding so the sliding cards / hover lift are never
+     clipped at the edges of the viewport. */
+  overflow: hidden;
   width: 100%;
+  padding: 10px 6px 14px;
+  margin: -10px -6px -14px;
+  box-sizing: border-box;
 }
 
 .student-reviews-track {
@@ -47,128 +121,156 @@
 
 .student-review-card {
   position: relative;
-  background: #fdf8d4;
-  border-radius: 14px;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
-  padding: 18px 16px 68px;
+  background: transparent;
+  padding: 24px 24px 56px;
   display: flex;
   flex-direction: column;
-  height: 286px;
+  height: 340px;
+  box-sizing: border-box;
   overflow: visible;
+  transition: transform 0.3s ease;
+}
+
+.student-review-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Stepped silhouette (narrow top tier + full-width bottom tier) */
+.student-review-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.student-review-head,
+.student-review-text {
+  position: relative;
   z-index: 1;
 }
 
-.student-review-card::before {
-  content: "";
-  position: absolute;
-
-  left: -10px;
-  top:-10px;
-  transform: translate(4px, 4px);
-  width: 100%;
-  height: 100%;
-  border-radius: 12px;
-  background: #d1d1d1;
-  z-index: -1;
+/* Soft cream fill from the reference screenshot (#fffbef / #fffced) */
+.student-review-shape path {
+  fill: #fffbef;
+  stroke: #f9c768;
+  stroke-width: 1.75px;
 }
 
-.student-review-quote {
+.student-review-card:hover .student-review-shape path {
+  fill: #fffced;
+  stroke: #ffc928;
+}
+
+/* Yellow initials circle sitting in the notch, top-right */
+.student-review-initials {
+  position: absolute;
+  top: 12px;
+  right: 6px;
+  z-index: 2;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  background: #ffc928;
+  color: #ffffff;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  color: rgba(0, 0, 0, 0.42);
-  font-size: 34px;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   line-height: 1;
-  margin-bottom: 12px;
-}
-
-.student-review-text {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: #1a1a1a;
-  font-weight: 400;
-  letter-spacing: 0;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-}
-
-.student-review-footer {
-  /* Overlapping white pill at bottom-left (Figma style) */
-  position: absolute;
-  left: 18px;
-  bottom: 18px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: #ffffff;
-  border-radius: 9999px;
-  padding: 8px 16px 8px 8px;
-  min-width: 188px;
-  border: 1px solid #ececec;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.16);
-  max-width: calc(100% - 24px);
-}
-
-.student-review-avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 9999px;
-  object-fit: cover;
   flex-shrink: 0;
-  border: 1px solid #efefef;
 }
 
-.student-review-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  flex: 1 1 auto;
+.student-review-head {
+  /* Sits inside the narrow top tier; its height
+     pushes the review text below the step. */
+  min-height: 92px;
+  padding-right: 72px;
+  box-sizing: border-box;
 }
 
 .student-review-name {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.25;
+  font-size: 17px;
+  line-height: 1.3;
   font-weight: 700;
-  color: #0f0f0f;
+  color: #ffb800;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
 }
 
 .student-review-role {
-  margin: 0;
-  font-size: 10px;
-  line-height: 1.2;
-  color: #6b6b6b;
-  font-weight: 500;
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #1a1a1a;
+  font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
 }
 
+.student-review-text {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #555555;
+  font-weight: 400;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+}
+
+/* Star rating, bottom-right (e.g. ★ 4.5/5) */
+.student-review-rating {
+  position: absolute;
+  right: 20px;
+  bottom: 16px;
+  z-index: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: #1a1a1a;
+}
+
+.student-review-rating svg {
+  font-size: 14px;
+  color: #ffc928;
+}
+
+/* ── Left / right arrows ── */
 .student-reviews-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 9999px;
-  background: #dddddd;
-  border: 1px solid rgba(0, 0, 0, 0.03);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 10;
   user-select: none;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.student-reviews-nav:hover:not(:disabled) {
+  background: #ffc928;
+  border-color: #ffc928;
 }
 
 .student-reviews-nav:disabled {
@@ -177,42 +279,67 @@
 }
 
 .student-reviews-nav--prev {
-  display: none;
+  left: 0;
 }
 
 .student-reviews-nav--next {
-  right: -10px;
+  right: 0;
 }
 
 .student-reviews-nav svg {
-  color: #5d5d5d;
-  font-size: 28px;
+  color: #1a1a1a;
+  font-size: 24px;
 }
 
 @media (max-width: 991.98px) {
   .student-reviews-section {
     padding: 72px 0;
   }
+
   .student-reviews-title {
     font-size: 34px;
   }
 
-  .student-review-card {
-    height: 280px;
+  .student-reviews-header--split {
+    padding-left: 32px;
+    padding-right: 32px;
   }
 
-  .student-review-text {
-    font-size: 14px;
-    -webkit-line-clamp: 5;
+  .student-reviews-carousel-wrap {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .student-review-card {
+    height: 320px;
   }
 
   .student-reviews-nav--prev {
-    display: flex;
     left: 4px;
   }
 
   .student-reviews-nav--next {
     right: 4px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .student-reviews-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .student-reviews-header--split .student-reviews-subtitle {
+    max-width: none;
+    text-align: left;
+  }
+
+  .student-reviews-carousel-wrap {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
 
@@ -222,17 +349,28 @@
     padding: 40px 0 120px;
   }
 
+  /* Align with mobile carousel inset (wrap 4px + viewport 6px) */
+  .student-reviews-header--split {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
   .student-reviews-container {
     padding: 0 12px;
   }
 
   .student-reviews-header {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
 
   .student-reviews-title {
     font-size: 1.65rem;
     line-height: 1.2;
+  }
+
+  .student-reviews-subtitle {
+    font-size: 0.9rem;
+    margin-top: 10px;
   }
 
   /* Nav under the card on phones — frees side space from floats */
@@ -266,7 +404,6 @@
   }
 
   .student-reviews-nav--prev {
-    display: inline-flex;
     grid-area: prev;
     justify-self: end;
     left: auto;
@@ -274,7 +411,6 @@
   }
 
   .student-reviews-nav--next {
-    display: inline-flex;
     grid-area: next;
     justify-self: start;
     left: auto;
@@ -283,51 +419,25 @@
 
   .student-review-card {
     height: auto;
-    min-height: 220px;
-    border-radius: 14px;
-    padding: 16px 14px 70px;
-    box-sizing: border-box;
+    min-height: 280px;
+    padding: 20px 16px 48px;
   }
 
-  .student-review-card::before {
-    top: -4px;
-    left: -4px;
+  .student-review-initials {
+    width: 54px;
+    height: 54px;
+    top: 8px;
+    right: 4px;
+    font-size: 16px;
   }
 
-  .student-review-quote {
-    font-size: 28px;
-    margin-bottom: 8px;
+  .student-review-head {
+    min-height: 76px;
+    padding-right: 60px;
   }
 
   .student-review-text {
     font-size: 0.9rem;
-    line-height: 1.55;
-    -webkit-line-clamp: 6;
-  }
-
-  .student-review-avatar {
-    width: 36px;
-    height: 36px;
-  }
-
-  .student-review-footer {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    padding: 7px 12px 7px 7px;
-    min-width: 0;
-    max-width: calc(100% - 24px);
-    box-sizing: border-box;
-  }
-
-  .student-review-name {
-    font-size: 12px;
-    line-height: 1.2;
-  }
-
-  .student-review-role {
-    font-size: 10px;
-    line-height: 1.2;
+    -webkit-line-clamp: 7;
   }
 }
-

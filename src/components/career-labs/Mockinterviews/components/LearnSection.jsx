@@ -1,35 +1,36 @@
 'use client';
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import "./LearnSection.css";
 
 const cards = [
   {
-    img: "/Mockinterviews/learncards/learn1.jpg",
+    img: "/Mockinterviews/learncards/learn1.webp",
     title: "Real-Time Interview Simulation",
     desc: "Experience HR, technical, and managerial rounds exactly like real corporate interviews.This helps you understand expectations and reduce interview anxiety.",
   },
   {
-    img: "/Mockinterviews/learncards/learn2.jpg",
+    img: "/Mockinterviews/learncards/learn2.webp",
     title: "Personalized Performance Feedback",
     desc: "After each mock session, trainers provide detailed feedback on strengths and improvement areas.You receive actionable suggestions to boost your confidence and clarity.",
   },
   {
-    img: "/Mockinterviews/learncards/learn3.jpg",
+    img: "/Mockinterviews/learncards/learn3.webp",
     title: "HR Question Mastery &amp;Behavioral Training",
     desc: "Get prepared for the most commonly asked HR and behavioral questions using structured response techniques. You learn how to communicate clearly, rofessionally, and confidently.",
   },
   {
-    img: "/Mockinterviews/learncards/learn4.jpg",
+    img: "/Mockinterviews/learncards/learn4.webp",
     title: "Domain-Specific Technical Practice",
     desc: "Mock interviews are tailored to your field — IT, software, testing, data, cloud, or non-tech.You practice role-specific technical questions and real-world problem-solving.",
   },
   {
-    img: "/Mockinterviews/learncards/learn5.jpg",
+    img: "/Mockinterviews/learncards/learn5.webp",
     title: "Body Language &amp;Communication Coaching",
     desc: "We assess your tone, posture, eye contact, and overall presentation.This helps you refine your communication style and leave a strong first impression.",
   },
   {
-    img: "/Mockinterviews/learncards/learn6.jpg",
+    img: "/Mockinterviews/learncards/learn6.webp",
     title: "Final Readiness &amp; Interview Strategy ",
     desc: "You learn how to approach interviews strategically, handle pressure, and answer tricky questions. By the end, you walk in confident, prepared, and fully interview-ready.",
   },
@@ -65,7 +66,7 @@ const LearnSection = () => {
 
   return (
     <section className="learn-section container-fluid text-center">
-      <h2 ref={titleRef} className={`section-title ${titleVisible ? "title-sweep" : ""}`}>
+      <h2 ref={titleRef} className={`section-title ${titleVisible ? "title-sweep-benefits" : ""}`}>
        Importance of Mock Interview <br /> 
       </h2>
       <p className="section-desc">
@@ -93,7 +94,7 @@ const LearnSection = () => {
                   fillOpacity="0.3"
                 />
               </svg>
-              <img src={card.img} alt={card.title} />
+              <Image src={card.img} alt={card.title} width={735} height={490} />
               <h3 className="feature-title">{card.title}</h3>
               <p className="feature-desc">{card.desc}</p>
             </div>

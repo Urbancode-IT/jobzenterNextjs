@@ -1,0 +1,654 @@
+{
+  "/Background.webp": {
+    "width": 1440,
+    "height": 1060
+  },
+  "/bee.webp": {
+    "width": 955,
+    "height": 1024
+  },
+  "/black.webp": {
+    "width": 121,
+    "height": 117
+  },
+  "/blogs/automation.webp": {
+    "width": 626,
+    "height": 249
+  },
+  "/blogs/aws.webp": {
+    "width": 734,
+    "height": 413
+  },
+  "/blogs/Breaking.webp": {
+    "width": 5184,
+    "height": 3456
+  },
+  "/blogs/business.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/blogs/CCNA.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/blogs/full stack.webp": {
+    "width": 896,
+    "height": 1088
+  },
+  "/blogs/fullstack.webp": {
+    "width": 5897,
+    "height": 3931
+  },
+  "/blogs/hero.webp": {
+    "width": 4096,
+    "height": 2731
+  },
+  "/blogs/learning.webp": {
+    "width": 5760,
+    "height": 3840
+  },
+  "/blogs/medical-billing-v3.webp": {
+    "width": 1200,
+    "height": 801
+  },
+  "/blogs/software testing.webp": {
+    "width": 735,
+    "height": 418
+  },
+  "/circle.webp": {
+    "width": 95,
+    "height": 96
+  },
+  "/courses/aboutus/about1.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/aboutus/about2.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/aboutus/about3.webp": {
+    "width": 1200,
+    "height": 957
+  },
+  "/courses/aboutus/about4.webp": {
+    "width": 626,
+    "height": 417
+  },
+  "/courses/aboutus/abouthero.webp": {
+    "width": 4000,
+    "height": 2242
+  },
+  "/courses/aboutus/Who1.webp": {
+    "width": 4096,
+    "height": 2734
+  },
+  "/courses/aboutus/Who2.webp": {
+    "width": 374,
+    "height": 561
+  },
+  "/courses/aboutus/Who3.webp": {
+    "width": 561,
+    "height": 374
+  },
+  "/courses/aws-logo.webp": {
+    "width": 485,
+    "height": 347
+  },
+  "/courses/aws_3d.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/Azure Cloud.webp": {
+    "width": 960,
+    "height": 600
+  },
+  "/courses/ccnp.webp": {
+    "width": 700,
+    "height": 466
+  },
+  "/courses/Cloud DevOps.webp": {
+    "width": 736,
+    "height": 1104
+  },
+  "/courses/data-analytics-excel.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/courses/data-analytics-power-bi.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/data-analytics-python.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/courses/data-analytics-sql.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/courses/Docker.webp": {
+    "width": 1200,
+    "height": 776
+  },
+  "/courses/dotnet.webp": {
+    "width": 736,
+    "height": 736
+  },
+  "/courses/fullstack_3d.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/Google Cloud .webp": {
+    "width": 1200,
+    "height": 600
+  },
+  "/courses/Google Cloud.webp": {
+    "width": 1200,
+    "height": 600
+  },
+  "/courses/mean.webp": {
+    "width": 736,
+    "height": 736
+  },
+  "/courses/mern_3d.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/courses/python.webp": {
+    "width": 832,
+    "height": 1248
+  },
+  "/courses/selenium.webp": {
+    "width": 736,
+    "height": 414
+  },
+  "/courses/Terraform.webp": {
+    "width": 1199,
+    "height": 674
+  },
+  "/facebook.webp": {
+    "width": 15,
+    "height": 15
+  },
+  "/faq_illustration..webp": {
+    "width": 401,
+    "height": 557
+  },
+  "/faq_illustration.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/feed1.webp": {
+    "width": 361,
+    "height": 430
+  },
+  "/feed2.webp": {
+    "width": 256,
+    "height": 310
+  },
+  "/feed3.webp": {
+    "width": 254,
+    "height": 305
+  },
+  "/feed4.webp": {
+    "width": 735,
+    "height": 683
+  },
+  "/feed5.webp": {
+    "width": 251,
+    "height": 311
+  },
+  "/feed6.webp": {
+    "width": 255,
+    "height": 301
+  },
+  "/Girl.webp": {
+    "width": 502,
+    "height": 493
+  },
+  "/hero-banner.webp": {
+    "width": 2400,
+    "height": 1200
+  },
+  "/hero-boy.webp": {
+    "width": 800,
+    "height": 800
+  },
+  "/instagram.webp": {
+    "width": 15,
+    "height": 15
+  },
+  "/interns.webp": {
+    "width": 1280,
+    "height": 720
+  },
+  "/interviewtraining.webp": {
+    "width": 1200,
+    "height": 939
+  },
+  "/jzHead.webp": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/jzHead.png.webp": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/Life cycle.webp": {
+    "width": 5760,
+    "height": 4944
+  },
+  "/log.webp": {
+    "width": 408,
+    "height": 392
+  },
+  "/logo.webp": {
+    "width": 1777,
+    "height": 507
+  },
+  "/mncs/amazon.webp": {
+    "width": 610,
+    "height": 409
+  },
+  "/mncs/avatar1.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/mncs/avatar2.webp": {
+    "width": 626,
+    "height": 626
+  },
+  "/mncs/avatar3.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/mncs/avatar4.webp": {
+    "width": 626,
+    "height": 626
+  },
+  "/mncs/avatar5.webp": {
+    "width": 512,
+    "height": 512
+  },
+  "/mncs/avatar6.webp": {
+    "width": 613,
+    "height": 626
+  },
+  "/mncs/avatar7.webp": {
+    "width": 736,
+    "height": 736
+  },
+  "/mncs/capgemini.webp": {
+    "width": 691,
+    "height": 361
+  },
+  "/mncs/cisco.webp": {
+    "width": 687,
+    "height": 363
+  },
+  "/mncs/deloitte.webp": {
+    "width": 640,
+    "height": 360
+  },
+  "/mncs/freshworks.webp": {
+    "width": 577,
+    "height": 433
+  },
+  "/mncs/github.webp": {
+    "width": 590,
+    "height": 389
+  },
+  "/mncs/hcl.webp": {
+    "width": 700,
+    "height": 274
+  },
+  "/mncs/ibm.webp": {
+    "width": 645,
+    "height": 387
+  },
+  "/mncs/img1.webp": {
+    "width": 4096,
+    "height": 2296
+  },
+  "/mncs/img2.webp": {
+    "width": 4096,
+    "height": 2730
+  },
+  "/mncs/img3.webp": {
+    "width": 2000,
+    "height": 1334
+  },
+  "/mncs/img4.webp": {
+    "width": 4096,
+    "height": 2730
+  },
+  "/mncs/img5.webp": {
+    "width": 4096,
+    "height": 2731
+  },
+  "/mncs/img6.webp": {
+    "width": 4096,
+    "height": 2731
+  },
+  "/mncs/img7.webp": {
+    "width": 4096,
+    "height": 2731
+  },
+  "/mncs/img8.webp": {
+    "width": 4096,
+    "height": 2731
+  },
+  "/mncs/infosys.webp": {
+    "width": 691,
+    "height": 361
+  },
+  "/mncs/lifecycle-mob.webp": {
+    "width": 1760,
+    "height": 3824
+  },
+  "/mncs/lifecycle.webp": {
+    "width": 5760,
+    "height": 4288
+  },
+  "/mncs/logo.webp": {
+    "width": 2438,
+    "height": 530
+  },
+  "/mncs/microsoft.webp": {
+    "width": 619,
+    "height": 403
+  },
+  "/mncs/oracle.webp": {
+    "width": 666,
+    "height": 375
+  },
+  "/mncs/paypal.webp": {
+    "width": 666,
+    "height": 375
+  },
+  "/mncs/tcs.webp": {
+    "width": 512,
+    "height": 206
+  },
+  "/mncs/zoho.webp": {
+    "width": 517,
+    "height": 483
+  },
+  "/Mockinterviews/image.webp": {
+    "width": 500,
+    "height": 500
+  },
+  "/Mockinterviews/interview.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/learncards/learn1.webp": {
+    "width": 735,
+    "height": 490
+  },
+  "/Mockinterviews/learncards/learn2.webp": {
+    "width": 736,
+    "height": 414
+  },
+  "/Mockinterviews/learncards/learn3.webp": {
+    "width": 736,
+    "height": 414
+  },
+  "/Mockinterviews/learncards/learn4.webp": {
+    "width": 567,
+    "height": 380
+  },
+  "/Mockinterviews/learncards/learn5.webp": {
+    "width": 736,
+    "height": 552
+  },
+  "/Mockinterviews/learncards/learn6.webp": {
+    "width": 600,
+    "height": 400
+  },
+  "/Mockinterviews/man.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/Mission.webp": {
+    "width": 4122,
+    "height": 1650
+  },
+  "/Mockinterviews/resume.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/resume1.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/resume2.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/resume3.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/resume4.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Mockinterviews/resume5.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/outlineCircle.webp": {
+    "width": 121,
+    "height": 117
+  },
+  "/place1.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/questionmark.webp": {
+    "width": 51,
+    "height": 82
+  },
+  "/reach-us/hero.webp": {
+    "width": 4096,
+    "height": 1098
+  },
+  "/reach-us/reachushero.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/student.webp": {
+    "width": 1200,
+    "height": 900
+  },
+  "/Study-Abroad/683a89b53e696e5aab92e16a7b287caa.jpg.webp": {
+    "width": 736,
+    "height": 1311
+  },
+  "/Study-Abroad/aabout1.webp": {
+    "width": 736,
+    "height": 736
+  },
+  "/Study-Abroad/about2.webp": {
+    "width": 600,
+    "height": 600
+  },
+  "/Study-Abroad/about3.webp": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/Study-Abroad/arrow.webp": {
+    "width": 1200,
+    "height": 800
+  },
+  "/Study-Abroad/Australia.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/Study-Abroad/canada.webp": {
+    "width": 6804,
+    "height": 3400
+  },
+  "/Study-Abroad/Container.webp": {
+    "width": 720,
+    "height": 612
+  },
+  "/Study-Abroad/Containerrrr.webp": {
+    "width": 720,
+    "height": 612
+  },
+  "/Study-Abroad/Georgia.webp": {
+    "width": 832,
+    "height": 1456
+  },
+  "/Study-Abroad/Germany.webp": {
+    "width": 1000,
+    "height": 1500
+  },
+  "/Study-Abroad/hero-bg.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Study-Abroad/Ireland.webp": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/Study-Abroad/Kazakhstan.webp": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/Study-Abroad/Kyrgyzstan.webp": {
+    "width": 736,
+    "height": 1318
+  },
+  "/Study-Abroad/mbbs.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/Study-Abroad/Newzealand.webp": {
+    "width": 769,
+    "height": 1500
+  },
+  "/Study-Abroad/Philippines.webp": {
+    "width": 1200,
+    "height": 1800
+  },
+  "/Study-Abroad/Russia.webp": {
+    "width": 736,
+    "height": 1095
+  },
+  "/Study-Abroad/Singapore.webp": {
+    "width": 1536,
+    "height": 1024
+  },
+  "/Study-Abroad/UK.webp": {
+    "width": 5612,
+    "height": 3748
+  },
+  "/Study-Abroad/USA.webp": {
+    "width": 5184,
+    "height": 3348
+  },
+  "/Study-Abroad/Uzbekistan.webp": {
+    "width": 736,
+    "height": 920
+  },
+  "/team/Atchaya.jpg.webp": {
+    "width": 5292,
+    "height": 7120
+  },
+  "/team/jash.webp": {
+    "width": 1122,
+    "height": 1402
+  },
+  "/team/krithi.webp": {
+    "width": 6000,
+    "height": 4000
+  },
+  "/team/mukesh.webp": {
+    "width": 4000,
+    "height": 6000
+  },
+  "/team/pushparajjj.webp": {
+    "width": 1050,
+    "height": 1498
+  },
+  "/team/sangu.webp": {
+    "width": 1050,
+    "height": 1498
+  },
+  "/team/sanjai.webp": {
+    "width": 763,
+    "height": 1024
+  },
+  "/team/sanjay.webp": {
+    "width": 763,
+    "height": 1024
+  },
+  "/team/siva-sir.webp": {
+    "width": 1049,
+    "height": 1500
+  },
+  "/team/yogesh.webp": {
+    "width": 4024,
+    "height": 6024
+  },
+  "/twitter.webp": {
+    "width": 15,
+    "height": 15
+  },
+  "/Vector 1.webp": {
+    "width": 194,
+    "height": 177
+  },
+  "/Vector 2.webp": {
+    "width": 210,
+    "height": 193
+  },
+  "/women's day banner JZ.webp": {
+    "width": 4568,
+    "height": 1040
+  },
+  "/youtube.webp": {
+    "width": 15,
+    "height": 15
+  },
+  "/courses/softwareTesting.webp": {
+    "width": 1024,
+    "height": 576
+  },
+  "/courses/programmingLanguages.webp": {
+    "width": 1024,
+    "height": 571
+  },
+  "/courses/uiUxDesign.webp": {
+    "width": 735,
+    "height": 414
+  },
+  "/courses/dataEngineering.webp": {
+    "width": 1024,
+    "height": 558
+  },
+  "/courses/database.webp": {
+    "width": 736,
+    "height": 473
+  },
+  "/courses/digitalMarketing.webp": {
+    "width": 1024,
+    "height": 558
+  },
+  "/courses/crm.webp": {
+    "width": 735,
+    "height": 491
+  },
+  "/courses/automation.webp": {
+    "width": 735,
+    "height": 487
+  },
+  "/courses/languages.webp": {
+    "width": 735,
+    "height": 490
+  }
+}

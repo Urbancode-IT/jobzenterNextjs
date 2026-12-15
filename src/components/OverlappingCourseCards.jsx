@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
@@ -110,12 +111,13 @@ function CardInner({ card, isActive }) {
       </div>
 
       <div className="relative mt-auto h-[122px]">
-        <img
+        <Image
           src={card.imageSrc}
           alt=""
-          loading="lazy"
+          fill
+          sizes="340px"
           className={cx(
-            "h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
             isActive
               ? "scale-[1.16] saturate-[1.45] brightness-[1.02]"
               : "scale-[1.02] grayscale brightness-[0.72] contrast-[1.18] saturate-0"

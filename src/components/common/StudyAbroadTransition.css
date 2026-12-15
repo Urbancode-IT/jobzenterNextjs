@@ -139,7 +139,7 @@
 }
 
 .country-name-text {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 3.55rem;
   font-weight: 700;
   color: rgba(27, 42, 61, 0.78);
@@ -150,7 +150,7 @@
 
 .transition-subtext {
   margin-top: 10px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 1.2rem;
   font-weight: 600;
   color: rgba(27, 42, 61, 0.74);

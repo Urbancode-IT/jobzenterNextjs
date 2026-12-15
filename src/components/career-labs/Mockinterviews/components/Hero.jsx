@@ -1,5 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import "./Hero.css";
 
 const Hero = () => {
@@ -27,9 +28,9 @@ const Hero = () => {
   return (
     <section className="hero d-flex flex-column align-items-center justify-content-center text-center">
       <div className="container">
-        <h1 ref={headingRef} className={`hero-title ${sweepActive ? "title-sweep" : ""}`}>Mock Interviews</h1>
+        <h1 ref={headingRef} className={`hero-title ${sweepActive ? "title-sweep-benefits" : ""}`}>Mock Interviews</h1>
         <p className="hero-text">
-          Sharpen your interview skills with realistic mock sessions guided by industry experts. Get personalized feedback that builds confidence and prepares you to crack your dream job.
+          Simulate real interview pressure with structured mock rounds. Feedback helps you improve answers and communication — not a placement guarantee.
         </p>
 
         <div className="d-flex justify-content-center gap-3 mt-4">
@@ -55,7 +56,14 @@ const Hero = () => {
           </div>
 
           <div className="program-img">
-            <img src="/Mockinterviews/man.jpeg" alt="Java Program Illustration" />
+            <Image
+              src="/Mockinterviews/man.webp"
+              alt="Java Program Illustration"
+              width={1024}
+              height={1024}
+              priority
+              sizes="(max-width: 991px) 90vw, 420px"
+            />
           </div>
         </div>
       </div>

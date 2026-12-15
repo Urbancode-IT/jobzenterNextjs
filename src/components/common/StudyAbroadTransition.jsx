@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IoAirplane } from "react-icons/io5";
 import { FaGraduationCap } from "react-icons/fa";
@@ -18,14 +19,14 @@ const countries = [
 ];
 
 const featuredCountryCards = [
-  { title: "STUDY IN USA", image: "/Study-Abroad/USA.png" },
-  { title: "STUDY IN UK", image: "/Study-Abroad/UK.png" },
-  { title: "STUDY IN CANADA", image: "/Study-Abroad/canada.png" },
-  { title: "STUDY IN AUSTRALIA", image: "/Study-Abroad/Australia.png" },
-  { title: "STUDY IN GERMANY", image: "/Study-Abroad/Germany.png" },
-  { title: "STUDY IN IRELAND", image: "/Study-Abroad/Ireland.png" },
-  { title: "STUDY IN NEW ZEALAND", image: "/Study-Abroad/Newzealand.png" },
-  { title: "STUDY IN SINGAPORE", image: "/Study-Abroad/Singapore.png" }
+  { title: "STUDY IN USA", image: "/Study-Abroad/USA.webp" },
+  { title: "STUDY IN UK", image: "/Study-Abroad/UK.webp" },
+  { title: "STUDY IN CANADA", image: "/Study-Abroad/canada.webp" },
+  { title: "STUDY IN AUSTRALIA", image: "/Study-Abroad/Australia.webp" },
+  { title: "STUDY IN GERMANY", image: "/Study-Abroad/Germany.webp" },
+  { title: "STUDY IN IRELAND", image: "/Study-Abroad/Ireland.webp" },
+  { title: "STUDY IN NEW ZEALAND", image: "/Study-Abroad/Newzealand.webp" },
+  { title: "STUDY IN SINGAPORE", image: "/Study-Abroad/Singapore.webp" }
 ];
 
 const StudyAbroadTransition = ({ isVisible, onComplete }) => {
@@ -79,7 +80,13 @@ const StudyAbroadTransition = ({ isVisible, onComplete }) => {
             transition={{ duration: 2.5, ease: "easeOut" }}
             aria-hidden
           >
-            <img src="/Study-Abroad/hero-bg.png" alt="Travel inspiration" className="transition-travel-poster-img" />
+            <Image
+              src="/Study-Abroad/hero-bg.webp"
+              alt="Travel inspiration"
+              width={1024}
+              height={1024}
+              className="transition-travel-poster-img"
+            />
           </motion.div>
 
           {/* Airplane flying across */}
@@ -130,7 +137,13 @@ const StudyAbroadTransition = ({ isVisible, onComplete }) => {
                   transition={{ duration: 0.95, ease: "easeOut" }}
                   style={{ zIndex: 10 - Math.abs(offset) }}
                 >
-                  <img src={card.image} alt={card.title} className="transition-country-card-img" />
+                  <Image
+                    src={card.image}
+                    alt={card.title}
+                    width={400}
+                    height={300}
+                    className="transition-country-card-img"
+                  />
                   <div className="transition-country-card-title">{card.title}</div>
                 </motion.div>
               );

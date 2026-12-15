@@ -5,7 +5,7 @@ export const studyAbroadDestinations = [
     description: "Land of Opportunity",
     tagline: "Unlock world-class opportunities in the USA",
     universities: "120+ Universities",
-    image: "/Study-Abroad/USA.png",
+    image: "/Study-Abroad/USA.webp",
     heroImagePosition: "center 60%",
     overview:
       "The United States hosts the world's largest international student community with flexible programs, cutting-edge research, and strong post-study work pathways through OPT and STEM extensions.",
@@ -38,7 +38,7 @@ export const studyAbroadDestinations = [
     description: "World-Class Education",
     tagline: "Earn a prestigious degree in record time in the UK",
     universities: "90+ Universities",
-    image: "/Study-Abroad/UK.png",
+    image: "/Study-Abroad/UK.webp",
     heroImagePosition: "center 40%",
     overview:
       "The UK offers prestigious degrees, shorter program durations, and a graduate route visa that helps international students transition into the workforce after studies.",
@@ -71,7 +71,7 @@ export const studyAbroadDestinations = [
     description: "Quality Living & Learning",
     tagline: "Study, work, and grow in welcoming Canada",
     universities: "100+ Universities",
-    image: "/Study-Abroad/canada.png",
+    image: "/Study-Abroad/canada.webp",
     heroImagePosition: "center 35%",
     overview:
       "Canada combines affordable quality education, multicultural cities, and clear pathways to post-graduation work permits and permanent residency for skilled graduates.",
@@ -104,7 +104,7 @@ export const studyAbroadDestinations = [
     description: "Innovation & Research",
     tagline: "Learn, innovate, and thrive in vibrant Australia",
     universities: "80+ Universities",
-    image: "/Study-Abroad/Australia.png",
+    image: "/Study-Abroad/Australia.webp",
     heroImagePosition: "55% 40%",
     overview:
       "Australia is known for research-led universities, vibrant student cities, and post-study work rights that support graduates building careers in Asia-Pacific markets.",
@@ -137,7 +137,7 @@ export const studyAbroadDestinations = [
     description: "Tuition-Free Excellence",
     tagline: "Get tuition-free, world-class education in Germany",
     universities: "70+ Universities",
-    image: "/Study-Abroad/Germany.png",
+    image: "/Study-Abroad/Germany.webp",
     heroImagePosition: "center 45%",
     overview:
       "Germany offers world-class engineering and research with many public universities charging minimal or no tuition fees, plus strong industry ties in automotive and manufacturing.",
@@ -170,7 +170,7 @@ export const studyAbroadDestinations = [
     description: "Tech Hub of Europe",
     tagline: "Launch your tech career from Europe's hub, Ireland",
     universities: "30+ Universities",
-    image: "/Study-Abroad/Ireland.png",
+    image: "/Study-Abroad/Ireland.webp",
     heroImagePosition: "center 40%",
     overview:
       "Ireland is Europe's tech and pharma hub with English-medium degrees, friendly visa policies, and a critical skills list that supports graduate employment.",
@@ -203,7 +203,7 @@ export const studyAbroadDestinations = [
     description: "Safe & Welcoming",
     tagline: "Study safely amid stunning landscapes in New Zealand",
     universities: "25+ Universities",
-    image: "/Study-Abroad/Newzealand.png",
+    image: "/Study-Abroad/Newzealand.webp",
     heroImagePosition: "center 50%",
     overview:
       "New Zealand delivers quality education in a safe, scenic environment with post-study work visas and pathways aligned to skill shortages in IT, healthcare, and trades.",
@@ -236,7 +236,7 @@ export const studyAbroadDestinations = [
     description: "Asia's Education Hub",
     tagline: "Gateway to Asia's booming opportunities in Singapore",
     universities: "35+ Universities",
-    image: "/Study-Abroad/Singapore.png",
+    image: "/Study-Abroad/Singapore.webp",
     heroImagePosition: "center 35%",
     overview:
       "Singapore offers world-ranked universities, a gateway to Asian markets, and strong employability in finance, logistics, technology, and biomedical sciences.",

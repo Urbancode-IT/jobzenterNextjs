@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import "./InDemandTools.css";
 
 const row1Tools = [
@@ -84,9 +85,11 @@ const InDemandTools = () => {
                     >
                       <div className="tools-logo-box">
                         <div className="tools-logo-icon-wrap">
-                          <img
+                          <Image
                             src={tool.logo}
                             alt={tool.name}
+                            width={48}
+                            height={48}
                             className="tools-logo-image"
                             loading="lazy"
                           />

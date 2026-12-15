@@ -17,7 +17,7 @@ export const tools: Tool[] = [
     name: "Power BI",
     description: "Visualize business insights through interactive reporting.",
     level: "Intermediate",
-    logo: "/courses/data-analytics-power-bi.png",
+    logo: "/courses/data-analytics-power-bi.webp",
     accent: "#D9A400",
   },
   {
@@ -39,7 +39,7 @@ export const tools: Tool[] = [
     name: "GitHub",
     description: "Collaborate securely with source control and CI/CD workflows.",
     level: "Beginner",
-    logo: "/mncs/github.png",
+    logo: "/mncs/github.webp",
     accent: "#181717",
   },
   {
@@ -53,14 +53,14 @@ export const tools: Tool[] = [
     name: "Docker",
     description: "Containerize applications for consistent deployment everywhere.",
     level: "Intermediate",
-    logo: "/courses/Docker.png",
+    logo: "/courses/Docker.webp",
     accent: "#2496ed",
   },
   {
     name: "Python",
     description: "Automate workflows, analytics, and data pipelines with ease.",
     level: "Beginner",
-    logo: "/courses/python.jpg",
+    logo: "/courses/python.webp",
     accent: "#3776ab",
   },
   {
@@ -76,7 +76,7 @@ export const tools: Tool[] = [
     description: "Collaborate and communicate with integrated productivity tools.",
     level: "Intermediate",
     new: true,
-    logo: "/mncs/microsoft.png",
+    logo: "/mncs/microsoft.webp",
     accent: "#0078d7",
   },
   {
@@ -97,7 +97,7 @@ export const tools: Tool[] = [
     name: "AWS",
     description: "Deploy resilient infrastructure on the world's leading cloud.",
     level: "Intermediate",
-    logo: "/courses/aws-logo.png",
+    logo: "/courses/aws-logo.webp",
     accent: "#FF9900",
   },
 ];

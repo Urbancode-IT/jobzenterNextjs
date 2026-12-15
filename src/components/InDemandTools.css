@@ -10,8 +10,11 @@
 
 .in-demand-inner {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   text-align: center;
   padding: 0;
+  box-sizing: border-box;
 }
 
 .in-demand-title {
@@ -21,36 +24,14 @@
   margin: 0 0 24px;
   display: block;
   width: fit-content;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
   text-align: center;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
+  box-sizing: border-box;
 }
 
-.title-sweep {
-  background: linear-gradient(
-    90deg,
-    #1a1a1a 0%,
-    #1a1a1a 20%,
-    #f4ea17 50%,
-    #1a1a1a 80%,
-    #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientSweep 1.5s ease forwards;
-}
-
-@keyframes gradientSweep {
-  0% {
-    background-position: 100% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
-}
 
 .tools-logo-train {
   margin-top: 8px;
@@ -154,7 +135,8 @@
 
 @media (max-width: 991px) {
   .in-demand-section {
-    padding: 32px 0 40px;
+    padding: 32px 16px 40px;
+    box-sizing: border-box;
   }
 
   .tools-logo-item {
@@ -166,11 +148,16 @@
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 768px) {
+  .in-demand-section {
+    padding: 28px 12px 36px;
+  }
+
   .in-demand-title {
     font-size: 1.75rem;
     margin-bottom: 18px;
     padding: 0 12px;
+    width: 100%;
   }
 
   .tools-logo-train {
@@ -206,9 +193,14 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 576px) {
+  .in-demand-section {
+    padding: 24px 10px 32px;
+  }
+
   .in-demand-title {
     font-size: 1.5rem;
+    padding: 0 8px;
   }
 
   .tools-logo-item {
@@ -223,6 +215,12 @@
   .tools-logo-track {
     gap: 6px;
     animation-duration: 28s;
+  }
+}
+
+@media (max-width: 480px) {
+  .tools-logo-item {
+    flex-basis: 116px;
   }
 }
 

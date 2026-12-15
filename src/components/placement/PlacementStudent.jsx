@@ -1,6 +1,6 @@
 'use client';
 import React, { useEffect, useRef, useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
+import Image from "next/image";
 import "./PlacementStudent.css";
 
 const PlacementStudent = () => {
@@ -48,9 +48,11 @@ const PlacementStudent = () => {
             </p>
           </div>
           <div className="col-lg-5 text-center pcb-col-img">
-            <img
-              src="/student.jpg"
+            <Image
+              src="/student.webp"
               alt="Students in a placement discussion at Jobzenter"
+              width={1200}
+              height={900}
               className="placement-combined-image placement-combined-image--student"
             />
           </div>
@@ -79,9 +81,11 @@ const PlacementStudent = () => {
             </p>
           </div>
           <div className="col-lg-5 text-center pcb-col-img">
-            <img
-              src="/interviewtraining.jpg"
+            <Image
+              src="/interviewtraining.webp"
               alt="Interview training session at Jobzenter"
+              width={1200}
+              height={939}
               className="placement-combined-image placement-combined-image--training"
             />
           </div>

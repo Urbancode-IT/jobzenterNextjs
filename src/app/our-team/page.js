@@ -3,28 +3,29 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import BiIcon from "@/components/common/BiIcon";
 import "./our-team.css";
 
 const teamHighlights = [
   {
     name: "Siva",
     role: "Senior Mentor",
-    image: "/team/siva-sir.png",
+    image: "/team/siva-sir.webp",
   },
   {
     name: "Sanjai",
     role: "Placement Head",
-    image: "/team/sanjai.jpg",
+    image: "/team/sanjai.webp",
   },
   {
     name: "Pushparaj",
     role: "Lead Educator",
-    image: "/team/pushparajjj.png",
+    image: "/team/pushparajjj.webp",
   },
   {
     name: "Atchaya",
     role: "Lead Educator",
-    image: "/team/Atchaya.jpg.png",
+    image: "/team/Atchaya.jpg.webp",
   },
 ];
 
@@ -125,69 +126,69 @@ const skillForgeCycle = [
     title: "Enroll & Assess",
     subtitle: "Free skill test + batch placement",
     icon: "bi-bullseye",
-    color: "#eab308",
-    bgColor: "#fffbeb",
-    borderColor: "rgba(234, 179, 8, 0.25)",
-    badgeBg: "#eab308",
+    color: "#fdf001",
+    bgColor: "#fffffb",
+    borderColor: "rgba(253, 240, 1, 0.45)",
+    badgeBg: "#fdf001",
   },
   {
     step: "02",
     title: "Live Training",
     subtitle: "Industry trainers, real-time projects",
     icon: "bi-easel2-fill",
-    color: "#f97316",
-    bgColor: "#fff7ed",
-    borderColor: "rgba(249, 115, 22, 0.25)",
-    badgeBg: "#f97316",
+    color: "#f4ea17",
+    bgColor: "#fdf894",
+    borderColor: "rgba(244, 234, 23, 0.45)",
+    badgeBg: "#f4ea17",
   },
   {
     step: "03",
     title: "Hands-on Labs",
     subtitle: "Build portfolio projects live",
     icon: "bi-tools",
-    color: "#22c55e",
-    bgColor: "#f0fdf4",
-    borderColor: "rgba(34, 197, 94, 0.25)",
-    badgeBg: "#22c55e",
+    color: "#ffcc00",
+    bgColor: "#fffffb",
+    borderColor: "rgba(255, 204, 0, 0.45)",
+    badgeBg: "#ffcc00",
   },
   {
     step: "04",
     title: "Projects & Placement",
     subtitle: "Capstone projects + placement support",
     icon: "bi-code-slash",
-    color: "#3b82f6",
-    bgColor: "#eff6ff",
-    borderColor: "rgba(59, 130, 246, 0.25)",
-    badgeBg: "#3b82f6",
+    color: "#f9c768",
+    bgColor: "#fdf894",
+    borderColor: "rgba(249, 199, 104, 0.45)",
+    badgeBg: "#f9c768",
   },
   {
     step: "05",
     title: "Interview Prep",
     subtitle: "HR rounds, aptitude, coding",
     icon: "bi-mic-fill",
-    color: "#a855f7",
-    bgColor: "#faf5ff",
-    borderColor: "rgba(168, 85, 247, 0.25)",
-    badgeBg: "#a855f7",
+    color: "#1a1a1a",
+    bgColor: "#f8f8f8",
+    borderColor: "rgba(26, 26, 26, 0.18)",
+    badgeBg: "#fdf001",
   },
   {
     step: "06",
     title: "Job Placement",
     subtitle: "Direct referrals to hiring partners",
     icon: "bi-briefcase-fill",
-    color: "#ef4444",
-    bgColor: "#fef2f2",
-    borderColor: "rgba(239, 68, 68, 0.25)",
-    badgeBg: "#ef4444",
+    color: "#f5b14d",
+    bgColor: "#fffffb",
+    borderColor: "rgba(245, 177, 77, 0.45)",
+    badgeBg: "#f5b14d",
   },
 ];
 
 const centerTeamMembers = [
-  { name: "Siva", image: "/team/siva-sir.png" },
-  { name: "Pushparaj", image: "/team/pushparajjj.png" },
-  { name: "Siva Sankara Pandian", image: "/team/sangu.png" },
-  { name: "Atchaya", image: "/team/Atchaya.jpg.png" },
-  { name: "Sanjai", image: "/team/sanjai.jpg" },
+  { name: "Siva", image: "/team/siva-sir.webp" },
+  { name: "Pushparaj", image: "/team/pushparajjj.webp" },
+  { name: "Siva Sankara Pandian", image: "/team/sangu.webp" },
+  { name: "Atchaya", image: "/team/Atchaya.jpg.webp" },
+  { name: "Sanjai", image: "/team/sanjai.webp" },
 ];
 
 export default function OurTeamPage() {
@@ -294,54 +295,59 @@ export default function OurTeamPage() {
               </p>
             </div>
 
-            <div className="journey-lifecycle">
-              <div className="journey-ring" aria-hidden />
-              <div className="journey-center">
-                <span>Lifecycle</span>
-                <strong>Your Learning Journey</strong>
-                <small>Step-by-step guided progression</small>
+            <div className="journey-voyage">
+              <div className="journey-voyage-hub">
+                <div className="journey-voyage-hub-core">
+                  <span>Lifecycle</span>
+                </div>
+                <div className="journey-voyage-hub-copy">
+                  <strong>Your Learning Journey</strong>
+                  <small>Step-by-step guided progression</small>
+                </div>
               </div>
-              <div className="journey-orbit">
+
+              <ol className="journey-path">
                 {learningJourney.map((item, index) => (
-                  <div
+                  <li
                     key={item.title}
-                    className={`journey-orbit-slot journey-orbit-slot--${item.step}`}
-                    style={{ "--angle": `${(360 / learningJourney.length) * index}deg` }}
+                    className={`journey-path-item journey-path-item--${item.step}`}
+                    style={{ "--step-delay": `${index * 90}ms` }}
                   >
-                    <div className="journey-step-rotator">
-                      <article className="journey-step">
-                        <div className="journey-step-bg" aria-hidden />
-                        <div className="journey-step-watermark" aria-hidden>
-                          <Image
-                            src={item.image}
-                            alt=""
-                            fill
-                            sizes="70px"
-                            className="journey-step-watermark-image"
-                          />
-                        </div>
-                        <div className="journey-step-top">
-                          <div className="journey-node">{item.step}</div>
-                          <div className="journey-step-icon" aria-hidden>
-                            <i className={`bi ${item.icon}`} />
-                          </div>
+                    <article className="journey-step">
+                      <div className="journey-step-bg" aria-hidden />
+                      <div className="journey-step-watermark" aria-hidden>
+                        <Image
+                          src={item.image}
+                          alt=""
+                          fill
+                          sizes="90px"
+                          className="journey-step-watermark-image"
+                        />
+                      </div>
+                      <div className="journey-step-head">
+                        <div className="journey-node">{item.step}</div>
+                        <div className="journey-step-icon" aria-hidden>
+                          <BiIcon name={item.icon} />
                         </div>
                         <div className="journey-step-image-wrap">
                           <Image
                             src={item.image}
                             alt={item.title}
                             fill
-                            sizes="80px"
+                            sizes="72px"
                             className="journey-step-image"
                           />
                         </div>
-                        <h3>{item.title}</h3>
-                        <p>{item.description}</p>
-                      </article>
-                    </div>
-                  </div>
+                      </div>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </article>
+                    {index < learningJourney.length - 1 ? (
+                      <span className="journey-connector" aria-hidden />
+                    ) : null}
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
           </div>
         </div>
@@ -360,7 +366,7 @@ export default function OurTeamPage() {
                 {placementTimeline.map((item, index) => (
                   <article className="placement-flow-item" key={item.title}>
                     <div className="placement-flow-icon" aria-hidden>
-                      <i className={`bi ${item.icon}`} />
+                      <BiIcon name={item.icon} />
                     </div>
                     <h4>{item.title}</h4>
                     <p>{item.description}</p>
@@ -389,14 +395,14 @@ export default function OurTeamPage() {
           {/* Wave Timeline container */}
           <div className="jobzenter-wave-timeline-container d-none d-lg-block">
             <svg className="timeline-wave-svg" viewBox="0 0 1200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M 30,100 C 60,100 70,60 100,60 C 200,60 200,180 300,180 C 400,180 400,60 500,60 C 600,60 600,180 700,180 C 800,180 800,60 900,60 C 1000,60 1000,180 1100,180 C 1130,180 1140,140 1170,140" stroke="#e2e8f0" strokeWidth="3" strokeDasharray="6 6" fill="none" />
-              <circle cx="30" cy="100" r="5.5" fill="#eab308" stroke="#fff" strokeWidth="2.5" />
-              <circle cx="200" cy="120" r="5" fill="#cbd5e1" />
-              <circle cx="400" cy="120" r="5" fill="#cbd5e1" />
-              <circle cx="600" cy="120" r="5" fill="#cbd5e1" />
-              <circle cx="800" cy="120" r="5" fill="#cbd5e1" />
-              <circle cx="1000" cy="120" r="5" fill="#cbd5e1" />
-              <circle cx="1170" cy="140" r="5.5" fill="#334155" stroke="#fff" strokeWidth="2.5" />
+              <path d="M 30,100 C 60,100 70,60 100,60 C 200,60 200,180 300,180 C 400,180 400,60 500,60 C 600,60 600,180 700,180 C 800,180 800,60 900,60 C 1000,60 1000,180 1100,180 C 1130,180 1140,140 1170,140" stroke="#eaeaea" strokeWidth="3" strokeDasharray="6 6" fill="none" />
+              <circle cx="30" cy="100" r="5.5" fill="#fdf001" stroke="#fff" strokeWidth="2.5" />
+              <circle cx="200" cy="120" r="5" fill="#f9c768" />
+              <circle cx="400" cy="120" r="5" fill="#f9c768" />
+              <circle cx="600" cy="120" r="5" fill="#f9c768" />
+              <circle cx="800" cy="120" r="5" fill="#f9c768" />
+              <circle cx="1000" cy="120" r="5" fill="#f9c768" />
+              <circle cx="1170" cy="140" r="5.5" fill="#1a1a1a" stroke="#fff" strokeWidth="2.5" />
             </svg>
 
             <div className="timeline-nodes-wrap">
@@ -416,7 +422,7 @@ export default function OurTeamPage() {
                     {!isEven && <span className="node-step-badge">{item.step}</span>}
                     <div className="node-icon-glow">
                       <div className="node-icon-inner">
-                        <i className={`bi ${item.icon}`} />
+                        <BiIcon name={item.icon} />
                       </div>
                     </div>
                     {isEven && <span className="node-step-badge">{item.step}</span>}
@@ -446,7 +452,7 @@ export default function OurTeamPage() {
                 <div className="mobile-node-left">
                   <div className="node-icon-glow">
                     <div className="node-icon-inner">
-                      <i className={`bi ${item.icon}`} />
+                      <BiIcon name={item.icon} />
                     </div>
                   </div>
                   <span className="mobile-node-badge">{item.step}</span>
