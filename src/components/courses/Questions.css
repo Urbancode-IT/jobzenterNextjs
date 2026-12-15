@@ -13,7 +13,7 @@
     letter-spacing: -1px;
     color: #2d2d2d;
     margin-bottom: 30px;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     display: inline-block;
     width: fit-content;
     margin-left: auto;
@@ -216,23 +216,23 @@
 }
 
 .accordion-header {
-    padding: 22px 28px;
+    padding: 12px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
-    height: 96px;
-    min-height: 96px;
+    height: 76px;
+    min-height: 76px;
     box-sizing: border-box;
     flex-shrink: 0;
 }
 
 .accordion-question {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.5;
     font-weight: 600;
     color: #1f1f1f;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
     transition: color 0.3s ease;
     text-align: left;
     display: -webkit-box;
@@ -306,33 +306,28 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
-    margin-top: 4px;
+    gap: 48px;
+    margin-top: 28px;
 }
 
 .faq-nav-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 1.5px solid #2a2727;
-    background: #2a2727;
-    color: #ffffff;
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease,
-                transform 0.2s ease, opacity 0.2s ease;
-    padding: 0;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
 }
 
 .faq-nav-btn:hover:not(:disabled) {
-    background: #f4ea17;
-    border-color: #f4ea17;
-    color: #1b1b1b;
-    transform: translateY(-1px);
+  color: #b8ad00;
+  transform: scale(1.1);
 }
 
 .faq-nav-btn:disabled {
@@ -385,8 +380,9 @@
         text-align: center;
     }
     .img-circle-wrapper {
-        width: 360px;
-        height: 360px;
+        width: min(360px, 88vw);
+        height: min(360px, 88vw);
+        max-width: 100%;
     }
     .faq-title {
         font-size: 1.75rem;
@@ -395,8 +391,8 @@
     }
     .accordion-header {
         padding: 18px 25px;
-        height: 88px;
-        min-height: 88px;
+        height: 72px;
+        min-height: 72px;
     }
     .accordion-question { text-align: left; }
 
@@ -436,8 +432,8 @@
 
     .accordion-header {
         padding: 16px 18px;
-        height: 82px;
-        min-height: 82px;
+        height: 68px;
+        min-height: 68px;
     }
 
     .accordion-content,

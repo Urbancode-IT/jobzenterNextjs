@@ -1,6 +1,11 @@
 
 @import "tailwindcss";
 
+:root {
+  --bs-font-sans-serif: var(--font-inter), sans-serif;
+  --bs-body-font-family: var(--font-inter), sans-serif;
+}
+
 /* Hide scrollbar utility */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -10,21 +15,72 @@
   scrollbar-width: none;
 }
 
+/* Hide the page scrollbar at the side — scrolling still works
+   (mouse wheel / touch / keyboard), the grey bar just isn't shown */
+html {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding: 0;
   margin: 0;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Instant page jumps (footer/nav links) — disable Bootstrap :root smooth scroll */
+html,
+:root {
+  scroll-behavior: auto !important;
 }
 
 /* Remove gap between fixed navbar and page content */
 main {
   margin-top: 0;
   padding-top: 0;
+}
+
+/* Default clearance under fixed glass navbar (desktop) */
+@media (min-width: 992px) {
+  .site-main {
+    padding-top: var(--nav-height, 58px);
+  }
+
+  /*
+    Full-bleed heroes pull up under the navbar so page content
+    shows through the glass — padding keeps headings below the nav.
+  */
+  .site-main .hero-split,
+  .site-main .courses-hero,
+  .site-main .hero-section.hero-about,
+  .site-main .study-abroad-hero,
+  .site-main .reach-hero,
+  .site-main .students-hero,
+  .site-main .our-team-hero,
+  .site-main .placement-hero-bg,
+  .site-main .resume-hero,
+  .site-main .interview-hero,
+  .site-main section.hero {
+    margin-top: calc(-1 * var(--nav-height, 58px));
+    padding-top: calc(var(--nav-height, 58px) + 2.75rem) !important;
+    box-sizing: border-box;
+  }
+}
+
+.home-below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3600px;
 }
 
 /* Match "90% zoom" feel on laptop/desktop at normal zoom */
@@ -62,7 +118,7 @@ svg {
 
 /* Global Content Font Style (Reach Us content style) */
 p, span, li, a, label, input, textarea, div:not(.heading-container) {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   color: #4f4f4f;
   line-height: 1.6;
   font-weight: 400;
@@ -70,7 +126,7 @@ p, span, li, a, label, input, textarea, div:not(.heading-container) {
 
 /* Headings (keep their original bold/dark style) */
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   color: #2f2f2f;
   font-weight: 600;
   line-height: 1.2;
@@ -241,11 +297,6 @@ h6,
   100% { background-position: 0% center; }
 }
 
-@keyframes gradientSweep {
-  0%   { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
-
 /* Helper for text visibility on images */
 .text-white {
   color: #ffffff !important;
@@ -257,7 +308,7 @@ a {
 }
 
 button {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 .title-sweep-benefits {
@@ -305,5 +356,39 @@ button {
   .container.py-5 .d-flex.align-items-center.gap-3.mb-4 {
     flex-wrap: wrap;
     gap: 0.5rem !important;
+  }
+}
+
+/* Responsive safety: prevent accidental horizontal scroll without changing layouts */
+.site-main,
+.site-main > section,
+.site-main > div {
+  max-width: 100%;
+}
+
+.site-main .row > [class*="col-"],
+.site-main .d-flex > *,
+.site-main [class*="grid"] > * {
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  .site-main section,
+  .site-main .container,
+  .site-main .container-fluid {
+    overflow-x: clip;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .site-main iframe,
+  .site-main table {
+    max-width: 100%;
+  }
+
+  .site-main table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

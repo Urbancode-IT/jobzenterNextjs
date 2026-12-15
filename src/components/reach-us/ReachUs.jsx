@@ -285,10 +285,10 @@ const ReachUs = () => {
     {/* LEFT SIDE CONTENT */}
     <div className="hero-left">
       <p className="hero-eyebrow">We’re here for you</p>
-      <h1 className="hero-title">Let’s talk about your next step</h1>
+      <h1 className="hero-title">Contact Jobzenter in Pallikaranai</h1>
       <p className="hero-sub">
-        Whether you’re looking for your first role or your next big move, our team is ready
-        to guide you, answer your questions, and connect you with the right opportunities.
+        Ask about courses, batches, Career Lab or placement assistance. Share your goal —
+        our team replies with next steps.
       </p>
       <div className="hero-badges">
         <a

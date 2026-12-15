@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import "./InterviewHero.css";
 import { useRouter } from "next/navigation";
 
@@ -32,9 +33,9 @@ const Hero = () => {
   return (
     <section className="hero d-flex flex-column align-items-center justify-content-center text-center">
       <div className="container">
-        <h1 ref={headingRef} className={`hero-title-main ${sweepActive ? "title-sweep" : ""}`}>Interview Preparation</h1>
+        <h1 ref={headingRef} className={`hero-title-main ${sweepActive ? "title-sweep-benefits" : ""}`}>Interview Preparation</h1>
         <p ref={descRef} className="hero-text ih-fade-in" style={{ transitionDelay: '0.2s' }}>
-          Ready to ace your interview? Join our free preparation course and gain the confidence to impress recruiters. Learn top strategies from experts and secure your dream role today
+          Practise HR, technical and coding interview patterns with structured guidance from Jobzenter Career Lab in Pallikaranai. Confirm eligibility and session details when you enquire.
         </p>
 
         <div ref={btnRef} className="d-flex justify-content-center gap-3 mt-4 ih-slide-up" style={{ transitionDelay: '0.4s' }}>
@@ -65,7 +66,14 @@ const Hero = () => {
           </div>
 
           <div className="program-img">
-            <img src="/Mockinterviews/interview.jpeg" alt="Java Program Illustration" />
+            <Image
+              src="/Mockinterviews/interview.webp"
+              alt="Java Program Illustration"
+              width={1024}
+              height={1024}
+              priority
+              sizes="(max-width: 991px) 90vw, 420px"
+            />
           </div>
         </div>
       </div>

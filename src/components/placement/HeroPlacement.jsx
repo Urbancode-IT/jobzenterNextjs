@@ -1,9 +1,11 @@
 'use client';
 import React, { useEffect, useRef, useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
 import "./HeroPlacement.css";
 
-const HeroPlacement = () => {
+const HeroPlacement = ({
+  title = "Placement Assistance in Chennai",
+  description = "Jobzenter helps trained candidates prepare for hiring processes through resume support, interview readiness and referral pathways where available. We support job seekers; employers make final hiring decisions.",
+}) => {
   const descRef = useRef(null);
   const btnRef = useRef(null);
   const headingRef = useRef(null);
@@ -37,7 +39,7 @@ const HeroPlacement = () => {
       <div className="container text-center">
 
         <h1 ref={headingRef} className={`placement-hero-heading ${sweepActive ? "title-sweep" : ""}`}>
-          Placement Services
+          {title}
         </h1>
 
         <p
@@ -45,9 +47,7 @@ const HeroPlacement = () => {
           className="placement-hero-desc mx-auto ph-fade-in"
           style={{ transitionDelay: '0.2s' }}
         >
-          Our Placement Services are designed to connect skilled candidates with the right
-          career opportunities. We work closely with both job seekers and employers to ensure
-          a perfect match that supports long-term success.
+          {description}
         </p>
 
         <button

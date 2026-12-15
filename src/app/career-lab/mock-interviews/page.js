@@ -1,11 +1,12 @@
-import Career from "@/components/career-labs/Mockinterviews/Career";
+import dynamic from "next/dynamic";
 import Script from "next/script";
 
-// ----------- SEO Metadata -----------
+const Career = dynamic(() => import("@/components/career-labs/Mockinterviews/Career"));
+
 export const metadata = {
-  title: "Mock Interviews – Practice Technical & HR Rounds | Jobzenter",
+  title: "Mock Interviews in Chennai | Jobzenter Career Lab",
   description:
-    "Prepare for real job interviews with Jobzenter's Mock Interview sessions. Practice HR, Technical, and Coding interviews with industry experts.",
+    "Practise technical and HR interview rounds with Jobzenter mock interview sessions in Pallikaranai. Build confidence before real interviews.",
   keywords: [
     "mock interviews",
     "technical mock interview",
@@ -16,38 +17,35 @@ export const metadata = {
     "jobzenter mock interview",
   ],
   openGraph: {
-    title: "Mock Interviews – Ace Your Technical & HR Interviews | Jobzenter",
+    title: "Mock Interviews in Chennai | Jobzenter Career Lab",
     description:
-      "Get real interview experience through Jobzenter's Mock Interview sessions. Improve confidence and boost placement chances.",
+      "Structured mock HR and technical rounds with Jobzenter Career Lab in Pallikaranai, Chennai.",
     url: "https://jobzenter.in/career-lab/mock-interviews",
     siteName: "Jobzenter",
     type: "website",
     images: [
       {
-        url: "https://jobzenter.in/mock-interview-og.jpg",
-        width: 1200,
-        height: 630,
+        url: "https://jobzenter.in/logo.webp",
         alt: "Mock Interview Coaching - Jobzenter",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jobzenter Mock Interviews – Real Interview Practice",
-    description:
-      "Prepare for your next job interview with expert-led mock sessions.",
-    images: ["https://jobzenter.in/mock-interview-og.jpg"],
+    title: "Mock Interviews in Chennai | Jobzenter",
+    description: "Practise IT interview rounds with Jobzenter Career Lab.",
+    images: ["https://jobzenter.in/logo.webp"],
   },
+  alternates: { canonical: "/career-lab/mock-interviews" },
 };
 
-// ------------ Page Component ------------
 export default function Bootcamps() {
   return (
     <>
-      {/* JSON-LD Schema: Mock Interview Service */}
       <Script
         id="mock-interview-schema"
         type="application/ld+json"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
@@ -60,7 +58,7 @@ export default function Bootcamps() {
               "@type": "Organization",
               name: "Jobzenter",
               url: "https://jobzenter.in",
-              logo: "https://jobzenter.in/logo.png",
+              logo: "https://jobzenter.in/logo.webp",
             },
             offers: {
               "@type": "Offer",

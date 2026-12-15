@@ -8,6 +8,7 @@ import "bootstrap-icons/font/bootstrap-icons.css";
 import { studyAbroadDestinations } from "@/data/studyAbroadDestinations";
 import StudyAbroadEnquiryModal from "./StudyAbroadEnquiryModal";
 import "./DestinationsSection.css";
+import { studyAbroadCopy } from "./studyAbroadLocation";
 
 const AnimatedCard = ({ country, index, onEnquire }) => {
   const ref = useRef(null);
@@ -85,7 +86,8 @@ const AnimatedCard = ({ country, index, onEnquire }) => {
   );
 };
 
-const DestinationsSection = () => {
+const DestinationsSection = ({ location = "chennai" }) => {
+  const copy = studyAbroadCopy(location);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState("");
   const [titleVisible, setTitleVisible] = useState(false);
@@ -138,7 +140,7 @@ const DestinationsSection = () => {
             transition: "opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s",
           }}
         >
-          Explore top-ranked universities in the world&apos;s most popular study destinations.
+          {copy.destinationsSubtitle}
         </p>
         <div className="row g-4">
           {studyAbroadDestinations.map((country, index) => (

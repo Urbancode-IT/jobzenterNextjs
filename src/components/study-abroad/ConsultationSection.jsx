@@ -4,8 +4,10 @@ import React, { useState, useRef, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import { submitLeadToApi } from "@/lib/leads/submitLead";
 import "./ConsultationSection.css";
+import { studyAbroadCopy } from "./studyAbroadLocation";
 
-const ConsultationSection = () => {
+const ConsultationSection = ({ location = "chennai" }) => {
+  const copy = studyAbroadCopy(location);
   const EMAILJS_SERVICE_ID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
   const EMAILJS_TEMPLATE_ID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
   const EMAILJS_PUBLIC_KEY = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
@@ -68,6 +70,7 @@ const ConsultationSection = () => {
     setStatus({ type: "loading", message: "Sending..." });
     const fullMessage = [
       "Study Abroad - Free Consultation",
+      `Page Location: ${copy.placeLabel}`,
       `Name: ${formData.name}`,
       `Email: ${formData.email}`,
       `Phone: ${formData.phone}`,
@@ -170,8 +173,7 @@ const ConsultationSection = () => {
               Get Your Free Consultation Today
             </h2>
             <p className="study-abroad-consultation-desc">
-              Fill the form and our study abroad experts will contact you within
-              24 hours to discuss your profile and options.
+              {copy.consultationDesc}
             </p>
             <ul className="study-abroad-consultation-bullets">
               {bullets.map((item, i) => (

@@ -1,6 +1,9 @@
 "use client";
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import './Questions.css';
+
+const PAGE_SIZE = 4;
 
 const Questions = ({ data }) => {
     const [activeIndex, setActiveIndex] = useState(null);
@@ -13,32 +16,35 @@ const Questions = ({ data }) => {
 
     const defaultFaqData = [
         {
-            question: "What development courses does Jobzenter offer?",
-            answer: "We offer React Native Fullstack, Java Fullstack, MERN Stack, MEAN Stack, and Python Fullstack development courses. Each course includes real-world projects, mentor support, and 100% placement assistance."
+            question: "What does Jobzenter offer?",
+            answer: "Jobzenter in Pallikaranai, Chennai offers IT training across Full Stack, Software Testing, Cloud & DevOps, Data, UI/UX, CRM and related programmes, plus Career Lab and placement assistance."
         },
         {
-            question: "Which testing courses are available at Jobzenter?",
-            answer: "We offer Selenium, Playwright, Java, and TypeScript for test automation. These courses cover all aspects of software quality assurance from beginner to advanced level."
+            question: "Which development courses are available?",
+            answer: "Programmes include Java Full Stack, MERN, MEAN, Python Full Stack, .NET, React, Next.js, Angular and related tracks. Open a course page for details, then enquire for batches."
         },
         {
-            question: "What database courses can I learn at Jobzenter?",
-            answer: "We provide courses in MySQL, MongoDB, PostgreSQL, Oracle SQL, and Business Intelligence. You will learn database design, querying, performance tuning, and real-world data management skills."
+            question: "Do you offer software testing courses?",
+            answer: "Yes — including Selenium, Playwright, Java for test automation and TypeScript. Training focuses on practical labs and interview readiness."
         },
         {
-            question: "What networking and security courses does Jobzenter provide?",
-            answer: "We offer CCNP, Ethical Hacking, and Cyber Security courses. These are aligned with Cisco certifications and industry standards like CEH and CompTIA Security+."
+            question: "Where is Jobzenter located?",
+            answer: "9/29, 5th St, Kamakoti Nagar, Pallikaranai, Chennai, Tamil Nadu 600100. Call +91 90577 70577 or use Reach Us."
         },
         {
-            question: "What healthcare IT courses are available at Jobzenter?",
-            answer: "We offer Medical Billing, Medical Coding, Clinical Research, Hospital Management, and Pharmacy Management courses. These courses prepare you for high-demand healthcare administration and IT roles."
+            question: "Is placement guaranteed?",
+            answer: "No. We provide placement assistance — resume guidance, interview preparation and referrals when available. Hiring decisions stay with employers."
         },
     ];
 
-    const PAGE_SIZE = 3;
-    const displayData = data || defaultFaqData;
+    const displayData = Array.isArray(data) && data.length > 0 ? data : defaultFaqData;
+
     const totalPages = Math.max(1, Math.ceil(displayData.length / PAGE_SIZE));
-    const safePage = Math.min(page, totalPages - 1);
-    const pageItems = displayData.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+    const goToPage = (next) => {
+        if (next < 0 || next >= totalPages) return;
+        setPage(next);
+        setActiveIndex(null);
+    };
 
     /* ── Image scroll observer ── */
     useEffect(() => {
@@ -72,20 +78,8 @@ const Questions = ({ data }) => {
         return () => observer.disconnect();
     }, []);
 
-    /* Reset page if FAQ data length changes */
-    useEffect(() => {
-        setPage(0);
-        setActiveIndex(null);
-    }, [displayData.length]);
-
     const toggleAccordion = (index) => {
         setActiveIndex(activeIndex === index ? null : index);
-    };
-
-    const goToPage = (nextPage) => {
-        if (nextPage < 0 || nextPage >= totalPages) return;
-        setPage(nextPage);
-        setActiveIndex(null);
     };
 
     return (
@@ -98,23 +92,28 @@ const Questions = ({ data }) => {
             </h2>
             <div className="questions-container">
                 <div className="questions-image-section">
-                    <div className="img-circle-wrapper">
-                        <img
-                            ref={imgRef}
-                            src="/faq_illustration..png"
+                    <div className="img-circle-wrapper" ref={imgRef}>
+                        <Image
+                            src="/faq_illustration..webp"
                             alt="FAQ Illustration"
+                            width={401}
+                            height={557}
+                            sizes="(max-width: 991px) 80vw, 401px"
+                            loading="lazy"
                             className={imgVisible ? 'img-visible' : 'img-hidden'}
                         />
                     </div>
                 </div>
 
                 <div className="questions-list-panel">
-                    <div className="questions-accordion-section" key={safePage}>
-                        {pageItems.map((item, localIndex) => {
-                            const index = safePage * PAGE_SIZE + localIndex;
+                    <div className="questions-accordion-section">
+                        {displayData.map((item, index) => {
+                            const onPage = Math.floor(index / PAGE_SIZE) === page;
                             return (
                                 <div
                                     key={index}
+                                    hidden={!onPage}
+                                    style={onPage ? undefined : { display: "none" }}
                                     className={`accordion-item ${activeIndex === index ? 'active' : ''} box-visible`}
                                     onClick={() => toggleAccordion(index)}
                                 >
@@ -133,40 +132,14 @@ const Questions = ({ data }) => {
                     </div>
 
                     {totalPages > 1 && (
-                        <div className="faq-carousel-nav" aria-label="FAQ pagination">
-                            <button
-                                type="button"
-                                className="faq-nav-btn"
-                                onClick={() => goToPage(safePage - 1)}
-                                disabled={safePage === 0}
-                                aria-label="Previous FAQ page"
-                            >
-                                ←
-                            </button>
-
-                            <div className="faq-dots">
-                                {Array.from({ length: totalPages }).map((_, i) => (
-                                    <button
-                                        key={i}
-                                        type="button"
-                                        className={`faq-dot ${i === safePage ? "active" : ""}`}
-                                        onClick={() => goToPage(i)}
-                                        aria-label={`Go to FAQ page ${i + 1}`}
-                                        aria-current={i === safePage ? "true" : undefined}
-                                    />
-                                ))}
-                            </div>
-
-                            <button
-                                type="button"
-                                className="faq-nav-btn"
-                                onClick={() => goToPage(safePage + 1)}
-                                disabled={safePage === totalPages - 1}
-                                aria-label="Next FAQ page"
-                            >
-                                →
-                            </button>
-                        </div>
+                      <div className="faq-carousel-nav" aria-label="FAQ pagination">
+                        <button type="button" className="faq-nav-btn" onClick={() => goToPage(page - 1)} disabled={page === 0} aria-label="Previous FAQ questions">
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
+                        </button>
+                        <button type="button" className="faq-nav-btn" onClick={() => goToPage(page + 1)} disabled={page === totalPages - 1} aria-label="Next FAQ questions">
+                          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
+                        </button>
+                      </div>
                     )}
                 </div>
             </div>

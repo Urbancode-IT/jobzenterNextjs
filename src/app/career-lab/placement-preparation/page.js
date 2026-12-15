@@ -1,47 +1,69 @@
 "use client";
-import React from "react";
-import PlacementStudent from "@/components/placement/PlacementStudent";
-import InterviewOffers from "@/components/placement/InterviewOffers";
-import WhatWeOffer from "@/components/placement/WhatWe";
-import WhoIsThisFor from "@/components/placement/WhoIsThisFor";
-import HeroPlacement from "@/components/placement/HeroPlacement";
-import Questions from "@/components/courses/Questions";
-import ResumeRegister from "@/components/resumeBuild/components/ResumeRegister";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+
+const HeroPlacement = dynamic(() => import("@/components/placement/HeroPlacement"));
+const PlacementStudent = dynamic(() => import("@/components/placement/PlacementStudent"));
+const InterviewOffers = dynamic(() => import("@/components/placement/InterviewOffers"));
+const WhatWeOffer = dynamic(() => import("@/components/placement/WhatWe"));
+const WhoIsThisFor = dynamic(() => import("@/components/placement/WhoIsThisFor"));
+const Questions = dynamic(() => import("@/components/courses/Questions"));
+const ResumeRegister = dynamic(
+  () => import("@/components/resumeBuild/components/ResumeRegister")
+);
 
 const placementFaqData = [
   {
-    question: "What is Placement Services?",
-    answer: "Our Placement Services connect skilled candidates with top companies. We bridge the gap between job seekers and employers by providing end-to-end support — from resume building to interview preparation and final placement."
+    question: "How is placement preparation different from placement assistance?",
+    answer:
+      "This Career Lab page focuses on readiness — what to practise before interviews. For registration into Jobzenter placement assistance, use the Placement Assistance page.",
   },
   {
-    question: "Who is eligible for placement support?",
-    answer: "Any student or professional who has completed our training programs is eligible. We also support freshers and career switchers who are looking to enter the IT industry with the right skills and guidance."
+    question: "What should I prepare before placements?",
+    answer:
+      "A clear resume, role-relevant projects, and practise for HR, technical and coding rounds. Career Lab also offers interview preparation, resume building and mock interviews.",
   },
   {
-    question: "What companies do you work with?",
-    answer: "We have tie-ups with 100+ companies ranging from startups to MNCs. Our network includes companies in software development, testing, networking, cloud computing, and more across India."
+    question: "Is a job guaranteed after preparation?",
+    answer:
+      "No. Preparation improves readiness. Jobzenter provides placement assistance, not a guarantee of employment, company or salary.",
   },
   {
-    question: "How long does the placement process take?",
-    answer: "The placement process typically takes 4–8 weeks after course completion. This includes resume preparation, mock interviews, and job referrals. The timeline may vary based on your skills and market demand."
+    question: "Who is this for?",
+    answer:
+      "Freshers and job seekers preparing for IT hiring processes. Confirm eligibility when you enquire or register.",
   },
   {
-    question: "Is placement guaranteed?",
-    answer: "We provide 100% placement assistance  meaning we actively support you until you land a job. While we cannot guarantee a specific salary or company, we ensure you get maximum interview opportunities."
+    question: "Where can I register for placement assistance?",
+    answer:
+      "Visit the Placement Assistance page or Reach Us. Our team will explain next steps based on your profile.",
   },
   {
-    question: "How do I register for placement services?",
-    answer: "Simply fill out the registration form on this page or contact our team directly. Once registered, our placement coordinator will reach out to guide you through the next steps."
+    question: "Where is Jobzenter based?",
+    answer:
+      "Pallikaranai, Chennai. See Reach Us for address, phone and map.",
   },
 ];
 
 const placementRegisterSubtext =
-  "Register for placement preparation support  fill out the form and our team will contact you with next steps, guidance, and program details.";
+  "Register for placement preparation guidance — our team will share next steps. For full placement assistance registration, also see the Placement Assistance page.";
 
 export default function PlacementPreparationPage() {
   return (
     <>
-      <HeroPlacement />
+      <HeroPlacement
+        title="Placement Preparation"
+        description="Use this Career Lab guide to get placement-ready — resume focus, interview practice areas and next steps. For placement assistance registration, visit our Placement Assistance page. Jobzenter does not guarantee a job or salary."
+      />
+      <p className="container text-center mb-4" style={{ maxWidth: 720 }}>
+        Looking to register for placement assistance?{" "}
+        <Link href="/placement">Go to Placement Assistance</Link>
+        {" · "}
+        <Link href="/career-lab/interview-preparation">Interview Preparation</Link>
+        {" · "}
+        <Link href="/career-lab/resume-building">Resume Building</Link>
+      </p>
       <PlacementStudent />
       <InterviewOffers />
       <WhatWeOffer />

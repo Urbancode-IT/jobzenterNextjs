@@ -9,7 +9,7 @@
 
 
 .hero-title-main {
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 2.55rem;
   color: #000;
@@ -17,29 +17,7 @@
   margin-bottom: 10px;
 }
 
-/* --------------------------------------------- */
-/* HEADING GRADIENT COLOR SWEEP                  */
-/* --------------------------------------------- */
-.title-sweep {
-  background: linear-gradient(
-    90deg,
-    #1a1a1a 0%,
-    #1a1a1a 20%,
-    #fdf001 50%,
-    #1a1a1a 80%,
-    #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientSweep 1.5s ease forwards;
-}
 
-@keyframes gradientSweep {
-  0% { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
 
 .hero-text {
   max-width: 700px;
@@ -178,7 +156,7 @@
   overflow: hidden;
   background: #F4EA17;
   border-radius: 10px;
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 19px;
   color: #000;
@@ -254,12 +232,6 @@
     margin-right: auto;
   }
 
-  .program-img {
-    margin-top: 20px;
-    width: 200px;
-    height: auto;
-  }
-
   .program-card::before {
     width: 100%;
     height: 80px;
@@ -268,6 +240,22 @@
 
   .program-desc {
     white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    max-width: 100%;
+  }
+
+  .program-img {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 257px;
+    height: auto;
+  }
+
+  .program-img img {
+    max-width: 100%;
+    width: auto;
+    height: auto;
   }
 
   .btn-enroll {

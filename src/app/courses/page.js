@@ -1,97 +1,78 @@
 import CoursesPage from "@/components/courses/CoursesPage";
-import Script from "next/script";
+import CategoryQueryRedirect from "@/components/courses/CategoryQueryRedirect";
+import { getCategoryByFilterKey } from "@/components/courses/courseCategories";
+import courseCategories from "@/components/courses/courseCategories";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  breadcrumbSchema,
+  coursesIndexItemListSchema,
+  webPageSchema,
+} from "@/lib/seo/structuredData";
+import { categorySeoPath } from "@/lib/seo/chennaiUrls";
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
 
-// ---------------- SEO Metadata ----------------
 export const metadata = {
-  title: "Jobzenter Courses – Best IT Training Programs With Placement",
+  title: "IT Courses in Chennai | Full Stack, Testing, Cloud & More",
   description:
-    "Explore all Jobzenter IT courses including Full Stack Development, React JS, Java, Python, Testing, Data Science, UI/UX, and more. 100% placement support.",
-  keywords: [
-    "Jobzenter courses",
-    "IT courses",
-    "software training",
-    "full stack development",
-    "react js course",
-    "python course",
-    "java training",
-    "data science course",
-    "software testing course",
-  ],
+    "Explore Jobzenter IT courses in Chennai: Full Stack, Software Testing, Cloud & DevOps, Data, UI/UX, CRM and more. Open a category or course to enquire.",
+  alternates: { canonical: "/courses" },
   openGraph: {
-    title: "Jobzenter – Top IT Courses & Career Training",
+    title: "IT Courses in Chennai | Jobzenter",
     description:
-      "Browse the best IT courses with hands-on projects and placement support. Online & Offline batches available.",
+      "Browse practical IT courses in Chennai with mentor support and placement assistance.",
     url: "https://jobzenter.in/courses",
     siteName: "Jobzenter",
     type: "website",
     images: [
       {
-        url: "https://jobzenter.in/og-courses.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Jobzenter Courses",
+        url: "https://jobzenter.in/logo.webp",
+        alt: "Jobzenter IT Courses in Chennai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jobzenter – Best IT Courses",
+    title: "IT Courses in Chennai | Jobzenter",
     description:
-      "Explore industry-ready IT training and placement programs.",
-    images: ["https://jobzenter.in/og-courses.jpg"],
+      "Full Stack, Testing, Cloud, Data and more. Enquire for batches at Jobzenter, Chennai.",
+    images: ["https://jobzenter.in/logo.webp"],
   },
 };
 
-// ---------------- Page Component ----------------
-export default function Courses() {
+export default async function Courses({ searchParams }) {
+  const params = await searchParams;
+  const categoryParam =
+    typeof params?.category === "string" ? params.category.trim() : "";
+
+  if (categoryParam) {
+    const matched = getCategoryByFilterKey(categoryParam);
+    if (matched) {
+      redirect(categorySeoPath(matched));
+    }
+  }
+
   return (
     <>
-      {/* JSON-LD Structured Data for Course List */}
-      <Script
-        id="course-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: "Jobzenter Courses",
-            description:
-              "List of all software training courses offered by Jobzenter.",
-            itemListElement: [
-              {
-                "@type": "Course",
-                name: "Full Stack Development",
-                provider: {
-                  "@type": "Organization",
-                  name: "Jobzenter",
-                  sameAs: "https://jobzenter.in",
-                },
-              },
-              {
-                "@type": "Course",
-                name: "React JS Development",
-                provider: {
-                  "@type": "Organization",
-                  name: "Jobzenter",
-                  sameAs: "https://jobzenter.in",
-                },
-              },
-              {
-                "@type": "Course",
-                name: "Python Programming",
-                provider: {
-                  "@type": "Organization",
-                  name: "Jobzenter",
-                  sameAs: "https://jobzenter.in",
-                },
-              },
-            ],
+      <JsonLd
+        id="courses-index-schema"
+        data={[
+          webPageSchema({
+            title: "IT Courses in Chennai | Jobzenter",
+            description: metadata.description,
+            path: "/courses",
+            type: "CollectionPage",
           }),
-        }}
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Courses", path: "/courses" },
+          ]),
+          coursesIndexItemListSchema(courseCategories),
+        ]}
       />
 
       <Suspense fallback={null}>
+        <CategoryQueryRedirect />
         <CoursesPage />
       </Suspense>
     </>

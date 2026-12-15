@@ -1,47 +1,53 @@
 'use client';
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import "./FaqSection.css";
 
 const QA = [
   {
-    q: "What services does Jobzenter provide for career-focused learners?",
-    a: "Jobzenter is a professional IT training and placement institute offering industry-aligned programmes, resume building, interview preparation, and dedicated career support. We help learners develop job-ready skills and connect with the right employment opportunities.",
+    q: "What does Jobzenter offer in Chennai?",
+    a: "Jobzenter in Pallikaranai offers IT training across Full Stack, Software Testing, Cloud & DevOps, Data, UI/UX and related programmes, plus Career Lab (resume, interview, mock interviews) and placement assistance.",
   },
   {
-    q: "Are your programmes suitable for beginners without prior technical experience?",
-    a: "Yes. Our curriculum is structured to support learners at every level—from foundational concepts to advanced, job-ready skills. No prior coding or technical background is required to get started.",
+    q: "Who are the courses for?",
+    a: "Fresh graduates, job seekers, career switchers and working professionals who want practical, mentor-led IT skills. Confirm eligibility for a specific course when you enquire.",
   },
   {
-    q: "Do your courses include hands-on, industry-relevant project work?",
-    a: "Absolutely. Every programme incorporates practical assignments and real-world projects that mirror current industry standards, helping you build confidence, technical depth, and a portfolio employers value.",
+    q: "Do you guarantee a job or salary?",
+    a: "No. We provide training and placement assistance. Hiring decisions stay with employers and depend on your skills, preparation and market demand.",
   },
   {
-    q: "How does Jobzenter stand apart from other IT training providers?",
-    a: "We combine expert-led instruction, personalised mentoring, and a practical-first approach focused on employability. Our emphasis on live projects, interview readiness, and placement support sets us apart from theory-heavy alternatives.",
+    q: "Where is Jobzenter located?",
+    a: "9/29, 5th St, Kamakoti Nagar, Pallikaranai, Chennai, Tamil Nadu 600100. Call +91 90577 70577 or use Reach Us.",
   },
   {
-    q: "What learning modes do you offer—online, offline, or hybrid?",
-    a: "Jobzenter offers flexible online and offline classroom options, allowing you to choose a format that fits your schedule, location, and learning preferences without compromising on quality.",
+    q: "How do I start?",
+    a: "Explore Courses, open a programme page, then Enquire or request a brochure — our team responds with batch and counselling details.",
   },
   {
-    q: "What placement support is included after course completion?",
-    a: "We provide comprehensive placement assistance, including mock interviews, HR preparation sessions, resume optimisation, job referrals, and ongoing career guidance until you secure a suitable role.",
+    q: "Is Career Lab separate from courses?",
+    a: "Career Lab supports interview prep, resume building and placement readiness. Many learners use it alongside a training programme.",
   },
 ];
 
-const PAGE_SIZE = 3;
+const PAGE_SIZE = 4;
 
-export default function FaqSection() {
+export default function FaqSection({ items = QA, lead = "" }) {
+  const faqList = Array.isArray(items) && items.length > 0 ? items : QA;
   const [open, setOpen] = useState(null);
   const [page, setPage] = useState(0);
   const [imgVisible, setImgVisible] = useState(false);
   const [titleVisible, setTitleVisible] = useState(false);
 
+  const totalPages = Math.max(1, Math.ceil(faqList.length / PAGE_SIZE));
+  const goToPage = (next) => {
+    if (next < 0 || next >= totalPages) return;
+    setPage(next);
+    setOpen(null);
+  };
+
   const imgRef = useRef(null);
   const titleRef = useRef(null);
-
-  const totalPages = Math.max(1, Math.ceil(QA.length / PAGE_SIZE));
-  const pageItems = QA.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
 
   /* ── Image scroll observer ── */
   useEffect(() => {
@@ -75,12 +81,6 @@ export default function FaqSection() {
     return () => observer.disconnect();
   }, []);
 
-  const goToPage = (nextPage) => {
-    if (nextPage < 0 || nextPage >= totalPages) return;
-    setPage(nextPage);
-    setOpen(null);
-  };
-
   return (
     <section className="faq-section position-relative d-flex flex-column align-items-center">
       <h2
@@ -89,15 +89,18 @@ export default function FaqSection() {
       >
         Frequently asked questions
       </h2>
+      {lead ? <p className="faq-lead">{lead}</p> : null}
 
       <div className="faq-row">
         <div className="faq-side">
           <div className="questions-image-section">
-            <div className="img-circle-wrapper">
-              <img
-                ref={imgRef}
-                src="/faq_illustration..png"
+            <div className="img-circle-wrapper" ref={imgRef}>
+              <Image
+                src="/faq_illustration..webp"
                 alt="FAQ Illustration"
+                width={401}
+                height={557}
+                loading="lazy"
                 className={imgVisible ? "img-visible" : "img-hidden"}
               />
             </div>
@@ -105,13 +108,15 @@ export default function FaqSection() {
         </div>
 
         <div className="faq-list-panel">
-          <div className="faq-list" key={page}>
-            {pageItems.map((item, localIndex) => {
-              const index = page * PAGE_SIZE + localIndex;
+          <div className="faq-list">
+            {faqList.map((item, index) => {
               const active = open === index;
+              const onPage = Math.floor(index / PAGE_SIZE) === page;
               return (
                 <div
                   key={index}
+                  hidden={!onPage}
+                  style={onPage ? undefined : { display: "none" }}
                   className={`faq-card bg-white ${active ? "active" : ""}`}
                   onClick={() => setOpen(active ? null : index)}
                 >
@@ -132,37 +137,11 @@ export default function FaqSection() {
 
           {totalPages > 1 && (
             <div className="faq-carousel-nav" aria-label="FAQ pagination">
-              <button
-                type="button"
-                className="faq-nav-btn"
-                onClick={() => goToPage(page - 1)}
-                disabled={page === 0}
-                aria-label="Previous FAQ page"
-              >
-                ←
+              <button type="button" className="faq-nav-btn" onClick={() => goToPage(page - 1)} disabled={page === 0} aria-label="Previous FAQ questions">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>
               </button>
-
-              <div className="faq-dots">
-                {Array.from({ length: totalPages }).map((_, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    className={`faq-dot ${i === page ? "active" : ""}`}
-                    onClick={() => goToPage(i)}
-                    aria-label={`Go to FAQ page ${i + 1}`}
-                    aria-current={i === page ? "true" : undefined}
-                  />
-                ))}
-              </div>
-
-              <button
-                type="button"
-                className="faq-nav-btn"
-                onClick={() => goToPage(page + 1)}
-                disabled={page === totalPages - 1}
-                aria-label="Next FAQ page"
-              >
-                →
+              <button type="button" className="faq-nav-btn" onClick={() => goToPage(page + 1)} disabled={page === totalPages - 1} aria-label="Next FAQ questions">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" /></svg>
               </button>
             </div>
           )}

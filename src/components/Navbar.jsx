@@ -1,12 +1,27 @@
 'use client';
 
+import dynamic from "next/dynamic";
 import { IoChevronDownSharp, IoCall, IoAirplane } from "react-icons/io5";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import React, { useState, useEffect, useRef } from "react";
-import ChatbotWidget from "./common/ChatbotWidget";
-import StudyAbroadTransition from "./common/StudyAbroadTransition";
+import { trackLeadEvent } from "@/lib/leads/trackLeadEvent";
+import {
+  compilerPath,
+  coursesIndexPath,
+  locationFromPathname,
+  studyAbroadPath,
+} from "@/lib/seo/locationPaths";
 import "./Navbar.css";
+
+const ChatbotWidget = dynamic(() => import("./common/ChatbotWidget"), { ssr: false });
+const StudyAbroadTransition = dynamic(() => import("./common/StudyAbroadTransition"), {
+  ssr: false,
+});
+const EnquiryFormModal = dynamic(() => import("./enquiryForm/EnquiryFormModal"), {
+  ssr: false,
+});
 
 const Navbar = () => {
   const pathname = usePathname();
@@ -14,9 +29,17 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isStudyAbroadTransitionVisible, setIsStudyAbroadTransitionVisible] = useState(false);
   const [pendingPath, setPendingPath] = useState("");
+  const [loadChatbot, setLoadChatbot] = useState(false);
+  const [isNavAtTop, setIsNavAtTop] = useState(true);
+  const [isDemoOpen, setIsDemoOpen] = useState(false);
 
+  const navLocation = locationFromPathname(pathname);
   const navItems = [
-    { label: "Courses", path: "/courses", hasDropdown: false },
+    {
+      label: "Courses",
+      path: coursesIndexPath(navLocation),
+      hasDropdown: false,
+    },
     {
       label: "Our Journey",
       path: "#",
@@ -27,7 +50,12 @@ const Navbar = () => {
         { label: "Our Students", path: "/our-students" },
       ],
     },
-    { label: "Compiler", path: "/compiler", hasDropdown: false },
+    {
+      label: "Compiler",
+      path: compilerPath(navLocation),
+      altPaths: ["/compiler"],
+      hasDropdown: false,
+    },
     {
       label: "Career Lab",
       path: "#",
@@ -36,10 +64,17 @@ const Navbar = () => {
         { label: "Resume Building", path: "/career-lab/resume-building" },
         { label: "Placement Preparation", path: "/career-lab/placement-preparation" },
         { label: "Interview Preparation", path: "/career-lab/interview-preparation" },
+        { label: "Mock Interviews", path: "/career-lab/mock-interviews" },
       ],
     },
     { label: "Tech Blogs", path: "/blogs", hasDropdown: false },
-    { label: "Study Abroad", path: "/study-abroad", hasDropdown: false },
+    {
+      label: "Study Abroad",
+      path: studyAbroadPath(navLocation),
+      altPaths: ["/study-abroad"],
+      isStudyAbroad: true,
+      hasDropdown: false,
+    },
     { label: "Reach Us", path: "/reach-us", hasDropdown: false },
   ];
 
@@ -58,20 +93,40 @@ const Navbar = () => {
   }, [pathname]);
 
   useEffect(() => {
-    const updateBodyPadding = () => {
-      if (!navbarRef.current) return;
-      const computedStyle = window.getComputedStyle(navbarRef.current);
-      const isFixed = computedStyle.position === "fixed";
-      const navHeight = navbarRef.current.offsetHeight;
-      document.body.style.paddingTop = isFixed ? `${navHeight}px` : "";
-    };
+    const scheduleChatbot = () => setLoadChatbot(true);
+    if (typeof requestIdleCallback !== "undefined") {
+      const idleId = requestIdleCallback(scheduleChatbot, { timeout: 3000 });
+      return () => cancelIdleCallback(idleId);
+    }
+    const timeoutId = setTimeout(scheduleChatbot, 2000);
+    return () => clearTimeout(timeoutId);
+  }, []);
 
-    updateBodyPadding();
-    window.addEventListener("resize", updateBodyPadding);
-    return () => {
-      window.removeEventListener("resize", updateBodyPadding);
+  useEffect(() => {
+    const updateNavMetrics = () => {
+      if (!navbarRef.current) return;
+      const navHeight = navbarRef.current.offsetHeight;
+      document.documentElement.style.setProperty("--nav-height", `${navHeight}px`);
+      // No body padding — page heroes bleed under the glass navbar
       document.body.style.paddingTop = "";
     };
+
+    updateNavMetrics();
+    window.addEventListener("resize", updateNavMetrics);
+    return () => {
+      window.removeEventListener("resize", updateNavMetrics);
+      document.body.style.paddingTop = "";
+      document.documentElement.style.removeProperty("--nav-height");
+    };
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsNavAtTop(window.scrollY < 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -86,10 +141,9 @@ const Navbar = () => {
 
   useEffect(() => {
     if (!navbarRef.current) return;
-    const computedStyle = window.getComputedStyle(navbarRef.current);
-    const isFixed = computedStyle.position === "fixed";
     const navHeight = navbarRef.current.offsetHeight;
-    document.body.style.paddingTop = isFixed ? `${navHeight}px` : "";
+    document.documentElement.style.setProperty("--nav-height", `${navHeight}px`);
+    document.body.style.paddingTop = "";
   }, [isOpen]);
 
   useEffect(() => {
@@ -181,13 +235,21 @@ const Navbar = () => {
   };
 
   return (
-    <nav ref={navbarRef} className="navbar navbar-expand-lg navbar-custom fixed-top shadow-sm">
+    <nav
+      ref={navbarRef}
+      className={`navbar navbar-expand-lg navbar-custom fixed-top ${
+        isNavAtTop ? "navbar-at-top" : "navbar-scrolled"
+      }`}
+    >
       <div className="container-fluid navbar-inner-container h-100">
         <Link href="/" className="navbar-brand d-flex align-items-center">
-          <img
-            src="/logo.png"
+          <Image
+            src="/logo.webp"
             alt="Jobzenter Logo"
+            width={140}
+            height={40}
             className="img-fluid navbar-logo"
+            loading="eager"
           />
         </Link>
 
@@ -226,7 +288,7 @@ const Navbar = () => {
             }}
           >
             {navItems.map((item) => {
-              const isActive = pathname === item.path;
+              const isActive = pathname === item.path || (item.altPaths || []).includes(pathname);
               const isDropdownOpen = openDropdown === item.label;
 
               return (
@@ -259,7 +321,7 @@ const Navbar = () => {
                         type="button"
                         className={`nav-link btn-reset ${isActive ? "active nav-link-active" : ""}`}
                         onClick={() => {
-                          if (item.path === "/study-abroad" && pathname !== "/study-abroad") {
+                          if (item.isStudyAbroad && !isActive) {
                             startStudyAbroadTransition(item.path);
                             return;
                           }
@@ -347,21 +409,51 @@ const Navbar = () => {
             })}
           </ul>
 
-          {/* CALL BUTTON (REPLACED SOCIAL ICONS) */}
-          <div className="ms-lg-4">
-            <a href="tel:+919057770577" className="call-button" aria-label="Call Jobzenter">
+          {/* CALL + BOOK DEMO */}
+          <div className="ms-lg-4 navbar-cta-group">
+            <a
+              href="tel:+919057770577"
+              className="call-button"
+              aria-label="Call Jobzenter"
+              onClick={() =>
+                trackLeadEvent("call_click", {
+                  sectionName: "navbar",
+                  buttonName: "Call Button",
+                  leadSource: "call",
+                })
+              }
+            >
               <IoCall size={18} />
-              <span>+91 90577 70577</span>
+              <span>+91 9057770577</span>
             </a>
+            <button
+              type="button"
+              className="book-demo-nav"
+              aria-label="Book Demo"
+              onClick={() => {
+                setIsOpen(false);
+                setIsDemoOpen(true);
+              }}
+            >
+              <span>Book Demo</span>
+              <span className="book-demo-nav-arrow" aria-hidden>
+                →
+              </span>
+            </button>
           </div>
         </div>
       </div>
 
-      <ChatbotWidget />
-      <StudyAbroadTransition
-        isVisible={isStudyAbroadTransitionVisible}
-        onComplete={handleStudyAbroadTransitionComplete}
-      />
+      {loadChatbot && <ChatbotWidget />}
+      {isDemoOpen && (
+        <EnquiryFormModal isOpen={isDemoOpen} onClose={() => setIsDemoOpen(false)} />
+      )}
+      {isStudyAbroadTransitionVisible && (
+        <StudyAbroadTransition
+          isVisible={isStudyAbroadTransitionVisible}
+          onComplete={handleStudyAbroadTransitionComplete}
+        />
+      )}
     </nav>
   );
 };

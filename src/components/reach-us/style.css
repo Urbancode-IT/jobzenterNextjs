@@ -107,7 +107,18 @@ a.hero-badge:hover {
 /* RESPONSIVE HERO         */
 /* ======================= */
 
-@media (max-width: 1100px) {
+@media (max-width: 991.98px) {
+  .hero-left {
+    margin-left: 24px;
+    min-width: 0;
+  }
+
+  .hero-right {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 992px) {
   .hero-left {
     margin-left: 40px;
   }
@@ -297,6 +308,7 @@ a.hero-badge:hover {
 
 .contact-page .contact-info {
   flex: 1 1 300px;
+  min-width: 0;
   background: #f9f58b;
   padding: 30px;
   border-radius: 35px;
@@ -422,6 +434,8 @@ a.hero-badge:hover {
 /* Right Side - Contact Form */
 .contact-page .contact-form {
   flex: 1 1 500px;
+  min-width: 0;
+  flex-basis: auto;
   margin-top: 0;
   padding: 8px 15px 0;
 }
@@ -432,7 +446,8 @@ a.hero-badge:hover {
 }
 
 .contact-page .input-box {
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   margin-bottom: 12px;

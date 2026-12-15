@@ -1,21 +1,47 @@
-import React from "react";
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { usePathname } from "next/navigation";
 import {
   FaLinkedinIn,
   FaFacebookF,
   FaInstagram,
   FaYoutube,
   FaWhatsapp,
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
 } from "react-icons/fa";
+import { trackLeadEvent } from "@/lib/leads/trackLeadEvent";
+import {
+  categorySuffix,
+  courseSuffix,
+  locationFromPathname,
+  coursesIndexPath,
+} from "@/lib/seo/locationPaths";
 import "./Footer.css";
 
+const jumpToTop = () => {
+  window.scrollTo(0, 0);
+};
+
 const Footer = () => {
+  const pathname = usePathname() || "";
+  const location = locationFromPathname(pathname);
+  const categoryHref = (segment) => `/${segment}${categorySuffix(location)}`;
+  const courseHref = (slug) => `/${slug}${courseSuffix(location)}`;
+
   const socialLinks = [
     {
-      label: "LinkedIn",
-      href: "https://www.linkedin.com/company/jobzenter",
-      icon: FaLinkedinIn,
+      label: "Instagram",
+      href: "https://www.instagram.com/jobzenter_official?igsh=dWVwdGs1bWM4ZnBp",
+      icon: FaInstagram,
+    },
+    {
+      label: "WhatsApp",
+      href: "https://wa.me/919057770577",
+      icon: FaWhatsapp,
     },
     {
       label: "Facebook",
@@ -23,59 +49,60 @@ const Footer = () => {
       icon: FaFacebookF,
     },
     {
-      label: "Instagram",
-      href: "https://www.instagram.com/jobzenter_official?igsh=dWVwdGs1bWM4ZnBp",
-      icon: FaInstagram,
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/jobzenter",
+      icon: FaLinkedinIn,
     },
     {
       label: "YouTube",
       href: "https://youtube.com/@jobzenter-k8b?si=0ndW4KGxjIwn6DQv",
       icon: FaYoutube,
     },
-    {
-      label: "WhatsApp",
-      href: "https://wa.me/919057770577",
-      icon: FaWhatsapp,
-    },
   ];
 
   const courses = [
-    { label: "Data Analytics", href: "/courses?category=Data Analytics#course-list" },
-    { label: "Software Testing", href: "/courses?category=Testing#course-list" },
-    { label: "Python Fullstack", href: "/courses/python-fullstack-development" },
-    { label: "JAVA Fullstack", href: "/courses/java-fullstack-development" },
-    { label: "MERN Stack", href: "/courses/mern-stack-development" },
-    { label: "Cloud", href: "/courses/aws" },
-    { label: "CCNA & Networking", href: "/courses?category=CCNA#course-list" },
+    { label: "Data Analytics", href: categoryHref("ai-and-data-science") },
+    { label: "Software Testing", href: categoryHref("software-testing") },
+    { label: "Python Fullstack", href: courseHref("python-fullstack-development") },
+    { label: "JAVA Fullstack", href: courseHref("java-fullstack-development") },
+    { label: "MERN Stack", href: courseHref("mern-stack-development") },
+    { label: "Cloud", href: categoryHref("cloud-computing") },
+    {
+      label: "CCNA & Networking",
+      href: categoryHref("cybersecurity-and-networking"),
+    },
   ];
-
   const quickLinks = [
     { label: "Terms and Conditions", href: "/terms-conditions" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Disclaimer", href: "/disclaimer" },
-    { label: "Courses We Offer", href: "/courses" },
+    { label: "Courses We Offer", href: coursesIndexPath(location) },
+    location === "pallikaranai"
+      ? { label: "Jobzenter Chennai", href: "/" }
+      : { label: "Pallikaranai Campus", href: "/pallikaranai" },
   ];
 
   const servicesLinks = [
     { label: "Resume Building", href: "/career-lab/resume-building" },
     { label: "Placement Preparation", href: "/career-lab/placement-preparation" },
     { label: "Interview Preparation", href: "/career-lab/interview-preparation" },
+    { label: "Placement Assistance", href: "/placement" },
   ];
 
   const contactDetails = [
     {
-      icon: Mail,
+      icon: FaEnvelope,
       label: "admin@jobzenter.in",
       href: "mailto:admin@jobzenter.in",
     },
     {
-      icon: Phone,
+      icon: FaPhone,
       label: "+91 90577 70577",
       href: "tel:+919057770577",
     },
     {
-      icon: MapPin,
-      label: "Chennai, Tamil Nadu",
+      icon: FaMapMarkerAlt,
+      label: "Pallikaranai, Chennai, Tamil Nadu",
       href: "/reach-us",
     },
   ];
@@ -86,9 +113,11 @@ const Footer = () => {
         <div className="footer-surface">
           <div className="footer-grid">
             <div className="footer-brand">
-              <img
-                src="/logo.png"
+              <Image
+                src="/logo.webp"
                 alt="Jobzenter Logo"
+                width={140}
+                height={40}
                 className="footer-logo"
               />
               <p className="footer-social-title">Social Media</p>
@@ -101,6 +130,15 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     aria-label={label}
                     className="footer-social-pill"
+                    onClick={() => {
+                      if (label === "WhatsApp") {
+                        trackLeadEvent("whatsapp_click", {
+                          sectionName: "footer",
+                          buttonName: "WhatsApp Social",
+                          leadSource: "whatsapp",
+                        });
+                      }
+                    }}
                   >
                     <Icon size={16} />
                   </a>
@@ -113,7 +151,7 @@ const Footer = () => {
               <ul className="footer-list">
                 {quickLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className="footer-link">
+                    <Link href={href} className="footer-link" onClick={jumpToTop}>
                       {label}
                     </Link>
                   </li>
@@ -126,7 +164,7 @@ const Footer = () => {
               <ul className="footer-list">
                 {courses.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className="footer-link">
+                    <Link href={href} className="footer-link" onClick={jumpToTop}>
                       {label}
                     </Link>
                   </li>
@@ -139,7 +177,7 @@ const Footer = () => {
               <ul className="footer-list">
                 {servicesLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className="footer-link">
+                    <Link href={href} className="footer-link" onClick={jumpToTop}>
                       {label}
                     </Link>
                   </li>
@@ -154,11 +192,23 @@ const Footer = () => {
                   <li key={label}>
                     <Icon size={18} className="footer-contact-icon" />
                     {href.startsWith("http") || href.startsWith("mailto") || href.startsWith("tel") ? (
-                      <a href={href} className="footer-contact-link">
+                      <a
+                        href={href}
+                        className="footer-contact-link"
+                        onClick={() => {
+                          if (href.startsWith("tel:")) {
+                            trackLeadEvent("call_click", {
+                              sectionName: "footer",
+                              buttonName: "Call Link",
+                              leadSource: "call",
+                            });
+                          }
+                        }}
+                      >
                         {label}
                       </a>
                     ) : (
-                      <Link href={href} className="footer-contact-link">
+                      <Link href={href} className="footer-contact-link" onClick={jumpToTop}>
                         {label}
                       </Link>
                     )}

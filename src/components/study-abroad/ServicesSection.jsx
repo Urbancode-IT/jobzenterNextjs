@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./ServicesSection.css";
+import { studyAbroadCopy } from "./studyAbroadLocation";
 
 const services = [
   {
@@ -81,7 +82,8 @@ const AnimatedServiceCard = ({ service, index }) => {
   );
 };
 
-const ServicesSection = () => {
+const ServicesSection = ({ location = "chennai" }) => {
+  const copy = studyAbroadCopy(location);
   const [isSweepActive, setIsSweepActive] = useState(false);
   const titleRef = useRef(null);
 
@@ -113,8 +115,7 @@ const ServicesSection = () => {
           Premium Services for Your Success
         </h2>
         <p className="study-abroad-section-subtitle text-center">
-          We provide end-to-end support that looks and feels like the Urbancode
-          Study Abroad theme, with bold yellow accents and easy-to-read text.
+          {copy.servicesSubtitle}
         </p>
         <div className="study-abroad-services-grid">
           {services.map((service, index) => (

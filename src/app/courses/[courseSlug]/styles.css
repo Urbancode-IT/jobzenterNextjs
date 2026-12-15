@@ -40,6 +40,14 @@
     }
 }
 
+/* Align left copy with the top of the course image in the right card */
+@media (min-width: 992px) {
+    .single-coursepage .course-hero-copy {
+        /* card py-md-4 (1.5rem) + image my-md-3 (1rem) */
+        padding-top: 2.5rem;
+    }
+}
+
 .single-coursepage .course-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -99,6 +107,27 @@
     box-shadow: 0 14px 30px rgba(255, 204, 0, 0.35);
 }
 
+.single-coursepage .course-brochure-cta {
+    background: #1c1d20 !important;
+    border: 0 !important;
+    color: #ffffff !important;
+    padding: 12px 18px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.single-coursepage .course-brochure-cta:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
+    color: #ffffff !important;
+}
+
+.single-coursepage .course-hero-media {
+    overflow: hidden;
+}
+
 .single-coursepage .custom-accordion-item {
     border-radius: 16px !important;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
@@ -110,6 +139,11 @@
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
 }
 
+/* Brochure/sidebar card: never paint over the fixed navbar */
+.single-coursepage .sticky-lg-top {
+    z-index: 10;
+}
+
 .single-coursepage .card-wyl {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -117,6 +151,187 @@
 .single-coursepage .card-wyl:hover {
     transform: translateY(-4px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Urbancode-style What You'll Learn (no icons) — Jobzenter yellow theme */
+.single-coursepage .wyl-section {
+    margin-top: 0.5rem;
+}
+
+.single-coursepage .wyl-heading {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.5rem, 2.5vw, 1.85rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+    color: #1a1a1a !important;
+    text-align: left;
+}
+
+.single-coursepage .wyl-heading-accent {
+    color: #ca8a04 !important;
+    background: linear-gradient(90deg, #fdf001 0%, #f9f58b 45%, #ffcc00 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px rgba(253, 240, 1, 0.35);
+}
+
+.single-coursepage .wyl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+.single-coursepage .wyl-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    height: 100%;
+    padding: 1.25rem 1.2rem;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.single-coursepage .wyl-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(253, 240, 1, 0.85);
+    box-shadow: 0 14px 28px rgba(253, 240, 1, 0.22);
+}
+
+.single-coursepage .wyl-card:hover .wyl-card-icon {
+    background: linear-gradient(145deg, #fdf001 0%, #f9f58b 100%);
+    color: #1a1a1a;
+    box-shadow: 0 8px 16px rgba(253, 240, 1, 0.35);
+}
+
+.single-coursepage .wyl-card-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #1a1a1a 0%, #2c2c2c 55%, #3d3500 100%);
+    color: #fdf001;
+    font-size: 1.25rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.16);
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.single-coursepage .wyl-card-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.single-coursepage .wyl-card-title {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: #1a1a1a !important;
+}
+
+.single-coursepage .wyl-card-desc {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(15, 23, 42, 0.68);
+}
+
+/* Course Highlights — first SS layout, Jobzenter yellow icons */
+.single-coursepage .course-highlights {
+    margin-top: 0.25rem;
+}
+
+.single-coursepage .course-highlights-title {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    font-size: clamp(1.55rem, 2.6vw, 1.95rem) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+    color: #1a1a1a !important;
+}
+
+.single-coursepage .course-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.single-coursepage .course-highlight-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.35rem 1rem 1.25rem;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.single-coursepage .course-highlight-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(253, 240, 1, 0.7);
+    box-shadow: 0 14px 28px rgba(253, 240, 1, 0.18);
+}
+
+.single-coursepage .course-highlight-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 0.85rem;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #1a1a1a 0%, #2c2c2c 55%, #3d3500 100%);
+    color: #fdf001;
+    font-size: 1.35rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+}
+
+.single-coursepage .course-highlight-label {
+    margin: 0 0 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.single-coursepage .course-highlight-value {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #1a1a1a !important;
+}
+
+@media (max-width: 991.98px) {
+    .single-coursepage .wyl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .single-coursepage .course-highlights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .single-coursepage .wyl-grid,
+    .single-coursepage .course-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .single-coursepage .wyl-heading {
+        text-align: center;
+    }
 }
 
 .single-coursepage .accordion-button:not(.collapsed) {
@@ -387,7 +602,8 @@
 
     .single-coursepage .sticky-lg-top {
         position: sticky;
-        top: 2rem;
+        top: 5.75rem; /* stay below fixed navbar (~58px) + gap */
+        z-index: 10; /* navbar is z-index 50 — card must stay under it */
     }
 
     .single-coursepage .custom-accordion-item {

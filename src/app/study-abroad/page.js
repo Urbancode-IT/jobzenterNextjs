@@ -1,46 +1,20 @@
-import React from "react";
-import StudyAbroadHero from "@/components/study-abroad/StudyAbroadHero";
-import DestinationsSection from "@/components/study-abroad/DestinationsSection";
-import MbbsAbroadSection from "@/components/study-abroad/MbbsAbroadSection";
-import MbbsDestinationsSection from "@/components/study-abroad/MbbsDestinationsSection";
-import ServicesSection from "@/components/study-abroad/ServicesSection";
-import ConsultationSection from "@/components/study-abroad/ConsultationSection";
-import TestimonialsSection from "@/components/study-abroad/TestimonialsSection";
+import StudyAbroadLanding from "@/components/study-abroad/StudyAbroadLanding";
 
 export const metadata = {
-  title: "Study Abroad | Jobzenter – Study in USA, UK, Canada & More",
+  title: "Study Abroad Counselling in Chennai | Jobzenter",
   description:
-    "Start your global education journey. We help you get admitted to top universities in the USA, UK, Canada, Australia & beyond with 100% scholarship assistance and 98% visa success.",
-  keywords: [
-    "study abroad",
-    "study in USA",
-    "study in UK",
-    "study in Canada",
-    "scholarship assistance",
-    "visa success",
-    "study abroad consultancy",
-  ],
+    "Plan your overseas education with Jobzenter Study Abroad counselling in Chennai — university shortlisting, applications support, and English pathway guidance for USA, UK, Canada, Australia and more.",
+  alternates: { canonical: "/study-abroad/chennai" },
   openGraph: {
-    title: "Study Abroad – Jobzenter",
+    title: "Study Abroad Counselling in Chennai | Jobzenter",
     description:
-      "Unlock a world of opportunities. Get admitted to top universities with scholarship assistance.",
-    url: "https://jobzenter.in/study-abroad",
+      "Study Abroad guidance from Jobzenter in Chennai for major destinations, with transparent counselling and next-step support.",
+    url: "https://jobzenter.in/study-abroad/chennai",
     siteName: "Jobzenter",
     type: "website",
   },
 };
 
 export default function StudyAbroadPage() {
-  return (
-    <>
-
-      <StudyAbroadHero />
-      <DestinationsSection />
-      <MbbsAbroadSection />
-      <MbbsDestinationsSection />
-      <ServicesSection />
-      <ConsultationSection />
-      <TestimonialsSection />
-    </>
-  );
+  return <StudyAbroadLanding location="chennai" />;
 }

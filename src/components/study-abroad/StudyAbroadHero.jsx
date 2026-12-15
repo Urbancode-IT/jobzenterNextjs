@@ -4,8 +4,10 @@ import React from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./StudyAbroadHero.css";
+import { studyAbroadCopy } from "./studyAbroadLocation";
 
-const StudyAbroadHero = () => {
+const StudyAbroadHero = ({ location = "chennai" }) => {
+  const copy = studyAbroadCopy(location);
   return (
     <section className="study-abroad-hero">
       <div className="container">
@@ -20,9 +22,7 @@ const StudyAbroadHero = () => {
               Education Journey Today
             </h1>
             <p className="study-abroad-hero-subtext">
-              Unlock a world of opportunities. We help you get admitted to top
-              universities in the USA, UK, Canada, and beyond with 100%
-              scholarship assistance.
+              {copy.heroSubtext}
             </p>
             <div className="study-abroad-trusted">
               <div className="study-abroad-avatars">
