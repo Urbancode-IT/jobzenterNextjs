@@ -1,8 +1,11 @@
 "use client";
-import React, { useState } from "react";
-import RecentBlogs from "./RecentBlogs";
-import AllBlogs from "./AllBlogs";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useState } from "react";
 import "./recentBlogs.css";
+
+const RecentBlogs = dynamic(() => import("./RecentBlogs"));
+const AllBlogs = dynamic(() => import("./AllBlogs"));
 
 const BlogsPageContent = () => {
   const [searchQuery, setSearchQuery] = useState("");
@@ -30,12 +33,17 @@ const BlogsPageContent = () => {
             position: "absolute",
             top: 0, left: 0,
             width: "100%", height: "100%",
-            backgroundImage: "url('/blogs/hero.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            filter: "brightness(1.2)",
           }}
-        />
+        >
+          <Image
+            src="/blogs/hero.webp"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            style={{ objectFit: "cover", filter: "brightness(1.2)" }}
+          />
+        </div>
         {/* Dark Overlay */}
         <div
           style={{

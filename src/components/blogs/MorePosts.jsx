@@ -23,7 +23,14 @@ const MorePostsCard = ({ image, date, title, description, tags, link, author = "
       >
         {/* Image Container */}
         <div style={{ position: "relative", width: "100%", height: "220px", borderRadius: "14px", overflow: "hidden" }}>
-          <Image src={image} alt={title} fill style={{ objectFit: "cover" }} />
+          <Image
+            src={image}
+            alt={title}
+            fill
+            sizes="350px"
+            style={{ objectFit: "cover" }}
+            loading="lazy"
+          />
         </div>
         
         {/* Card Content Row */}

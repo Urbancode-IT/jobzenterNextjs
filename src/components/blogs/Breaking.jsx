@@ -1,19 +1,11 @@
 "use client";
 
+import BlogSocialIcons from "@/components/common/BlogSocialIcons";
 import Image from "next/image";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const BlogPost = () => {
   return (
     <div className="container py-5" style={{ maxWidth: "900px" }}>
-
-      {/* Breadcrumb */}
-      <p className="text-muted" style={{ fontSize: "14px" }}>
-        <span className="text-warning fw-semibold">
-          <a href="/">Home</a>
-        </span>{" "}
-        / <a href="/blogs">Blogs</a> / Career Tips 2025
-      </p>
 
       {/* Title */}
       <h2 className="fw-bold mb-3">
@@ -36,9 +28,10 @@ const BlogPost = () => {
         style={{ width: "100%", height: "400px", position: "relative" }}
       >
         <Image
-          src="/blogs/Breaking.jpg"
+          src="/blogs/Breaking.webp"
           alt="Breaking into the Tech Industry in 2025"
           fill
+          sizes="100vw"
           className="rounded"
           style={{ objectFit: "cover" }}
           priority
@@ -143,9 +136,7 @@ const BlogPost = () => {
       <div className="mt-4 d-flex justify-content-between">
         <div className="d-flex align-items-center gap-3 mt-5">
           <span className="fw-semibold">Share this</span>
-          <i className="bi bi-facebook fs-5"></i>
-          <i className="bi bi-instagram fs-5"></i>
-          <i className="bi bi-twitter fs-5"></i>
+          <BlogSocialIcons />
         </div>
 
         <div className="mt-5">

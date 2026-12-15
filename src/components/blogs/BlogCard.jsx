@@ -27,7 +27,9 @@ const BlogCard = ({ image, date, title, description, tags, link, author = "Admin
             src={image}
             alt={title}
             fill
+            sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
             style={{ objectFit: "cover" }}
+            loading="lazy"
           />
         </div>
 

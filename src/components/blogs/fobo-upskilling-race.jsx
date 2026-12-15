@@ -1,20 +1,12 @@
 "use client";
 
+import BlogSocialIcons from "@/components/common/BlogSocialIcons";
 import Image from "next/image";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 const BlogPost = () => {
   return (
     <div className="container py-5" style={{ maxWidth: "900px" }}>
       
-      {/* Breadcrumb */}
-      <p className="text-muted" style={{ fontSize: "14px" }}>
-        <span className="text-warning fw-semibold">
-          <a href="/">Home</a>
-        </span>{" "}
-        / <a href="/blogs">Blogs</a> / FOBO & Upskilling
-      </p>
-
       {/* Title */}
       <h2 className="fw-bold mb-3">
         Is FOBO (Fear of Becoming Obsolete) Fueling the Upskilling Race in 2026?
@@ -37,6 +29,7 @@ const BlogPost = () => {
           alt="FOBO Upskilling Race"
           width={1200}
           height={630}
+          sizes="100vw"
           className="img-fluid rounded"
           style={{ width: "100%", height: "auto" }}
           priority
@@ -272,9 +265,7 @@ const BlogPost = () => {
       <div className="mt-4 d-flex justify-content-between">
         <div className="d-flex align-items-center gap-3 mt-5">
           <span className="fw-semibold">Share this</span>
-          <i className="bi bi-facebook fs-5"></i>
-          <i className="bi bi-instagram fs-5"></i>
-          <i className="bi bi-twitter fs-5"></i>
+          <BlogSocialIcons />
         </div>
 
         {/* Footer Tag */}

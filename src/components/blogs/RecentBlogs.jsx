@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { recentBlogs } from "./blogsData";
 import "./recentBlogs.css";
 
@@ -45,7 +46,7 @@ const RecentBlogs = () => {
         {/* Large featured card */}
         <a href={featured.link} className="rb-card rb-card--large text-decoration-none text-dark">
           <div className="rb-card__img-wrap">
-            <img src={featured.image} alt={featured.title} className="rb-card__img" />
+            <Image src={featured.image} alt={featured.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="rb-card__img" style={{ objectFit: "cover" }} />
           </div>
           <div className="rb-card__body">
             <span className="rb-date">{featured.date}</span>
@@ -64,7 +65,7 @@ const RecentBlogs = () => {
           {/* Small top */}
           <a href={sideTop.link} className="rb-card rb-card--side text-decoration-none text-dark">
             <div className="rb-card__img-wrap rb-card__img-wrap--side">
-              <img src={sideTop.image} alt={sideTop.title} className="rb-card__img" />
+              <Image src={sideTop.image} alt={sideTop.title} fill sizes="(max-width: 768px) 100vw, 25vw" className="rb-card__img" style={{ objectFit: "cover" }} />
             </div>
             <div className="rb-card__body rb-card__body--side">
               <span className="rb-date">{sideTop.date}</span>
@@ -82,7 +83,7 @@ const RecentBlogs = () => {
           {/* Small bottom */}
           <a href={sideBot.link} className="rb-card rb-card--side text-decoration-none text-dark">
             <div className="rb-card__img-wrap rb-card__img-wrap--side">
-              <img src={sideBot.image} alt={sideBot.title} className="rb-card__img" />
+              <Image src={sideBot.image} alt={sideBot.title} fill sizes="(max-width: 768px) 100vw, 25vw" className="rb-card__img" style={{ objectFit: "cover" }} />
             </div>
             <div className="rb-card__body rb-card__body--side">
               <span className="rb-date">{sideBot.date}</span>
@@ -101,9 +102,6 @@ const RecentBlogs = () => {
       {/* ── Bottom row: wide card ── */}
       <div className="rb-wide-row">
         <a href={wide.link} className="rb-card rb-card--wide text-decoration-none text-dark">
-          <div className="rb-card__img-wrap rb-card__img-wrap--wide">
-            <img src={wide.image} alt={wide.title} className="rb-card__img" />
-          </div>
           <div className="rb-card__body rb-card__body--wide">
             <span className="rb-date">{wide.date}</span>
             <h3 className="rb-title rb-title--md">
