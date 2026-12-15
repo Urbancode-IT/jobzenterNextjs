@@ -87,8 +87,12 @@
 }
 
 @keyframes brochureShine {
-  0%   { left: -75%; }
-  100% { left: 125%; }
+  from {
+    left: -75%;
+  }
+  to {
+    left: 125%;
+  }
 }
 
 @media (max-width: 576px) {
