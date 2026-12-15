@@ -1,77 +1,74 @@
-import ReachUs from "@/components/reach-us/ReachUs";
+import dynamic from "next/dynamic";
 import Script from "next/script";
+import GoogleRating from "@/components/seo/GoogleRating";
 
-// ----------- SEO Metadata -----------
+const ReachUs = dynamic(() => import("@/components/reach-us/ReachUs"));
+
 export const metadata = {
-  title: "Contact Jobzenter – Reach Us for Courses, Support & Admissions",
+  title: "Contact Jobzenter | Pallikaranai, Chennai",
   description:
-    "Get in touch with Jobzenter for course details, admissions, placement support, mock interviews, and training assistance. We're here to help you build your career.",
-  keywords: [
-    "contact jobzenter",
-    "jobzenter contact",
-    "reach jobzenter",
-    "jobzenter address",
-    "jobzenter phone number",
-    "training institute contact",
-    "it training support",
-  ],
+    "Visit or message Jobzenter at Kamakoti Nagar, Pallikaranai, Chennai 600100. Call +91 90577 70577 for IT courses, Career Lab and placement assistance.",
   openGraph: {
-    title: "Reach Us – Contact Jobzenter",
+    title: "Contact Jobzenter | Pallikaranai, Chennai",
     description:
-      "Have questions about IT courses, training, career support, or placements? Contact Jobzenter today.",
+      "Reach Jobzenter in Pallikaranai for courses, counselling and placement assistance.",
     url: "https://jobzenter.in/reach-us",
     siteName: "Jobzenter",
     type: "website",
     images: [
       {
-        url: "https://jobzenter.in/contact-og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Jobzenter Contact Page",
+        url: "https://jobzenter.in/logo.webp",
+        alt: "Contact Jobzenter Pallikaranai",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Contact Jobzenter – We're Here to Help",
-    description: "Reach out for training details, support, or admissions.",
-    images: ["https://jobzenter.in/contact-og.jpg"],
+    title: "Contact Jobzenter | Pallikaranai, Chennai",
+    description:
+      "Call +91 90577 70577 or enquire online for Jobzenter Pallikaranai.",
+    images: ["https://jobzenter.in/logo.webp"],
   },
+  alternates: { canonical: "/reach-us" },
 };
 
-// ----------- Page Component -----------
 export default function Page() {
   return (
     <>
-      {/* JSON-LD Schema for Contact Page */}
       <Script
         id="contact-schema"
         type="application/ld+json"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ContactPage",
-            name: "Reach Us – Jobzenter",
+            name: "Reach Us – Jobzenter Chennai",
             url: "https://jobzenter.in/reach-us",
             description:
-              "Contact Jobzenter for course inquiries, support, admissions, and placement assistance.",
+              "Contact Jobzenter in Pallikaranai, Chennai for course inquiries, support, admissions, and placement assistance.",
             publisher: {
               "@type": "Organization",
               name: "Jobzenter",
               url: "https://jobzenter.in",
-              logo: "https://jobzenter.in/logo.png",
+              logo: "https://jobzenter.in/logo.webp",
             },
             contactPoint: {
               "@type": "ContactPoint",
-              telephone: "+91-XXXXXXXXXX",
+              telephone: "+91 90577 70577",
               contactType: "customer service",
               areaServed: "IN",
-              availableLanguage: ["English", "Hindi", "Tamil"],
+              availableLanguage: ["English", "Tamil"],
             },
           }),
         }}
       />
 
+      <div className="container pt-3">
+        <p className="mb-3">
+          <GoogleRating />
+        </p>
+      </div>
       <ReachUs />
     </>
   );

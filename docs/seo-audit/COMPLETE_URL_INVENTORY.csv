@@ -1,0 +1,53 @@
+url,page_type,indexable,seo_priority,primary_intent,notes
+https://jobzenter.in/,homepage,yes,P0,commercial+local,Brand + IT training Chennai hub
+https://jobzenter.in/courses,course_hub,yes,P0,commercial,Category index
+https://jobzenter.in/full-stack-development-course-in-chennai,category,yes,P0,commercial+local,Chennai SEO category
+https://jobzenter.in/software-testing-course-in-chennai,category,yes,P0,commercial+local,
+https://jobzenter.in/cloud-computing-course-in-chennai,category,yes,P0,commercial+local,
+https://jobzenter.in/programming-languages-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/ui-ux-designing-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/ai-and-data-science-course-in-chennai,category,yes,P0,commercial+local,
+https://jobzenter.in/data-engineering-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/database-management-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/cybersecurity-and-networking-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/digital-marketing-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/crm-course-in-chennai,category,yes,P1,commercial+local,
+https://jobzenter.in/automation-course-in-chennai,category,yes,P2,commercial+local,
+https://jobzenter.in/spoken-languages-course-in-chennai,category,yes,P2,commercial+local,
+https://jobzenter.in/healthcare-course-in-chennai,category,yes,P2,commercial+local,Not in main /courses grid
+https://jobzenter.in/selenium-training-in-chennai,course,yes,P0,commercial+local,Example high-demand course
+https://jobzenter.in/mern-stack-development-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/java-fullstack-development-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/python-fullstack-development-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/data-analytics-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/power-bi-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/aws-training-in-chennai,course,yes,P0,commercial+local,
+https://jobzenter.in/placement,service,yes,P0,commercial,Placement assistance
+https://jobzenter.in/career-lab/interview-preparation,career_lab,yes,P0,commercial,Interview prep
+https://jobzenter.in/career-lab/resume-building,career_lab,yes,P1,commercial+tool,Resume builder
+https://jobzenter.in/career-lab/placement-preparation,career_lab,yes,P1,commercial,Cannibal risk vs /placement
+https://jobzenter.in/career-lab/mock-interviews,career_lab,yes,P1,commercial,Not in main Career Lab nav
+https://jobzenter.in/aboutus,brand,yes,P1,informational+trust,
+https://jobzenter.in/reach-us,contact,yes,P0,transactional+local,NAP + enquiry
+https://jobzenter.in/our-team,trust,yes,P2,informational,
+https://jobzenter.in/our-students,trust,yes,P2,informational,
+https://jobzenter.in/blogs,blog_hub,yes,P2,informational,
+https://jobzenter.in/blogs/full-stack-courses,blog,yes,P2,informational,
+https://jobzenter.in/blogs/software-testing,blog,yes,P2,informational,
+https://jobzenter.in/blogs/aws-devops,blog,yes,P2,informational,
+https://jobzenter.in/blogs/business-inteligence,blog,yes,P2,informational,Slug typo preserved
+https://jobzenter.in/blogs/ccna,blog,yes,P2,informational,
+https://jobzenter.in/blogs/medical-billing,blog,yes,P2,informational,
+https://jobzenter.in/blogs/full-stack-trends,blog,yes,P2,informational,
+https://jobzenter.in/blogs/breaking,blog,yes,P2,informational,
+https://jobzenter.in/blogs/automation-testing,blog,yes,P2,informational,
+https://jobzenter.in/blogs/personalized-learning,blog,yes,P2,informational,
+https://jobzenter.in/blogs/fobo-upskilling-race,blog,yes,P2,informational,
+https://jobzenter.in/study-abroad,study_abroad,yes,P3,commercial,Deprioritized for this programme
+https://jobzenter.in/privacy-policy,legal,yes,P4,compliance,
+https://jobzenter.in/terms-conditions,legal,yes,P4,compliance,
+https://jobzenter.in/disclaimer,legal,yes,P4,compliance,
+https://jobzenter.in/compiler,tool,no,P4,utility,noindex
+https://jobzenter.in/lead-admin,admin,no,P4,private,noindex
+NOTE,remaining_courses,yes,P1,"All 67 *-training-in-chennai URLs are in sitemap",See chennaiUrls / sitemap.js for full list
+NOTE,study_abroad_destinations,yes,P3,Deprioritized,8 countries + 6 MBBS pages exist

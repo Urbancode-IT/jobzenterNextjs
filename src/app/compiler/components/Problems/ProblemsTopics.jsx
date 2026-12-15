@@ -1,5 +1,8 @@
 import React from 'react';
+import Image from 'next/image';
 import { useNavigate } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
+import { locationFromPathname } from '@/lib/seo/locationPaths';
 import { motion } from 'framer-motion';
 import { problemsApi } from '../../services/api';
 import LeadCaptureModal from '../Common/LeadCaptureModal';
@@ -11,6 +14,9 @@ import { SiCplusplus, SiMysql, SiPostgresql } from 'react-icons/si';
 
 const ProblemsTopics = () => {
     const navigate = useNavigate();
+    const pathname = usePathname();
+    const isPallikaranai = locationFromPathname(pathname) === 'pallikaranai';
+    const placeLabel = isPallikaranai ? 'Pallikaranai, Chennai' : 'Chennai';
     const [topics, setTopics] = React.useState([]);
     const [loading, setLoading] = React.useState(true);
     const [failedImages, setFailedImages] = React.useState({});
@@ -231,7 +237,7 @@ const ProblemsTopics = () => {
                 transition={{ duration: 0.6 }}
             >
                 <h1>Coding Problems</h1>
-                <p>Master your skills with topic-specific coding challenges</p>
+                <p>Master your skills with topic-specific coding challenges from Jobzenter, {placeLabel}</p>
             </motion.div>
 
             <div className="problems-topics-container">
@@ -275,9 +281,11 @@ const ProblemsTopics = () => {
                                                 </div>
                                             )}
                                             {topic.imageUrl &&
-                                                <img
+                                                <Image
                                                     src={topic.imageUrl}
                                                     alt={topic.title}
+                                                    fill
+                                                    sizes="(max-width: 768px) 100vw, 400px"
                                                     className={loadedImages[topic.id] ? 'is-loaded' : 'is-loading'}
                                                     onError={() => handleImageError(topic.id)}
                                                     onLoad={() => handleImageLoad(topic.id)}
@@ -321,7 +329,7 @@ const ProblemsTopics = () => {
                 }}
                 context={{
                     courseName: pendingTopicTitle ? `Compiler - ${pendingTopicTitle}` : 'Compiler - Coding Challenges',
-                    message: pendingTopicTitle ? `Interested in: ${pendingTopicTitle}` : 'No message provided',
+                    message: pendingTopicTitle ? `Interested in: ${pendingTopicTitle} (Compiler page: ${placeLabel})` : `No message provided (Compiler page: ${placeLabel})`,
                     mode: 'lets decide later',
                 }}
                 onSuccess={handleLeadSuccess}

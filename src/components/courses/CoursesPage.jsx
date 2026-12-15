@@ -1,286 +1,246 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useMemo } from "react";
 import "./coursePage.css";
-import courses from "./coursesData";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import BiIcon from "@/components/common/BiIcon";
+import StudentReviews from "@/components/StudentReviews";
+import courses from "@/components/courses/coursesData";
+import { getUrbancodeCategories } from "@/components/courses/courseCategories";
+import { categorySeoPath } from "@/lib/seo/chennaiUrls";
+import { locationLabelFull } from "@/lib/seo/homeLocations";
+import GoogleRating from "@/components/seo/GoogleRating";
 
-const categories = ["All", "Development", "Testing", "Healthcare", "CCNA", "Cloud", "Data Analytics"];
+const HERO_ICONS = [
+  {
+    src: "/courses/hero-icons/react-clear.png",
+    alt: "React",
+    className: "courses-float-icon courses-float-icon--react",
+  },
+  {
+    src: "/courses/hero-icons/aws-clear.png",
+    alt: "AWS",
+    className: "courses-float-icon courses-float-icon--aws",
+  },
+  {
+    src: "/courses/hero-icons/uiux-clear.png",
+    alt: "UI UX Design",
+    className: "courses-float-icon courses-float-icon--uiux",
+  },
+  {
+    src: "/courses/hero-icons/azure-clear.png",
+    alt: "Azure",
+    className: "courses-float-icon courses-float-icon--azure",
+  },
+];
 
-const categoryLabels = {
-  CCNA: "CCNA & Networking",
-};
+const MARQUEE_ITEMS = [
+  "Fullstack Development",
+  "Software Testing",
+  "Cloud & DevOps",
+  "Programming Languages",
+  "UI/UX Designing",
+  "AI and Data Science",
+  "Data Engineering",
+  "Database",
+  "Cybersecurity & Networking",
+  "Digital Marketing",
+  "CRM",
+  "Automation",
+  "Languages",
+];
 
-const CoursesPage = () => {
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  const queryCategory = searchParams?.get("category");
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [isSweepActive, setIsSweepActive] = useState(false);
+const CoursesPage = ({ location = "chennai" }) => {
+  const place = locationLabelFull(location);
+  const marqueeLoop = useMemo(() => [...MARQUEE_ITEMS, ...MARQUEE_ITEMS], []);
 
-  useEffect(() => {
-    if (queryCategory && categories.includes(queryCategory)) {
-      setSelectedCategory(queryCategory);
-    } else {
-      setSelectedCategory("All");
-    }
-  }, [queryCategory]);
+  const categoryCards = useMemo(() => {
+    const counts = courses.reduce((acc, course) => {
+      acc[course.category] = (acc[course.category] || 0) + 1;
+      return acc;
+    }, {});
 
-  const selectCategory = useCallback(
-    (cat, { scroll = false } = {}) => {
-      setSelectedCategory(cat);
-      const params = new URLSearchParams(searchParams?.toString() || "");
-      if (cat === "All") {
-        params.delete("category");
-      } else {
-        params.set("category", cat);
-      }
-      const query = params.toString();
-      const hash = scroll ? "#course-list" : "";
-      router.replace(`${pathname}${query ? `?${query}` : ""}${hash}`, { scroll: false });
-      if (scroll) {
-        document.getElementById("course-list")?.scrollIntoView({ behavior: "smooth" });
-      }
-    },
-    [pathname, router, searchParams]
-  );
-
-  const filteredCourses = courses.filter((course) => {
-    if (selectedCategory === "All") return true;
-    return course.category === selectedCategory;
-  });
+    return getUrbancodeCategories().map((category) => {
+      const count = counts[category.filterKey] || 0;
+      return {
+        slug: category.slug,
+        title: category.title,
+        desc: category.desc,
+        img: category.img || "/courses/Hero.webp",
+        href: categorySeoPath(category, location),
+        tag: count === 1 ? "1 COURSE" : `${count} COURSES`,
+        stack: "Browse courses in this category",
+      };
+    });
+  }, [location]);
 
   return (
-    <div>
-
-      {/* Hero Section */}
+    <div className="courses-landing">
+      {/* Hero */}
       <section className="courses-hero" aria-label="Explore courses">
-        <div className="courses-hero-media" aria-hidden>
-          <Image
-            src="/courses/Hero.webp"
-            alt="Students learning together at Jobzenter"
-            fill
-            priority
-            sizes="100vw"
-            className="courses-hero-image"
-          />
-          <div className="courses-hero-overlay" />
-          <div className="courses-hero-glow" aria-hidden />
-        </div>
-
-        <div className="container courses-hero-content">
-          <motion.div
-            className="courses-hero-panel"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-          >
-            <span className="courses-hero-badge">Industry-Ready Programmes</span>
-            <h1 className="courses-hero-title">
-              Explore <span className="courses-hero-accent">Courses</span>
-            </h1>
-            <p className="courses-hero-subtitle">
-              Build job-ready skills with expert-led training, live projects, and
-              dedicated placement support across development, testing, cloud, and more.
-            </p>
-
-            <div className="courses-hero-stats" role="list">
-              <div className="courses-hero-stat" role="listitem">
-                <strong>25+</strong>
-                <span>Specialised courses</span>
-              </div>
-              <div className="courses-hero-stat-divider" aria-hidden />
-              <div className="courses-hero-stat" role="listitem">
-                <strong>100%</strong>
-                <span>Placement support</span>
-              </div>
-              <div className="courses-hero-stat-divider" aria-hidden />
-              <div className="courses-hero-stat" role="listitem">
-                <strong>Expert</strong>
-                <span>Industry mentors</span>
+        <div className="courses-hero-stage">
+          {HERO_ICONS.map((icon) => (
+            <div key={icon.alt} className={icon.className} aria-hidden>
+              <div className="courses-float-tile">
+                <Image
+                  src={icon.src}
+                  alt=""
+                  width={132}
+                  height={132}
+                  className="courses-float-img"
+                  priority
+                />
               </div>
             </div>
+          ))}
 
-            <div className="courses-hero-actions">
-              <button
-                type="button"
-                className="courses-hero-btn courses-hero-btn-primary"
-                onClick={() => {
-                  document.getElementById("course-list")?.scrollIntoView({ behavior: "smooth" });
-                }}
-              >
-                Browse Programmes
-                <i className="bi bi-arrow-down-short" aria-hidden />
-              </button>
-              <Link href="/reach-us" className="courses-hero-btn courses-hero-btn-outline">
-                Get Free Counselling
-              </Link>
-            </div>
+          <div className="container courses-hero-content">
+            <motion.div
+              className="courses-hero-copy"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: "easeOut" }}
+            >
+              <p className="courses-hero-eyebrow">
+                <span className="courses-hero-eyebrow-dot" aria-hidden />
+                Learn. Build. Get Job-Ready.
+              </p>
+              <h1 className="courses-hero-title">
+                IT Courses in {place} with
+                <br />
+                <span className="courses-hero-accent">Job-Ready</span> Skills
+              </h1>
+              <p className="courses-hero-subtitle">
+                Choose a category below. Each programme page covers who it is
+                for, what you practise, and how to enquire for batches in{" "}
+                {place}.
+              </p>
+              <p className="mb-3">
+                <GoogleRating />
+              </p>
 
-            <div className="courses-hero-chips">
-              {categories.filter((cat) => cat !== "All").map((cat) => (
+              <div className="courses-hero-actions">
                 <button
-                  key={cat}
                   type="button"
-                  className={`courses-hero-chip ${selectedCategory === cat ? "active" : ""}`}
-                  onClick={(e) => {
-                    selectCategory(cat, { scroll: true });
-                    e.currentTarget.blur();
+                  className="courses-hero-btn courses-hero-btn-primary"
+                  onClick={() => {
+                    document
+                      .getElementById("course-categories")
+                      ?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
-                  {categoryLabels[cat] ?? cat}
+                  Explore categories
+                  <BiIcon name="arrow-up-right" aria-hidden />
                 </button>
+                <Link
+                  href="/reach-us"
+                  className="courses-hero-btn courses-hero-btn-outline"
+                >
+                  Let&apos;s talk
+                  <BiIcon name="arrow-up-right" aria-hidden />
+                </Link>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        <div className="courses-direction-bar" aria-label="Course directions">
+          <span className="courses-direction-label">FIND YOUR DIRECTION</span>
+          <div className="courses-marquee" aria-hidden>
+            <div className="courses-marquee-track">
+              {marqueeLoop.map((item, index) => (
+                <span className="courses-marquee-item" key={`${item}-${index}`}>
+                  <span className="courses-marquee-bullet" />
+                  {item}
+                </span>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Core Programs Section (Replaces Why Choose Us) */}
-      <section className="programs-section">
+      {/* 13 Urbancode-aligned course categories — same skill-card UI */}
+      <section className="courses-showcase" id="course-categories">
         <div className="container">
-          <div className="text-center mb-5 programs-intro">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              onViewportEnter={() => setIsSweepActive(true)}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true, amount: 0.2 }}
-              className={`programs-header ${isSweepActive ? "title-sweep" : ""}`}
-            >
-              Our Core Specializations
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="programs-subtitle"
-            >
-              Industry-aligned training programs designed to transform you into a high-performance tech professional with hands-on expertise.
-            </motion.p>
-          </div>
+          <motion.div
+            className="courses-showcase-header"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="courses-showcase-heading">
+              <p className="courses-showcase-eyebrow">
+                <span className="courses-showcase-eyebrow-mark" aria-hidden />
+                OUR COURSES
+              </p>
+              <h2 className="courses-showcase-title">
+                Find the skill.
+                <br />
+                Make it your advantage.
+              </h2>
+            </div>
 
-          <div className="row g-4">
-            {[
-              {
-                tag: "End-to-End",
-                title: "Full Stack Development",
-                desc: "Master versatile development across .NET, MERN, MEAN, React Native, Java, and Python ecosystems.",
-                icon: "bi bi-layers",
-                category: "Development",
-                delay: 0.2
-              },
-              {
-                tag: "Quality Assurance",
-                title: "Software Testing",
-                desc: "Java, Selenium, Playwright, and TypeScript—plus manual QA—for confident releases in Agile teams.",
-                icon: "bi bi-shield-check",
-                category: "Testing",
-                delay: 0.3
-              },
-              {
-                tag: "Infrastructure",
-                title: "CCNA Networking",
-                desc: "Design, configure, and troubleshoot modern enterprise networks with routing and security expertise.",
-                icon: "bi bi-diagram-3",
-                category: "CCNA",
-                delay: 0.4
-              },
-              {
-                tag: "Automation",
-                title: "Cloud",
-                desc: "Scale cloud architectures and automate delivery pipelines using AWS, Docker, and CI/CD tools.",
-                icon: "bi bi-cloud-arrow-up",
-                category: "Cloud",
-                delay: 0.5
-              }
-            ].map((program) => (
-              <div className="col-lg-3 col-md-6" key={program.title}>
-                <Link
-                  href={`/courses?category=${program.category}#course-list`}
-                  className="program-feature-card-link"
-                  onClick={() => {
-                    setSelectedCategory(program.category);
-                    document.getElementById("course-list")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                >
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: program.delay }}
-                    viewport={{ once: true }}
-                    className="program-feature-card"
-                  >
-                    <div className="program-tag">{program.tag}</div>
-                    <div className="program-icon-box">
-                      <i className={program.icon}></i>
-                    </div>
-                    <h3 className="program-title">{program.title}</h3>
-                    <p className="program-desc">{program.desc}</p>
-                  </motion.div>
+            <div className="courses-showcase-aside">
+              <p className="courses-showcase-copy">
+                Explore career-focused IT courses designed to help you learn
+                in-demand technologies, gain practical experience, and become
+                job-ready.
+              </p>
+              <Link href="/reach-us" className="courses-showcase-guidance">
+                Get course guidance
+                <BiIcon name="arrow-up-right" aria-hidden />
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="courses-showcase-grid">
+            {categoryCards.map((category, index) => (
+              <motion.article
+                key={category.href}
+                className="courses-skill-card"
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.35) }}
+              >
+                <Link href={category.href} className="courses-skill-card-link" prefetch={false}>
+                  <div className="courses-skill-media">
+                    <Image
+                      src={category.img}
+                      alt={category.title}
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw"
+                      className="courses-skill-img"
+                    />
+                  </div>
+                  <span className="courses-skill-tag">{category.tag}</span>
+                  <h3 className="courses-skill-title">{category.title}</h3>
+                  <p className="courses-skill-desc">{category.desc}</p>
+                  <p className="courses-skill-stack">{category.stack}</p>
+                  <div className="courses-skill-footer">
+                    <span className="courses-skill-explore">Explore courses</span>
+                    <span className="courses-skill-cta" aria-hidden>
+                      <BiIcon name="arrow-up-right" />
+                    </span>
+                  </div>
                 </Link>
-              </div>
+              </motion.article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Filter Buttons */}
-      <div className="course-filter-buttons text-center">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`btn btn-cat ${
-              selectedCategory === cat ? "btn-active" : "btn-outline-dark"
-            }`}
-            onClick={(e) => {
-              selectCategory(cat);
-              e.currentTarget.blur();
-            }}
-            aria-pressed={selectedCategory === cat}
-          >
-            {categoryLabels[cat] ?? cat}
-          </button>
-        ))}
-      </div>
-
-      {/* Course Cards */}
-      <div id="course-list" className="container pb-5 mb-5">
-        <div className="row g-5 mt-md-3 mt-1">
-          {filteredCourses.map((course) => (
-            <div className="col-md-4" key={course.id}>
-              <Link href={`/courses/${course.slug}`} style={{ textDecoration: "none", color: "inherit" }}>
-                <div className="card course-card h-100 shadow-sm border-0 p-3" style={{ cursor: "pointer" }}>
-                  <div className="circle"></div>
-                  <img
-                    src={course.img}
-                    className="card-img-top course-image"
-                    alt={course.title}
-                    style={{ height: "220px", objectFit: "cover" }}
-                  />
-                  <div className="card-body d-flex flex-column">
-                    <h5 className="card-title fw-bold">{course.title}</h5>
-                    <p className="card-text text-muted">{course.description}</p>
-                    <div className="mt-auto">
-                      <div className="text-warning mb-2">{"★".repeat(5)}</div>
-                      <div className="btn btn-dark w-100 view-details-btn">
-                        View Details →
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-
+      {/* SS section content + same card size as home “What our students say” */}
+      <StudentReviews
+        variant="courses"
+        eyebrow="STUDENT PERSPECTIVES"
+        title="Every learning journey is personal."
+        subtitle="Real stories from learners who built skills, shipped projects, and stepped into job-ready careers with Jobzenter."
+      />
     </div>
   );
 };
