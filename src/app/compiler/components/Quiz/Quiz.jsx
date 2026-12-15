@@ -188,7 +188,7 @@ const Quiz = () => {
                                         top: -20,
                                         left: `${left}%`,
                                         x: 0,
-                                        backgroundColor: ['#10b981', '#34d399', '#fbbf24', '#f59e0b', '#3b82f6', '#8b5cf6'][Math.floor(Math.random() * 6)],
+                                        backgroundColor: ['#fdf001', '#f4ea17', '#ffcc00', '#f9c768', '#1a1a1a', '#fdf894'][Math.floor(Math.random() * 6)],
                                         rotate: Math.random() * 360,
                                         scale: Math.random() * 0.4 + 0.4
                                     }}

@@ -10,15 +10,20 @@
 .future-container {
   max-width: 1180px;
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2.75rem;
+  box-sizing: border-box;
 }
 
 .future-content {
   text-align: center;
   max-width: 700px;
+  width: 100%;
+  padding: 0 12px;
+  box-sizing: border-box;
 }
 
 .future-title {
@@ -179,7 +184,11 @@
 
 @media (max-width: 768px) {
   .future-section {
-    padding: 4rem 4% 2.5rem;
+    padding: 4rem 16px 2.5rem;
+  }
+
+  .future-container {
+    gap: 2rem;
   }
 
   .future-title {
@@ -232,9 +241,28 @@
   }
 }
 
+@media (max-width: 576px) {
+  .future-section {
+    padding: 3.25rem 14px 2.25rem;
+  }
+
+  .future-container {
+    gap: 1.75rem;
+  }
+
+  .future-content {
+    padding: 0 4px;
+  }
+
+  .future-btn {
+    padding: 11px 24px;
+    font-size: 0.95rem;
+  }
+}
+
 @media (max-width: 480px) {
   .future-section {
-    padding: 3rem 3% 2rem;
+    padding: 3rem 12px 2rem;
   }
 
   .future-title {

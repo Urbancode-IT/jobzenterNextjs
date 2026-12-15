@@ -3,37 +3,13 @@
 }
 
 .offer-main-title {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 2.15rem;
   color: #1a1a1a;
   display: inline-block;
 }
 
-/* --------------------------------------------- */
-/* HEADING GRADIENT COLOR SWEEP                  */
-/* --------------------------------------------- */
-.title-sweep {
-  background: linear-gradient(
-      90deg,
-      #1a1a1a 0%,
-      #1a1a1a 20%,
-      #fdf001 50%,
-      #1a1a1a 80%,
-      #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientSweep 1.5s ease forwards;
-  display: inline-block;
-}
-
-@keyframes gradientSweep {
-  0%   { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
 
 .offer-card {
   background: #fff;
@@ -95,7 +71,7 @@
 }
 
 .offer-card-title {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 17px;
   font-weight: 700;
   color: #1a1a1a;
@@ -109,7 +85,7 @@
 }
 
 .offer-card-text {
-  font-family: Inter, sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-size: 13px;
   color: #555;
   line-height: 1.6;

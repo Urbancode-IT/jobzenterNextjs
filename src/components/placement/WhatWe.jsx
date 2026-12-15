@@ -1,7 +1,6 @@
 'use client';
 import React, { useEffect, useRef } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
+import BiIcon from "@/components/common/BiIcon";
 import "./WhatWe.css";
 
 const WhatWeOffer = () => {
@@ -57,12 +56,12 @@ const WhatWeOffer = () => {
     {
       icon: "bi-diagram-3",
       title: "Job Opportunities from Our Hiring Network",
-      text: "Students get access to job openings across partnered companies, MNCs, and startups."
+      text: "Where openings are available, learners can access relevant roles across startups and established companies."
     },
     {
       icon: "bi-headset",
-      title: "Dedicated Placement Support Until You're Hired",
-      text: "Our placement team supports students until they secure the right job."
+      title: "Ongoing Placement Assistance",
+      text: "Our placement team provides structured support with resume guidance, interview prep and referrals. Outcomes depend on skills, effort and market conditions."
     }
   ];
 
@@ -70,7 +69,7 @@ const WhatWeOffer = () => {
     <section className="offer-section" ref={sectionRef}>
       <div className="container">
         <div className="text-center mb-5">
-          <h2 className={`offer-main-title ${animateTitles ? 'title-sweep' : ''}`}>
+          <h2 className={`offer-main-title ${animateTitles ? "title-sweep-benefits" : ""}`}>
             What we offer
           </h2>
         </div>
@@ -80,9 +79,9 @@ const WhatWeOffer = () => {
             <div className="col-lg-3 col-md-6" key={index}>
               <div className="offer-card">
                 <div className="offer-card-icon">
-                  <i className={`bi ${item.icon}`}></i>
+                  <BiIcon name={item.icon} />
                 </div>
-                <h3 className={`offer-card-title ${animateTitles ? 'title-sweep' : ''}`}>
+                <h3 className={`offer-card-title ${animateTitles ? "title-sweep-benefits" : ""}`}>
                   {item.title}
                 </h3>
                 <p className="offer-card-text">{item.text}</p>

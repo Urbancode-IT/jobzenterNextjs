@@ -1,6 +1,6 @@
 :root {
-    --primary-color: #10b981;
-    --primary-hover: #059669;
+    --primary-color: #fdf001;
+    --primary-hover: #1a1a1a;
 }
 
 .edit-problem-container {
@@ -10,7 +10,7 @@
     background: #f8fafc;
     background: #f8fafc;
     min-height: 100vh;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
 }
 
 .edit-problem-header {
@@ -112,7 +112,7 @@
 .form-group textarea:focus {
     outline: none;
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 0 0 4px rgba(253, 240, 1, 0.1);
     background: white;
 }
 
@@ -161,15 +161,15 @@
 }
 
 .btn-save {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    color: white;
-    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.3);
+    background: #fdf001;
+    color: #1a1a1a;
+    box-shadow: 0 10px 15px -3px rgba(253, 240, 1, 0.3);
 }
 
 .btn-save:hover {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    background: linear-gradient(135deg, #1a1a1a 0%, #111111 100%);
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.4);
+    box-shadow: 0 20px 25px -5px rgba(253, 240, 1, 0.4);
 }
 
 .btn-save:active {

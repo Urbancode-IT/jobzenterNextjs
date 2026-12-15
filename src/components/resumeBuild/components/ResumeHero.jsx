@@ -42,9 +42,9 @@ const Hero = () => {
           className="hero-text hero-fade-in"
           style={{ transitionDelay: '0.2s' }}
         >
-          Ready to build a standout resume? Join our expert-led resume building
-          service and create a professional CV that gets noticed. Showcase your
-          strengths and secure your dream job today!
+          Create a professional resume you can refine with Career Lab guidance.
+          A strong resume helps applications — it does not guarantee interviews
+          or offers.
         </p>
 
         <div className="d-flex justify-content-center gap-3 mt-4"></div>

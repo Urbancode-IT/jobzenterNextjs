@@ -9,6 +9,11 @@
   z-index: 2000;
 }
 
+/* SweetAlert must sit above Get Brochure / Enquire modals (z-index 2000) */
+.swal2-container {
+  z-index: 10000 !important;
+}
+
 .enquiry-modal {
  max-width: 600px;
   width: 90%;

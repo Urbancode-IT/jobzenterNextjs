@@ -36,7 +36,9 @@ const ProblemDetail = () => {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [sqlDialect, setSqlDialect] = useState('sql');
-    const [isAuthenticated, setIsAuthenticated] = useState(sessionStorage.getItem('adminAuth') === 'true');
+    const [isAuthenticated, setIsAuthenticated] = useState(
+        typeof window !== 'undefined' && Boolean(sessionStorage.getItem('adminAuthToken'))
+    );
     const [showInputModal, setShowInputModal] = useState(false);
     const [activeTab, setActiveTab] = useState('description');
     const [relatedProblems, setRelatedProblems] = useState([]);
@@ -539,7 +541,7 @@ const ProblemDetail = () => {
                     </div>
                 )}
                 {output.message && (
-                    <div style={{ color: '#86efac', background: 'rgba(34,197,94,0.1)', padding: '12px', borderRadius: '6px', borderLeft: '4px solid #10b981', marginBottom: '8px' }}>
+                    <div style={{ color: '#1a1a1a', background: 'rgba(253, 240, 1, 0.18)', padding: '12px', borderRadius: '6px', borderLeft: '4px solid #fdf001', marginBottom: '8px' }}>
                         ✅ {output.message}
                     </div>
                 )}

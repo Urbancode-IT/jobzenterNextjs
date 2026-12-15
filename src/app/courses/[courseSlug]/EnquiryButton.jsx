@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import EnquiryFormModal from '@/components/enquiryForm/EnquiryFormModal';
 import BrochureFormModal from '@/components/enquiryForm/BrochureFormModal';
+import BiIcon from '@/components/common/BiIcon';
 
 export default function EnquiryButton({
     courseName,
@@ -18,12 +19,11 @@ export default function EnquiryButton({
     const resolvedLabel =
         label || (isLockCta ? "Full syllabus locked — Get Brochure" : "Get Brochure");
 
-    // Brochure intent: explicit prop, lock CTA, or label containing "Get Brochure".
-    // isLockCta only controls lock styling — not the only way to open the brochure modal.
+    // Brochure intent: explicit prop, lock CTA, or brochure-related labels.
     const opensBrochure =
         isLockCta ||
         openBrochure ||
-        /get brochure/i.test(resolvedLabel);
+        /get brochure|download brochure/i.test(resolvedLabel);
 
     const defaultBtnClass =
         variant === "secondary"
@@ -42,7 +42,7 @@ export default function EnquiryButton({
                     onClick={() => setIsBrochureOpen(true)}
                     title={isLockCta ? "Request full syllabus" : "Get brochure"}
                 >
-                    {isLockCta ? <i className="bi bi-lock-fill me-2"></i> : null}
+                    {isLockCta ? <BiIcon name="lock-fill" className="me-2" /> : null}
                     {resolvedLabel}
                 </button>
             ) : (

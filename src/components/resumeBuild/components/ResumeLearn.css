@@ -175,3 +175,52 @@
     height: 150px;
   }
 }
+
+@media (max-width: 768px) {
+  .section-title {
+    margin-top: 60px;
+    padding: 0 16px;
+  }
+
+  .section-desc {
+    max-width: 100%;
+    padding: 0 16px;
+    margin-bottom: 32px;
+  }
+
+  .cards-scroll {
+    padding: 12px 0 28px;
+  }
+
+  .cards-wrapper {
+    padding: 0 12px;
+    gap: 16px;
+  }
+
+  .feature-card {
+    width: min(320px, 85vw);
+    height: auto;
+    min-height: 320px;
+    padding: 16px 18px;
+  }
+
+  .feature-card img {
+    height: 140px;
+  }
+
+  .feature-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .cards-wrapper {
+    padding: 0 8px;
+    gap: 12px;
+  }
+
+  .feature-card {
+    width: min(300px, 88vw);
+    min-height: 300px;
+  }
+}

@@ -154,7 +154,7 @@
   content: '';
   width: 8px;
   height: 8px;
-  background: #34d399;
+  background: #f4ea17;
   border-radius: 50%;
   box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
 }
@@ -176,7 +176,7 @@
   background-color: #f8fafc;
   color: #0f172a;
   box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
 }
 
 .compiler-header {
@@ -303,7 +303,7 @@
   display: inline-block;
   vertical-align: bottom;
   animation: blink 1s step-end infinite;
-  color: #34d399;
+  color: #f4ea17;
   margin-left: 4px;
 }
 
@@ -455,7 +455,7 @@ span.token {
   height: 48px;
   border: 4px solid rgba(0, 0, 0, 0.05);
   border-radius: 50%;
-  border-top-color: #3b82f6;
+  border-top-color: #fdf001;
   animation: loader-spin 1s linear infinite;
 }
 

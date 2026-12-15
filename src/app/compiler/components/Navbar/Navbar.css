@@ -10,7 +10,7 @@
     position: sticky;
     top: 0;
     z-index: 1000;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
 }
 
 .compiler-navbar-brand {

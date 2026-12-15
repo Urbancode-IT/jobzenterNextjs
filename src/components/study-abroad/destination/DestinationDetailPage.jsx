@@ -20,7 +20,7 @@ export default function DestinationDetailPage({ destination }) {
   const [faqPage, setFaqPage] = useState(0);
 
   const others = getOtherDestinations(destination.slug);
-  const faqsPerPage = 5;
+  const faqsPerPage = 4;
   const faqPages = Math.ceil(destination.faqs.length / faqsPerPage);
   const visibleFaqs = destination.faqs.slice(
     faqPage * faqsPerPage,
@@ -191,16 +191,8 @@ export default function DestinationDetailPage({ destination }) {
                 }}
                 aria-label="Previous FAQs"
               >
-                <i className="bi bi-chevron-left" />
+                <i className="bi bi-arrow-left" />
               </button>
-              <div className="dest-faq-dots">
-                {Array.from({ length: faqPages }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={i === faqPage ? "dest-faq-dot active" : "dest-faq-dot"}
-                  />
-                ))}
-              </div>
               <button
                 type="button"
                 className="dest-faq-nav dest-faq-nav--next"
@@ -211,7 +203,7 @@ export default function DestinationDetailPage({ destination }) {
                 }}
                 aria-label="Next FAQs"
               >
-                <i className="bi bi-chevron-right" />
+                <i className="bi bi-arrow-right" />
               </button>
             </div>
           )}

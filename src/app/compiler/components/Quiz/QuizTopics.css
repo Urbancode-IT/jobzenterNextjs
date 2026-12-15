@@ -3,7 +3,7 @@
     background-color: #f8fafc;
     min-height: 100vh;
     box-sizing: border-box;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
 }
 
 .topics-header-section {
@@ -57,16 +57,16 @@
 
 /* Removed the ::after green bar to prevent pollution on other pages */
 .topic-card:hover {
-    box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1);
+    box-shadow: 0 20px 25px -5px rgba(253, 240, 1, 0.1);
     transform: translateY(-5px);
-    border-color: #10b981;
+    border-color: #fdf001;
 }
 
 .topic-icon {
     font-size: 3rem;
     margin-bottom: 20px;
     filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
-    color: #10b981;
+    color: #fdf001;
 }
 
 .topic-content h3 {
@@ -87,15 +87,15 @@
 }
 
 .solve-status {
-    color: #10b981;
+    color: #fdf001;
     font-weight: 700;
-    background: #ecfdf5;
+    background: #fffce8;
     padding: 4px 10px;
     border-radius: 6px;
 }
 
 .solve-link {
-    color: #10b981;
+    color: #fdf001;
     font-weight: 700;
     font-size: 0.95rem;
     display: flex;
@@ -120,7 +120,7 @@
     align-items: center;
     min-height: 400px;
     font-size: 1.2rem;
-    color: #10b981;
+    color: #fdf001;
     font-weight: 600;
 }
 

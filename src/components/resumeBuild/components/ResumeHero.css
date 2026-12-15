@@ -233,17 +233,54 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .hero {
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 56px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.5rem, 5vw, 2.15rem);
+    padding: 0 4px;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    padding: 0 4px;
+  }
+
+  .btn-register,
+  .btn-discover {
+    margin-top: 20px;
+  }
+
   .program-card {
     flex-direction: column;
-    width: 95%;
+    width: min(100%, calc(100% - 32px));
+    max-width: 754px;
     height: auto;
     text-align: center;
     padding: 25px 20px;
+    margin-top: 40px;
+  }
+
+  .program-desc {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    max-width: 100%;
   }
 
   .program-img {
     margin-top: 20px;
-    width: 200px;
+    width: 100%;
+    max-width: 257px;
+    height: auto;
+  }
+
+  .program-img img {
+    max-width: 100%;
+    width: auto;
     height: auto;
   }
 
@@ -252,9 +289,19 @@
     height: 80px;
     background-size: cover;
   }
+}
 
-  .program-desc {
-    white-space: normal;
+@media (max-width: 576px) {
+  .program-card {
+    padding: 20px 16px;
+  }
+
+  .program-title {
+    font-size: 20px;
+  }
+
+  .program-img {
+    max-width: 200px;
   }
 }
 

@@ -20,7 +20,7 @@
 
 /* TITLE */
 .register-title {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 700;
   font-size: 23px;
   color: #000;
@@ -75,6 +75,11 @@
 .icon {
   font-size: 30px;
   margin-bottom: 12px;
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 
 .info-text {
@@ -293,8 +298,18 @@
     max-width: 100%;
   }
 
+  .form-group {
+    gap: 24px;
+  }
+
+  .checkbox-row {
+    margin-top: 28px;
+  }
+
   .register-form input {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .btn-outline-dark {

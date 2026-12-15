@@ -20,7 +20,7 @@
 
 /* TITLE */
 .register-title {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-inter), sans-serif;
   font-weight: 600;
   font-size: 2.15rem;
   line-height: 1.2;
@@ -29,26 +29,6 @@
   margin-bottom: 15px;
 }
 
-.title-sweep {
-  background: linear-gradient(
-    90deg,
-    #1a1a1a 0%,
-    #1a1a1a 20%,
-    #fdf001 50%,
-    #1a1a1a 80%,
-    #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientSweep 1.5s ease forwards;
-}
-
-@keyframes gradientSweep {
-  0% { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
 
 /* SUBTEXT */
 .subtext {
@@ -98,6 +78,11 @@
 .icon {
   font-size: 30px;
   margin-bottom: 12px;
+  color: #1a1a1a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .info-text {
@@ -340,8 +325,18 @@
     max-width: 100%;
   }
 
+  .form-group {
+    gap: 24px;
+  }
+
+  .checkbox-row {
+    margin-top: 28px;
+  }
+
   .register-form input {
     width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .btn-outline-dark {

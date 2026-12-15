@@ -1,5 +1,5 @@
-ï»¿/* ====================================
-   BROCHURE MODAL â€” JOBZENTER THEME
+/* ====================================
+   BROCHURE MODAL — JOBZENTER THEME
    ==================================== */
 
 /* Override enquiry-modal background to Jobzenter yellow theme */
@@ -23,7 +23,7 @@
   padding-right: 0 !important;
 }
 
-/* Inputs â€” match EnquiryFormModal */
+/* Inputs — match EnquiryFormModal */
 .brochure-modal .form-control,
 .brochure-modal .form-select {
   background: #fff;
@@ -41,7 +41,7 @@
   box-shadow: 0 0 4px rgba(182, 185, 16, 0.35);
 }
 
-/* Submit button â€” dark with shine */
+/* Submit button — dark with shine */
 .brochure-submit-btn {
   background: #333 !important;
   color: #fff !important;

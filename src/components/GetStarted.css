@@ -2,7 +2,7 @@
   padding: 100px 0;
   display: flex;
   justify-content: center;
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-inter), sans-serif;
   overflow-x: hidden;
   box-sizing: border-box;
 }
@@ -132,7 +132,43 @@
   }
 }
 
-@media (max-width: 575.98px) {
+@media (max-width: 768px) {
+  .get-started-section {
+    padding: 72px 20px;
+  }
+
+  .get-started-card {
+    padding: 44px 28px 52px;
+    border-radius: 28px;
+  }
+
+  .get-started-title {
+    font-size: 28px;
+    margin-bottom: 28px;
+  }
+
+  .get-started-divider {
+    margin-bottom: 32px;
+  }
+
+  .get-started-form {
+    gap: 18px;
+  }
+
+  .get-started-select,
+  .get-started-input {
+    font-size: 15px;
+    padding: 0 40px 0 18px;
+    height: 50px;
+  }
+
+  .get-started-btn {
+    height: 58px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 576px) {
   .get-started-section {
     padding: 72px 16px;
   }

@@ -386,33 +386,34 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 48px;
   margin-top: 1.5rem;
 }
 
 .dest-faq-nav {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  border: 1px solid var(--dest-border);
-  background: #f5f5f5;
-  color: #888;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #111;
+  font-size: 26px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s;
+  padding: 0;
+  transition: color 0.2s, transform 0.2s, opacity 0.2s;
+}
+
+.dest-faq-nav:hover:not(:disabled) {
+  color: #b8ad00;
+  transform: scale(1.1);
 }
 
 .dest-faq-nav:disabled {
   opacity: 0.4;
   cursor: not-allowed;
-}
-
-.dest-faq-nav--next:not(:disabled) {
-  background: var(--dest-accent);
-  border-color: var(--dest-accent);
-  color: #fff;
 }
 
 .dest-faq-dots {

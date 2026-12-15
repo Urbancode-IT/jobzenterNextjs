@@ -3,12 +3,12 @@
 .mv-foundation {
   --jz-yellow: #ffcc00;
   --jz-yellow-bright: #f4ea17;
-  --jz-amber: #f59e0b;
-  --jz-yellow-deep: #ca8a04;
+  --jz-amber: #f9c768;
+  --jz-yellow-deep: #f5b14d;
 
-  --mv-heading: #0a0a0a;
-  --mv-body: rgba(36, 56, 68, 0.88);
-  --mv-muted: rgba(36, 56, 68, 0.72);
+  --mv-heading: #1a1a1a;
+  --mv-body: #4f4f4f;
+  --mv-muted: #666;
   --mv-glass: rgba(255, 255, 255, 0.55);
   --mv-border: rgba(255, 193, 7, 0.22);
   --mv-border-soft: rgba(255, 255, 255, 0.65);
@@ -19,8 +19,8 @@
   background: linear-gradient(
     135deg,
     #ffffff 0%,
-    #fffef0 40%,
-    #fff9d6 70%,
+    #fffffb 40%,
+    #fdf894 70%,
     #ffffff 100%
   );
   background-size: 300% 300%;
@@ -54,7 +54,7 @@
 }
 
 .mv-foundation__eyebrow {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.28em;
@@ -71,7 +71,7 @@
 }
 
 .mv-foundation__title {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 2.55rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -85,29 +85,7 @@
     transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* --------------------------------------------- */
-/* HEADING GRADIENT COLOR SWEEP                  */
-/* --------------------------------------------- */
-.title-sweep {
-  background: linear-gradient(
-    90deg, 
-    #1a1a1a 0%, 
-    #1a1a1a 20%, 
-    #fdf001 50%, 
-    #1a1a1a 80%, 
-    #1a1a1a 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: gradientSweep 1.5s ease forwards;
-}
 
-@keyframes gradientSweep {
-  0% { background-position: 100% center; }
-  100% { background-position: 0% center; }
-}
 
 .mv-foundation__title em,
 .mv-foundation__title-accent {
@@ -123,7 +101,7 @@
 }
 
 .mv-foundation__subtitle {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: clamp(0.95rem, 1.5vw, 1.05rem);
   line-height: 1.65;
   color: var(--mv-muted) !important;
@@ -171,8 +149,8 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(26px) saturate(1.12);
   -webkit-backdrop-filter: blur(26px) saturate(1.12);
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06),
-    0 18px 48px rgba(245, 158, 11, 0.07),
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06),
+    0 18px 48px rgba(249, 199, 104, 0.07),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -1px 0 rgba(255, 255, 255, 0.35);
   transition: box-shadow 0.25s ease, border-color 0.25s ease;
@@ -189,7 +167,7 @@
     rgba(255, 255, 255, 0.95) 0%,
     rgba(255, 204, 0, 0.2) 35%,
     rgba(255, 255, 255, 0.15) 70%,
-    rgba(245, 158, 11, 0.18) 100%
+    rgba(249, 199, 104, 0.18) 100%
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -201,8 +179,8 @@
 }
 
 .mv-glass-card:hover {
-  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08),
-    0 22px 56px rgba(245, 158, 11, 0.1),
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08),
+    0 22px 56px rgba(249, 199, 104, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(255, 255, 255, 0.45);
   border-color: rgba(255, 204, 0, 0.35);
@@ -233,7 +211,7 @@
 .mv-glass-card--jz-amber .mv-glass-card__glow {
   background: radial-gradient(
     circle,
-    rgba(245, 158, 11, 0.32) 0%,
+    rgba(249, 199, 104, 0.32) 0%,
     rgba(253, 224, 71, 0.16) 45%,
     transparent 70%
   );
@@ -242,8 +220,8 @@
 .mv-glass-card--jz-deep .mv-glass-card__glow {
   background: radial-gradient(
     circle,
-    rgba(202, 138, 4, 0.35) 0%,
-    rgba(217, 119, 6, 0.14) 45%,
+    rgba(245, 177, 77, 0.35) 0%,
+    rgba(249, 199, 104, 0.14) 45%,
     transparent 70%
   );
 }
@@ -253,11 +231,11 @@
 }
 
 .mv-glass-card--jz-amber:hover {
-  border-color: rgba(245, 158, 11, 0.4);
+  border-color: rgba(249, 199, 104, 0.4);
 }
 
 .mv-glass-card--jz-deep:hover {
-  border-color: rgba(202, 138, 4, 0.45);
+  border-color: rgba(245, 177, 77, 0.45);
 }
 
 /* ── Wireframe icons — static 3D tilt (no animation) ── */
@@ -281,7 +259,7 @@
   justify-content: center;
   transform: perspective(520px) rotateX(11deg) rotateY(-18deg);
   transform-style: preserve-3d;
-  filter: drop-shadow(0 10px 14px rgba(15, 23, 42, 0.12));
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.12));
 }
 
 .mv-glass-card__icon {
@@ -291,18 +269,18 @@
 }
 
 .mv-glass-card--jz-gold .mv-glass-card__icon {
-  color: #ca8a04;
+  color: #f5b14d;
   filter: drop-shadow(0 2px 8px rgba(255, 204, 0, 0.4));
 }
 
 .mv-glass-card--jz-amber .mv-glass-card__icon {
-  color: #d97706;
-  filter: drop-shadow(0 2px 8px rgba(245, 158, 11, 0.38));
+  color: #f9c768;
+  filter: drop-shadow(0 2px 8px rgba(249, 199, 104, 0.38));
 }
 
 .mv-glass-card--jz-deep .mv-glass-card__icon {
-  color: #b45309;
-  filter: drop-shadow(0 2px 8px rgba(202, 138, 4, 0.42));
+  color: #f5b14d;
+  filter: drop-shadow(0 2px 8px rgba(245, 177, 77, 0.42));
 }
 
 .mv-icon-3d--jz-amber {
@@ -316,7 +294,7 @@
 .mv-glass-card__step {
   position: relative;
   z-index: 2;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -324,21 +302,21 @@
 }
 
 .mv-glass-card--jz-gold .mv-glass-card__step {
-  color: #b45309 !important;
+  color: #f5b14d !important;
 }
 
 .mv-glass-card--jz-amber .mv-glass-card__step {
-  color: #c2410c !important;
+  color: #f9c768 !important;
 }
 
 .mv-glass-card--jz-deep .mv-glass-card__step {
-  color: #a16207 !important;
+  color: #f5b14d !important;
 }
 
 .mv-glass-card__heading {
   position: relative;
   z-index: 2;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: clamp(0.95rem, 1.85vw, 1.05rem);
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -364,19 +342,19 @@
 
 .mv-glass-card--jz-amber .mv-glass-card__rule {
   background: linear-gradient(90deg, var(--jz-amber), transparent);
-  box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 0 12px rgba(249, 199, 104, 0.35);
 }
 
 .mv-glass-card--jz-deep .mv-glass-card__rule {
   background: linear-gradient(90deg, var(--jz-yellow-deep), transparent);
-  box-shadow: 0 0 12px rgba(202, 138, 4, 0.4);
+  box-shadow: 0 0 12px rgba(245, 177, 77, 0.4);
 }
 
 .mv-glass-card__body {
   position: relative;
   z-index: 2;
   flex: 1;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.92rem;
   line-height: 1.65;
   color: var(--mv-body) !important;
@@ -396,7 +374,7 @@
 
 .mv-glass-card__tag {
   display: inline-block;
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -409,18 +387,18 @@
 }
 
 .mv-glass-card--jz-gold .mv-glass-card__tag {
-  color: #a16207 !important;
+  color: #f5b14d !important;
   border-color: rgba(255, 204, 0, 0.55);
 }
 
 .mv-glass-card--jz-amber .mv-glass-card__tag {
-  color: #c2410c !important;
-  border-color: rgba(245, 158, 11, 0.5);
+  color: #f9c768 !important;
+  border-color: rgba(249, 199, 104, 0.5);
 }
 
 .mv-glass-card--jz-deep .mv-glass-card__tag {
-  color: #854d0e !important;
-  border-color: rgba(202, 138, 4, 0.55);
+  color: #333 !important;
+  border-color: rgba(245, 177, 77, 0.55);
 }
 
 /* ── Stats ── */
@@ -433,8 +411,8 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(202, 138, 4, 0.28) 22%,
-    rgba(202, 138, 4, 0.28) 78%,
+    rgba(245, 177, 77, 0.28) 22%,
+    rgba(245, 177, 77, 0.28) 78%,
     transparent
   );
   margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
@@ -489,7 +467,7 @@
 }
 
 .mv-foundation__stat-num {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: clamp(2rem, 4vw, 2.55rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -499,7 +477,7 @@
 }
 
 .mv-foundation__stat-label {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.16em;

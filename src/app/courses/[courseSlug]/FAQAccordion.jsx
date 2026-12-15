@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import BiIcon from '@/components/common/BiIcon';
 
 export default function FAQAccordion({ faqData }) {
     const [openIndex, setOpenIndex] = useState(null);
@@ -26,7 +27,7 @@ export default function FAQAccordion({ faqData }) {
                             aria-controls={`faqCollapse${index}`}
                             style={{ transition: 'all 0.3s ease' }}
                         >
-                            <i className="bi bi-question-circle-fill text-warning me-3 fs-5"></i>
+                            <BiIcon name="question-circle-fill" className="text-warning me-3 fs-5" />
                             <span className="text-start fs-6 fs-md-inherit fw-medium">{faq.question}</span>
                         </button>
                     </h2>

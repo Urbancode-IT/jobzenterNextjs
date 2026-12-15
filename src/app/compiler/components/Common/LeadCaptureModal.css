@@ -114,8 +114,8 @@
 }
 
 .lead-status.is-success {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.26);
+  background: rgba(253, 240, 1, 0.12);
+  border-color: rgba(253, 240, 1, 0.26);
   color: #0f766e;
 }
 

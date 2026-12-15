@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import BiIcon from "@/components/common/BiIcon";
 import "./FutureSection.css";
 
 const REELS = [
@@ -132,7 +133,7 @@ const FutureSection = () => {
             onClick={() => goToSlide("prev")}
             aria-label="Previous video"
           >
-            <i className="bi bi-chevron-left" aria-hidden="true" />
+            <BiIcon name="chevron-left" aria-hidden="true" />
           </button>
 
           <div
@@ -192,7 +193,7 @@ const FutureSection = () => {
             onClick={() => goToSlide("next")}
             aria-label="Next video"
           >
-            <i className="bi bi-chevron-right" aria-hidden="true" />
+            <BiIcon name="chevron-right" aria-hidden="true" />
           </button>
         </div>
       </div>

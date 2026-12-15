@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
+import BiIcon from "@/components/common/BiIcon";
 import "./InterviewOffers.css";
 
 const InterviewOffers = () => {
@@ -126,7 +125,7 @@ const InterviewOffers = () => {
               >
                 <span className="interview-offers-option-index">{String(index + 1).padStart(2, "0")}</span>
                 <span className="interview-offers-option-title">{item.title}</span>
-                <i className="bi bi-arrow-up-right-circle interview-offers-option-icon" aria-hidden />
+                <BiIcon name="arrow-up-right-circle" className="interview-offers-option-icon" aria-hidden />
               </button>
             ))}
           </div>

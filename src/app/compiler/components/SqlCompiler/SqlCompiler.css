@@ -5,7 +5,7 @@
     background-color: #0f172a;
     color: #f8fafc;
     overflow: hidden;
-    font-family: 'Inter', sans-serif;
+    font-family: var(--font-inter), sans-serif;
 }
 
 /* Sidebars Shared Styles */
@@ -236,9 +236,9 @@
 .success-message {
     color: #86efac;
     padding: 16px;
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.2);
-    border-left: 4px solid #10b981;
+    background-color: rgba(253, 240, 1, 0.1);
+    border: 1px solid rgba(253, 240, 1, 0.2);
+    border-left: 4px solid #fdf001;
     border-radius: 8px;
     font-size: 0.875rem;
 }

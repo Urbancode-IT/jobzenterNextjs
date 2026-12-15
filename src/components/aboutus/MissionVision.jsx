@@ -176,7 +176,7 @@ export default function MissionVision() {
           <h2
             id="mv-foundation-title"
             ref={titleRef}
-            className={`mv-foundation__title ${titleVisible ? "mv-foundation__title--visible title-sweep" : ""}`}
+            className={`mv-foundation__title ${titleVisible ? "mv-foundation__title--visible title-sweep-benefits" : ""}`}
           >
             Built on Purpose, Driven by Vision
           </h2>
