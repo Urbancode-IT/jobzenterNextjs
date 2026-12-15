@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { query } from "@/lib/db";
 import { submitZenLead } from "@/server/services/zenLeadService.js";
+import { sendLeadAcknowledgement, isEmailConfigured } from "@/server/services/emailService.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_COURSE = "General Enquiry";
@@ -239,7 +240,46 @@ function setCachedLead(key, lead) {
  * Capture a lead in PostgreSQL first, then dual-write to Zen.
  * If PostgreSQL is unavailable/unconfigured, still syncs to Zen CRM when syncZen is true.
  */
-export async function captureLead(rawBody, { syncZen = true } = {}) {
+export async function captureLead(rawBody, { syncZen = true, sendConfirmation = true } = {}) {
+  const result = await captureLeadCore(rawBody, { syncZen });
+
+  // Instant acknowledgement to the person who submitted the form (new leads only).
+  if (sendConfirmation && !result.duplicate && result.lead?.email) {
+    await sendLeadConfirmationSafely(result.lead);
+  }
+  return result;
+}
+
+const CONFIRMATION_TIMEOUT_MS = 8000;
+
+/** Never lets an email problem break lead capture; bounded wait so serverless doesn't drop the send. */
+async function sendLeadConfirmationSafely(lead) {
+  if (!isEmailConfigured()) {
+    console.warn("[captureLead] SMTP not configured — confirmation email skipped.");
+    return;
+  }
+  let timer;
+  try {
+    await Promise.race([
+      sendLeadAcknowledgement(lead),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error("confirmation email timed out")),
+          CONFIRMATION_TIMEOUT_MS
+        );
+      }),
+    ]);
+  } catch (err) {
+    console.error(
+      "[captureLead] Confirmation email failed:",
+      err?.code === "EAUTH" ? "SMTP login rejected (check SMTP_USER / app password)." : err?.message
+    );
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function captureLeadCore(rawBody, { syncZen = true } = {}) {
   const data = validateLeadInput(rawBody);
 
   const cached = getCachedLead(data.idempotencyKey);

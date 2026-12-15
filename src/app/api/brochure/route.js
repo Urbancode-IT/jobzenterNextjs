@@ -79,7 +79,8 @@ export async function POST(request) {
         campaign: body.campaign,
         idempotencyKey: body.idempotencyKey,
       },
-      { syncZen: true }
+      // Brochure flow sends its own curriculum email.
+      { syncZen: true, sendConfirmation: false }
     );
   } catch (err) {
     const status = err.status || 500;

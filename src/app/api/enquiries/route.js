@@ -96,7 +96,8 @@ export async function POST(request) {
             campaign: body.campaign,
             idempotencyKey: body.idempotencyKey,
           },
-          { syncZen: true }
+          // Compiler sign-ups aren't course enquiries, so no enquiry-confirmation email.
+          { syncZen: true, sendConfirmation: false }
         );
         lead = capture.lead;
       } catch (leadErr) {

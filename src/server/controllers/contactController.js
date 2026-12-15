@@ -121,7 +121,8 @@ export async function submitContact(body) {
         campaign: body.campaign,
         idempotencyKey: body.idempotencyKey || body.idempotency_key,
       },
-      { syncZen: true }
+      // This flow sends its own admin + student emails below.
+      { syncZen: true, sendConfirmation: false }
     );
   } catch (e) {
     console.error("Contact: centralized lead capture failed –", e.message);

@@ -6,6 +6,7 @@ import {
   getStudentConfirmationHtml,
   getBrochureStudentHtml,
   getBrochureAdminHtml,
+  getLeadAcknowledgementHtml,
 } from "./emailTemplates.js";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || process.env.SMTP_USER || "admin@jobzenter.in";
@@ -208,6 +209,47 @@ export async function sendStudentConfirmation(record) {
     subject: "We received your message – Jobzenter",
     text,
     html: getStudentConfirmationHtml(record),
+  });
+}
+
+/**
+ * Send an instant "we received your enquiry" email to anyone who submits a website lead form.
+ * @param {{ student_name: string, email: string, phone?: string, course?: string }} lead
+ */
+export async function sendLeadAcknowledgement(lead) {
+  const name = String(lead.student_name || "").trim();
+  const firstName = name.split(/\s+/)[0] || "there";
+  const course = String(lead.course || "").trim();
+  const hasCourse = course && course.toLowerCase() !== "general enquiry";
+
+  const text = [
+    `Hi ${firstName},`,
+    "",
+    hasCourse
+      ? `Thank you for your interest in ${course} at Jobzenter. We have received your enquiry.`
+      : "Thank you for reaching out to Jobzenter. We have received your enquiry.",
+    "",
+    "What happens next:",
+    "1. Our counselling team reviews your details.",
+    "2. A counsellor will call or email you within 24 hours.",
+    "3. You will get clear guidance on curriculum, batch timings, fees and placement support.",
+    "",
+    "Need help sooner? Call +91 90577 70577 or write to admin@jobzenter.in.",
+    "",
+    "Best regards,",
+    "Team Jobzenter",
+    "https://jobzenter.in",
+  ].join("\n");
+
+  await getTransporter().sendMail({
+    from: FROM_EMAIL ? `"${FROM_NAME}" <${FROM_EMAIL}>` : FROM_NAME,
+    to: lead.email,
+    replyTo: ADMIN_EMAIL,
+    subject: hasCourse
+      ? `Thank you for your interest in ${course} – Jobzenter`
+      : "Thank you for contacting Jobzenter",
+    text,
+    html: getLeadAcknowledgementHtml(lead),
   });
 }
 
