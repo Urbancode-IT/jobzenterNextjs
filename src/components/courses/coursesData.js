@@ -1,3 +1,6 @@
+import alignedCourses from './alignedCourses';
+import { DEFAULT_COURSE_FAQS } from './defaultCourseFaqs';
+
 const courses = [
     // DEVELOPMENT
     {
@@ -6,7 +9,7 @@ const courses = [
         slug: "react-fullstack",
         category: "Development",
         description: "Master React.js for the frontend and power it with Node.js and Express for complete full-stack web applications.",
-        img: "/courses/reactNative.webp",
+        img: "/courses/cards/react-native.png",
         rating: "4.8",
         students: "1500",
         locked: true,
@@ -40,18 +43,19 @@ const courses = [
     },
     {
         id: 3,
-        title: "JAVA Fullstack Development",
+        title: "Java Full Stack Development",
         slug: "java-fullstack-development",
         category: "Development",
-        description: "Java Full Stack Development is the process of developing both front-end and back-end web applications using Java technologies.",
-        img: "/courses/javaFullstack.webp",
+        description: "Java Full Stack training in Pallikaranai, Chennai — core Java to full-stack project work, interview prep support and placement assistance. Enquire with Jobzenter.",
+        img: "/courses/cards/java.png",
         rating: "4.5",
         students: "9556",
+        duration: "6 months",
         locked: true,
         aboutData: {
-            topic: "Master Core Java to Build Strong Object-Oriented Programming Skills",
-            content1: "The Java Full Stack module focuses on Spring Boot, Hibernate, REST API development, and modern frontend integration, equipping learners to build robust enterprise applications. Meanwhile, the Python Full Stack track covers Django/Flask frameworks, backend logic, database integration, and rapid application development for scalable solutions.",
-            content2: "The Core Java course at Urbancode prepares you for real-world software development with projects, tools, and strong programming discipline."
+            topic: "Java Full Stack Development at Jobzenter",
+            content1: "Train for Java-based full-stack roles with Spring Boot, Hibernate, REST APIs and modern frontend integration. Practise with portfolio-oriented work and use Career Lab support when you are interview-ready.",
+            content2: "Java Full Stack training at Jobzenter prepares you for real-world software development with projects, tools, and strong programming discipline."
         },
         whatYouLearnData: [
             { title: "Master OOP Programming", desc: "Design scalable software using object-oriented principles.", icon: "bi bi-lightning-charge" },
@@ -71,22 +75,23 @@ const courses = [
         ],
         faqData: [
             { question: "What skills will I learn?", answer: "You'll master both frontend (HTML, CSS, JS, React) and backend (Java, Spring Boot, REST APIs)." },
-            { question: "Is placement support provided?", answer: "Yes, we provide 100% placement support including mock interviews and resume optimization." }
+            { question: "Is placement support provided?", answer: "Yes, we provide placement assistance including mock interviews and resume optimization." }
         ]
     },
     {
         id: 4,
-        title: "MERN Stack Development",
+        title: "MERN Stack",
         slug: "mern-stack-development",
         category: "Development",
-        description: "MERN Stack Development combines MongoDB, Express, React, and Node.js to build powerful full-stack web applications.",
-        img: "/courses/mern.webp",
+        description: "MERN Stack training in Pallikaranai, Chennai — MongoDB, Express, React and Node with projects, mentor support and placement assistance. Enquire for batches.",
+        img: "/courses/cards/mern-stack.png",
         rating: "4.9",
         students: "2000",
+        duration: "6 months",
         locked: true,
         aboutData: {
             topic: "Become a Full Stack MERN Developer",
-            content1: "For JavaScript enthusiasts, we offer deep specialization in MERN Stack (MongoDB, Express.js, React, Node.js) and MEAN Stack (MongoDB, Express.js, Angular, Node.js). Learners develop end-to-end applications, mastering RESTful APIs, state management, authentication mechanisms (JWT, OAuth), and performance optimization techniques.",
+            content1: "Build full-stack apps with MongoDB, Express, React and Node.js. Learn how front-end and back-end pieces connect, practise with projects, and use Career Lab support when you are interview-ready.",
             content2: "From frontend with React to backend with Node.js and MongoDB, cover it all."
         },
         whatYouLearnData: [
@@ -114,13 +119,14 @@ const courses = [
     },
     {
         id: 7,
-        title: "MEAN Stack Development",
+        title: "MEAN Stack",
         slug: "mean-stack-development",
         category: "Development",
         description: "MEAN Stack Development uses MongoDB, Express, Angular, and Node.js to build modern, scalable web applications.",
-        img: "/courses/mean.jpg",
+        img: "/courses/cards/mean-stack.png",
         rating: "4.7",
         students: "1100",
+        duration: "6 months",
         locked: true,
         aboutData: {
             topic: "Master the MEAN Stack",
@@ -151,17 +157,17 @@ const courses = [
     },
     {
         id: 8,
-        title: "Python Fullstack Development",
+        title: "Python Full Stack",
         slug: "python-fullstack-development",
         category: "Development",
-        description: "Python Fullstack Development leverages Python's simplicity with Django or Flask for the backend and modern frontend tools.",
-        img: "/courses/python.jpg",
+        description: "Python Full Stack training in Chennai at Jobzenter Pallikaranai — web development practice, projects and career support. Enquire today.",
+        img: "/courses/cards/python-full-stack.png",
         rating: "4.8",
         students: "1800",
         locked: true,
         aboutData: {
             topic: "Build Powerful Apps with Python",
-            content1: "Master Python programming and learn to build robust web applications using Django.",
+            content1: "Learn Python full-stack web development with guided practice and project work. Distinct from core Python and data-analyst tracks — enquire to confirm the right path for your goals.",
             content2: "Combine Python backend with React or Angular frontend for a complete skillset."
         },
         whatYouLearnData: [
@@ -189,13 +195,14 @@ const courses = [
     },
     {
         id: 43,
-        title: ".Net Fullstack Development",
+        title: ".NET Angular",
         slug: "dotnet-fullstack-development",
         category: "Development",
-        description: "Master .NET technologies to build robust and scalable enterprise-level applications using C#, ASP.NET Core, and SQL Server.",
-        img: "/courses/dotnet.jpg",
+        description: "Master .NET + Angular to build robust and scalable enterprise-level applications using C#, ASP.NET Core, and SQL Server.",
+        img: "/courses/cards/dotnet-angular.jpg",
         rating: "4.8",
         students: "1100",
+        duration: "6 months",
         locked: true,
         aboutData: {
             topic: "Build Enterprise Apps with .NET",
@@ -233,7 +240,7 @@ const courses = [
         slug: "java-for-test-automation",
         category: "Testing",
         description: "Learn core Java the way automation engineers use it—OOP, collections, and patterns that power Selenium, TestNG, and CI-ready test code.",
-        img: "/courses/javaFullstack.webp",
+        img: "/courses/cards/java.png",
         rating: "4.7",
         students: "720",
         locked: true,
@@ -270,14 +277,14 @@ const courses = [
         title: "Selenium",
         slug: "selenium",
         category: "Testing",
-        description: "Hands-on Selenium WebDriver—locators, waits, actions, Page Object Model, and scalable browser automation for regression suites.",
-        img: "/courses/selenium.png",
+        description: "Selenium training in Pallikaranai, Chennai for automation testing — frameworks, practise labs and interview-oriented guidance. Enquire for current batches.",
+        img: "/courses/cards/selenium.jpg",
         rating: "4.8",
         students: "880",
         locked: true,
         aboutData: {
             topic: "Selenium WebDriver Deep Dive",
-            content1: "From first script to maintainable framework pieces: master locators, synchronization, cross-browser runs, and reporting so your suites stay stable as the UI changes.",
+            content1: "Learn Selenium automation with guided labs — locators, waits, Page Object Model and maintainable suite patterns. Pair with Java for test automation if you need language foundations. Placement assistance is available after training — not a job guarantee.",
             content2: "Pairs naturally with our Java and TypeScript tracks for stronger typed automation."
         },
         whatYouLearnData: [
@@ -309,7 +316,7 @@ const courses = [
         slug: "playwright",
         category: "Testing",
         description: "Fast, reliable end-to-end tests with Playwright—multi-browser, auto-waiting, traces, and CI-ready pipelines.",
-        img: "/courses/softwareTesting.webp",
+        img: "/courses/cards/playwright.jpg",
         rating: "4.8",
         students: "640",
         locked: true,
@@ -347,7 +354,7 @@ const courses = [
         slug: "typescript",
         category: "Testing",
         description: "TypeScript essentials for test engineers—types, interfaces, async/await, and patterns that make Playwright and modern automation suites maintainable.",
-        img: "/courses/mern.webp",
+        img: "/courses/cards/typescript.jpg",
         rating: "4.7",
         students: "590",
         locked: true,
@@ -386,7 +393,7 @@ const courses = [
         slug: "medical-billing",
         category: "Healthcare",
         description: "Medical billing is the process of submitting and following up on claims with health insurance companies to receive payment.",
-        img: "/courses/medicalBilling.webp",
+        img: "/courses/cards/medical-billing.jpg",
         rating: "4.5",
         students: "600",
         locked: true,
@@ -424,7 +431,7 @@ const courses = [
         slug: "medical-coding",
         category: "Healthcare",
         description: "Medical coding involves transforming healthcare diagnoses, procedures, and medical services into universal alphanumeric codes.",
-        img: "/courses/medicalCoding.webp",
+        img: "/courses/cards/medical-coding.jpg",
         rating: "4.6",
         students: "750",
         locked: true,
@@ -494,11 +501,11 @@ const courses = [
     // CCNA
     {
         id: 40,
-        title: "CCNA Network",
+        title: "CCNA",
         slug: "ccnp-network",
         category: "CCNA",
         description: "Master advanced routing and switching. Prepare for the CCNA Enterprise certification.",
-        img: "/courses/ccnp.jpg",
+        img: "/courses/cards/ccna.png",
         rating: "4.9",
         students: "300",
         locked: true,
@@ -536,7 +543,7 @@ const courses = [
         slug: "ethical-hacking",
         category: "CCNA",
         description: "Think like a hacker to build better defenses. Learn vulnerability assessment and penetration testing.",
-        img: "/courses/ethicalHacking.webp",
+        img: "/courses/cards/ethical-hacking.png",
         rating: "4.9",
         students: "800",
         locked: true,
@@ -570,11 +577,11 @@ const courses = [
     },
     {
         id: 26,
-        title: "Cyber Security",
+        title: "Cybersecurity",
         slug: "cyber-security",
         category: "CCNA",
         description: "Comprehensive cybersecurity training covering defense strategies, incident response, and security operations.",
-        img: "/courses/cyberSecurity.webp",
+        img: "/courses/cards/cybersecurity.png",
         rating: "4.9",
         students: "1000",
         locked: true,
@@ -610,17 +617,18 @@ const courses = [
     // CLOUD
     {
         id: 5,
-        title: "AWS & Devops",
+        title: "AWS",
         slug: "aws",
         category: "Cloud",
-        description: "AWS is a secure cloud platform offering computing power, database storage, and content delivery services on demand.",
-        img: "/courses/aws.webp",
+        description: "AWS training in Pallikaranai, Chennai — cloud fundamentals and hands-on labs with mentor support. Confirm certification track and batches when you enquire.",
+        img: "/courses/cards/aws.png",
         rating: "4.8",
         students: "1500",
+        duration: "3 months",
         locked: true,
         aboutData: {
             topic: "Master Cloud Computing with AWS",
-            content1: "The program begins with core AWS fundamentals, covering services such as EC2, S3, IAM, VPC, RDS, and CloudWatch. Learners gain hands-on expertise in provisioning and managing secure, scalable cloud environments while understanding best practices in identity access management and network architecture. This program is ideal for developers, system administrators, and IT professionals aiming to become AWS DevOps Engineers, Cloud Engineers, or Site Reliability Engineers (SREs).",
+            content1: "Build AWS cloud fundamentals with hands-on practice across core services such as EC2, S3, IAM, VPC, RDS and CloudWatch. Suitable for beginners entering cloud roles and professionals adding cloud skills — confirm syllabus and certification focus when you enquire.",
             content2: "Prepare for AWS certifications and real-world cloud architecture roles."
         },
         whatYouLearnData: [
@@ -648,11 +656,11 @@ const courses = [
     },
     {
         id: 19,
-        title: "Azure Cloud",
+        title: "Microsoft Azure",
         slug: "azure-cloud",
         category: "Cloud",
         description: "Microsoft Azure is a cloud computing service for building, testing, deploying, and managing applications.",
-        img: "/courses/Azure Cloud.png",
+        img: "/courses/cards/azure.png",
         rating: "4.8",
         students: "1100",
         locked: true,
@@ -686,11 +694,11 @@ const courses = [
     },
     {
         id: 20,
-        title: "Google Cloud (GCP)",
+        title: "Google Cloud",
         slug: "google-cloud-gcp",
         category: "Cloud",
         description: "Google Cloud Platform (GCP) provides a suite of cloud computing services running on the same infrastructure as Google Search and YouTube.",
-        img: "/courses/Google Cloud.png",
+        img: "/courses/cards/google-cloud.png",
         rating: "4.7",
         students: "900",
         locked: true,
@@ -728,7 +736,7 @@ const courses = [
         slug: "docker-kubernetes-cloud",
         category: "Cloud",
         description: "Master containerization and orchestration using Docker and Kubernetes for cloud-native applications.",
-        img: "/courses/Docker.png",
+        img: "/courses/cards/kubernetes.png",
         rating: "4.9",
         students: "1200",
         locked: true,
@@ -767,7 +775,7 @@ const courses = [
         slug: "cloud-devops-professional",
         category: "Cloud",
         description: "Master the complete DevOps lifecycle on the cloud, from CI/CD pipelines to automated monitoring and scaling.",
-        img: "/courses/Cloud DevOps.png",
+        img: "/courses/cards/devops.png",
         rating: "4.9",
         students: "1500",
         locked: true,
@@ -807,7 +815,7 @@ const courses = [
         slug: "python-for-data-analytics",
         category: "Data Analytics",
         description: "Learn Python for data analytics—pandas, NumPy, data cleaning, visualization, and real-world analysis workflows from scratch.",
-        img: "/courses/data-analytics-python.png",
+        img: "/courses/showcase/AI and Data Science.jpg",
         rating: "4.8",
         students: "820",
         locked: true,
@@ -845,7 +853,7 @@ const courses = [
         slug: "excel-for-data-analytics",
         category: "Data Analytics",
         description: "Master Excel for data analytics—formulas, PivotTables, Power Query, dashboards, and business reporting used by analysts every day.",
-        img: "/courses/data-analytics-excel.png",
+        img: "/courses/showcase/AI and Data Science.jpg",
         rating: "4.7",
         students: "960",
         locked: true,
@@ -883,7 +891,7 @@ const courses = [
         slug: "sql-for-data-analytics",
         category: "Data Analytics",
         description: "Query and analyze data with SQL—SELECT, JOINs, aggregations, subqueries, and reporting queries used in analytics and BI roles.",
-        img: "/courses/data-analytics-sql.png",
+        img: "/courses/showcase/AI and Data Science.jpg",
         rating: "4.8",
         students: "1100",
         locked: true,
@@ -920,14 +928,14 @@ const courses = [
         title: "Power BI",
         slug: "power-bi",
         category: "Data Analytics",
-        description: "Build interactive Power BI dashboards—data modeling, DAX, visuals, and publish-ready reports for business intelligence roles.",
-        img: "/courses/data-analytics-power-bi.png",
+        description: "Power BI training in Pallikaranai — dashboards, data modelling practice and career-oriented guidance. Enquire for Jobzenter batch details.",
+        img: "/courses/cards/power-bi.png",
         rating: "4.9",
         students: "1300",
         locked: true,
         aboutData: {
             topic: "Power BI for Business Intelligence",
-            content1: "Transform raw data into executive-ready dashboards: connect sources, model relationships, write DAX measures, and design clear visuals that drive decisions.",
+            content1: "Learn Power BI dashboards with data modelling, DAX practice and clear visuals. Aimed at learners targeting analyst and BI-oriented roles — enquire for current batch details in Pallikaranai.",
             content2: "Includes portfolio-style projects you can showcase in interviews for Data Analyst and BI Developer roles."
         },
         whatYouLearnData: [
@@ -952,43 +960,333 @@ const courses = [
             { question: "Can I build a portfolio?", answer: "Capstone-style projects help you demonstrate dashboard design, modeling, and DAX skills to employers." },
             { question: "Career outcomes?", answer: "Power BI skills align with Data Analyst, BI Developer, MIS Analyst, and reporting-focused business roles." }
         ]
+    },
+
+    // --- New categories only (existing Development / Testing / Cloud / CCNA / Data Analytics courses unchanged) ---
+    {
+        id: 52,
+        title: "C Programming",
+        slug: "c-programming",
+        category: "Programming Languages",
+        description: "Build a strong coding foundation with C—syntax, memory, pointers, and logic building for software development.",
+        img: "/courses/cards/c-programming.png",
+        rating: "4.7",
+        students: "900",
+        locked: true,
+        aboutData: {
+            topic: "Master Core C Programming",
+            content1: "Learn C from fundamentals to pointers, arrays, structures, and file handling through hands-on logic-building exercises.",
+            content2: "Ideal for beginners who want a solid base before moving to C++, Java, or system-level programming."
+        },
+        whatYouLearnData: [
+            { title: "C Basics", desc: "Variables, operators, and control flow.", icon: "bi bi-code-slash" },
+            { title: "Functions", desc: "Modular code and recursion.", icon: "bi bi-boxes" },
+            { title: "Arrays & Strings", desc: "Data handling and string ops.", icon: "bi bi-list-ul" },
+            { title: "Pointers", desc: "Memory addresses and dynamic memory.", icon: "bi bi-memory" },
+            { title: "Structures", desc: "Custom data types and nesting.", icon: "bi bi-diagram-3" },
+            { title: "File I/O", desc: "Read and write files in C.", icon: "bi bi-folder" }
+        ],
+        courseContentData: [
+            { id: "c1", title: "Introduction to C", icon: "bi bi-info-circle", defaultOpen: true, items: ["Setting up a C development environment", "Program structure, compilation, and execution", "Variables, data types, and operators"] },
+            { id: "c2", title: "Control Flow & Functions", icon: "bi bi-arrow-repeat", items: ["Conditionals and loops", "Functions, scope, and recursion", "Header files and modular programs"] },
+            { id: "c3", title: "Arrays, Strings & Pointers", icon: "bi bi-memory", items: ["1D and 2D arrays", "String handling", "Pointers and dynamic memory (malloc/free)"] },
+            { id: "c4", title: "Structures & File Handling", icon: "bi bi-folder", items: ["Structures and unions", "File read/write operations", "Mini projects for logic building"] }
+        ],
+        faqData: [
+            { question: "Is C good for beginners?", answer: "Yes—C builds strong fundamentals in logic, memory, and problem-solving that transfer to other languages." },
+            { question: "Do I need prior coding experience?", answer: "No. The course starts from basics and progresses step by step." }
+        ]
+    },
+    {
+        id: 53,
+        title: "UI/UX Design",
+        slug: "ui-ux-design",
+        category: "UI/UX Design",
+        description: "Design seamless digital experiences with Figma, wireframing, user research, and prototyping for user-centric apps.",
+        img: "/courses/showcase/UIUX_Designing.jpg",
+        rating: "4.8",
+        students: "750",
+        locked: true,
+        aboutData: {
+            topic: "Professional UI/UX Design Training",
+            content1: "Learn to research users, wireframe flows, and craft polished interfaces in Figma—from low-fidelity sketches to interactive prototypes.",
+            content2: "Build a portfolio of real product design case studies for product and design roles."
+        },
+        whatYouLearnData: [
+            { title: "UX Research", desc: "Personas, journeys, and usability basics.", icon: "bi bi-people" },
+            { title: "Wireframing", desc: "Information architecture and flows.", icon: "bi bi-layout-text-window" },
+            { title: "UI Design", desc: "Visual hierarchy, typography, and color.", icon: "bi bi-palette" },
+            { title: "Figma", desc: "Components, variants, and auto-layout.", icon: "bi bi-vector-pen" },
+            { title: "Prototyping", desc: "Interactive clickable prototypes.", icon: "bi bi-phone" },
+            { title: "Handoff", desc: "Specs and developer-ready design systems.", icon: "bi bi-box-arrow-up-right" }
+        ],
+        courseContentData: [
+            { id: "ux1", title: "UX Foundations", icon: "bi bi-info-circle", defaultOpen: true, items: ["UI vs UX roles and process", "User research and personas", "Journey maps and problem framing"] },
+            { id: "ux2", title: "Wireframes & Flows", icon: "bi bi-layout-text-window", items: ["Sitemap and information architecture", "Low-fidelity wireframes", "User flows for web and mobile"] },
+            { id: "ux3", title: "UI Design in Figma", icon: "bi bi-palette", items: ["Layout, typography, and color systems", "Components, variants, and auto-layout", "Responsive and mobile-first design"] },
+            { id: "ux4", title: "Prototype & Portfolio", icon: "bi bi-phone", items: ["Interactive prototyping and usability testing", "Design handoff and documentation", "Portfolio case study presentation"] }
+        ],
+        faqData: [
+            { question: "Do I need drawing skills?", answer: "No. We focus on digital design tools like Figma and structured UX methods." },
+            { question: "Is Figma taught from scratch?", answer: "Yes—from interface basics to components, prototyping, and handoff." }
+        ]
+    },
+    {
+        id: 54,
+        title: "Data Engineering",
+        slug: "data-engineering-fundamentals",
+        category: "Data Engineering",
+        description: "Architect scalable data pipelines with big data frameworks, Spark, and cloud solutions for modern data ecosystems.",
+        img: "/courses/showcase/Data engineering.jpg",
+        rating: "4.8",
+        students: "600",
+        locked: true,
+        aboutData: {
+            topic: "Build Modern Data Pipelines",
+            content1: "Learn how data moves from sources to warehouses—ETL/ELT, batch and streaming patterns, Spark fundamentals, and cloud data services.",
+            content2: "Practice pipeline design that supports analytics and AI workloads at scale."
+        },
+        whatYouLearnData: [
+            { title: "Data Pipelines", desc: "ETL/ELT architecture patterns.", icon: "bi bi-diagram-3" },
+            { title: "Spark Basics", desc: "Distributed processing concepts.", icon: "bi bi-lightning" },
+            { title: "Warehousing", desc: "Staging, modeling, and serving data.", icon: "bi bi-database" },
+            { title: "Cloud Data", desc: "Cloud storage and pipeline services.", icon: "bi bi-cloud" },
+            { title: "Orchestration", desc: "Scheduling and monitoring jobs.", icon: "bi bi-clock-history" },
+            { title: "Quality", desc: "Validation, logging, and reliability.", icon: "bi bi-shield-check" }
+        ],
+        courseContentData: [
+            { id: "de1", title: "Data Engineering Overview", icon: "bi bi-info-circle", defaultOpen: true, items: ["Data engineer vs analyst vs scientist roles", "Batch vs streaming pipelines", "Source systems and ingestion patterns"] },
+            { id: "de2", title: "ETL/ELT & Modeling", icon: "bi bi-diagram-3", items: ["Extract, transform, and load workflows", "Staging and dimensional modeling basics", "Data quality checks"] },
+            { id: "de3", title: "Spark & Big Data Intro", icon: "bi bi-lightning", items: ["Distributed computing concepts", "Spark DataFrames overview", "Processing large datasets"] },
+            { id: "de4", title: "Cloud Pipelines & Ops", icon: "bi bi-cloud", items: ["Cloud storage and warehouse concepts", "Orchestration and monitoring", "Capstone pipeline project"] }
+        ],
+        faqData: [
+            { question: "Do I need SQL first?", answer: "Basic SQL helps a lot. We refresh query skills as needed for pipeline work." },
+            { question: "Is coding required?", answer: "Yes—Python/SQL comfort is useful. We guide you through practical pipeline labs." }
+        ]
+    },
+    {
+        id: 55,
+        title: "Database Management",
+        slug: "database-management",
+        category: "Database",
+        description: "Master SQL, PostgreSQL, and NoSQL architecture to design, query, and manage enterprise data structures.",
+        img: "/courses/showcase/Database.jpg",
+        rating: "4.8",
+        students: "1100",
+        locked: true,
+        aboutData: {
+            topic: "Relational & NoSQL Databases",
+            content1: "Design schemas, write efficient SQL, and understand when to use relational vs document databases for real applications.",
+            content2: "Covers PostgreSQL fundamentals and NoSQL concepts used in modern backends."
+        },
+        whatYouLearnData: [
+            { title: "SQL Mastery", desc: "Queries, joins, and aggregations.", icon: "bi bi-table" },
+            { title: "Schema Design", desc: "Normalization and relationships.", icon: "bi bi-diagram-2" },
+            { title: "PostgreSQL", desc: "Practical RDBMS administration basics.", icon: "bi bi-database" },
+            { title: "NoSQL", desc: "Document stores and use cases.", icon: "bi bi-collection" },
+            { title: "Indexing", desc: "Performance-aware query design.", icon: "bi bi-speedometer2" },
+            { title: "Transactions", desc: "ACID concepts and consistency.", icon: "bi bi-shield-lock" }
+        ],
+        courseContentData: [
+            { id: "db1", title: "Database Fundamentals", icon: "bi bi-info-circle", defaultOpen: true, items: ["RDBMS concepts and table design", "Primary/foreign keys and constraints", "Normalization basics"] },
+            { id: "db2", title: "SQL in Depth", icon: "bi bi-table", items: ["SELECT, joins, and subqueries", "Aggregations and window functions intro", "Views and stored procedures overview"] },
+            { id: "db3", title: "PostgreSQL & Ops", icon: "bi bi-database", items: ["Installing and connecting to PostgreSQL", "Backup, restore, and users overview", "Indexing and explain plans intro"] },
+            { id: "db4", title: "NoSQL Overview", icon: "bi bi-collection", items: ["Document vs relational trade-offs", "MongoDB-style data modeling basics", "Choosing the right database for a product"] }
+        ],
+        faqData: [
+            { question: "Is this different from the SQL analytics course?", answer: "Yes—this focuses on database design and management, not only analytics queries." },
+            { question: "Will I learn NoSQL too?", answer: "Yes—an introductory NoSQL module covers document databases and when to use them." }
+        ]
+    },
+    {
+        id: 56,
+        title: "Digital Marketing",
+        slug: "digital-marketing-fundamentals",
+        category: "Digital Marketing",
+        description: "Master SEO, SEM, social media management, and analytics to drive measurable business growth online.",
+        img: "/courses/showcase/Digital marketing.jpg",
+        rating: "4.7",
+        students: "850",
+        locked: true,
+        aboutData: {
+            topic: "End-to-End Digital Marketing",
+            content1: "Learn how to plan campaigns across SEO, paid ads, and social—then measure results with analytics to improve ROI.",
+            content2: "Built for marketers, founders, and career switchers who want practical, job-ready digital skills."
+        },
+        whatYouLearnData: [
+            { title: "SEO", desc: "On-page and content search strategy.", icon: "bi bi-search" },
+            { title: "SEM", desc: "Paid search campaign fundamentals.", icon: "bi bi-megaphone" },
+            { title: "Social Media", desc: "Content planning and community growth.", icon: "bi bi-share" },
+            { title: "Ads Strategy", desc: "Audience targeting and creatives.", icon: "bi bi-bullseye" },
+            { title: "Analytics", desc: "Track conversions and optimize funnels.", icon: "bi bi-graph-up" },
+            { title: "Funnel Design", desc: "Awareness to conversion journeys.", icon: "bi bi-funnel" }
+        ],
+        courseContentData: [
+            { id: "dm1", title: "Digital Marketing Foundations", icon: "bi bi-info-circle", defaultOpen: true, items: ["Channels overview: SEO, SEM, social, email", "Customer journey and funnel basics", "Goal setting and KPIs"] },
+            { id: "dm2", title: "SEO & Content", icon: "bi bi-search", items: ["Keyword research and on-page SEO", "Content planning for search intent", "Technical SEO essentials"] },
+            { id: "dm3", title: "Paid Ads & Social", icon: "bi bi-megaphone", items: ["Search and social ad campaign structure", "Audience targeting and creatives", "Budgeting and A/B testing"] },
+            { id: "dm4", title: "Analytics & Optimization", icon: "bi bi-graph-up", items: ["Analytics setup and conversion tracking", "Reading reports and optimizing ROI", "Capstone campaign plan"] }
+        ],
+        faqData: [
+            { question: "Is this suitable for beginners?", answer: "Yes—we start from fundamentals and build toward campaign execution and analytics." },
+            { question: "Do I need a business page to practice?", answer: "Helpful but not required. We use practice accounts and case-based exercises." }
+        ]
+    },
+    {
+        id: 57,
+        title: "Salesforce CRM",
+        slug: "salesforce-crm",
+        category: "CRM",
+        description: "Learn Salesforce and CRM workflows to automate sales processes and manage customer data effectively.",
+        img: "/courses/cards/salesforce-crm.jpg",
+        rating: "4.7",
+        students: "500",
+        locked: true,
+        aboutData: {
+            topic: "CRM with Salesforce",
+            content1: "Understand CRM concepts and practice Salesforce navigation, leads, opportunities, and automation for sales teams.",
+            content2: "Prepare for CRM admin and sales operations roles with hands-on org practice."
+        },
+        whatYouLearnData: [
+            { title: "CRM Basics", desc: "Customer lifecycle and pipeline stages.", icon: "bi bi-people" },
+            { title: "Salesforce UI", desc: "Apps, tabs, and record management.", icon: "bi bi-window" },
+            { title: "Sales Cloud", desc: "Leads, accounts, and opportunities.", icon: "bi bi-briefcase" },
+            { title: "Automation", desc: "Flows and workflow essentials.", icon: "bi bi-lightning" },
+            { title: "Reports", desc: "Dashboards for sales insights.", icon: "bi bi-bar-chart" },
+            { title: "Data Hygiene", desc: "Clean customer data practices.", icon: "bi bi-clipboard-check" }
+        ],
+        courseContentData: [
+            { id: "crm1", title: "CRM & Salesforce Intro", icon: "bi bi-info-circle", defaultOpen: true, items: ["Why CRM matters for sales and support", "Salesforce editions and navigation", "Standard objects overview"] },
+            { id: "crm2", title: "Sales Process Setup", icon: "bi bi-briefcase", items: ["Leads, accounts, contacts, opportunities", "Pipeline stages and conversions", "Activity tracking"] },
+            { id: "crm3", title: "Automation & Reports", icon: "bi bi-lightning", items: ["Flow basics for common sales tasks", "Validation rules overview", "Reports and dashboards"] },
+            { id: "crm4", title: "Admin Essentials", icon: "bi bi-gear", items: ["Users, profiles, and permissions intro", "Data import and cleanup", "Capstone CRM configuration"] }
+        ],
+        faqData: [
+            { question: "Do I need a Salesforce license?", answer: "We guide you on using Trailhead / practice orgs so you can learn hands-on." },
+            { question: "Is coding required?", answer: "No—this track focuses on CRM configuration and sales workflows, not Apex development." }
+        ]
+    },
+    {
+        id: 58,
+        title: "Microsoft Power Automate",
+        slug: "power-automate",
+        category: "Automation",
+        description: "Master enterprise automation with Microsoft Power Automate. Learn to build automated, instant, and scheduled flows, integrate AI Builder, and manage professional ALM processes.",
+        img: "/courses/cards/power-automate.png",
+        rating: "4.6",
+        students: "420",
+        locked: true,
+        aboutData: {
+            topic: "Business Process Automation",
+            content1: "Automate repetitive office tasks—approvals, notifications, and data sync—using Power Automate cloud flows.",
+            content2: "Ideal for operations, analysts, and citizen developers who want practical workflow automation skills."
+        },
+        whatYouLearnData: [
+            { title: "Flow Basics", desc: "Triggers, actions, and connectors.", icon: "bi bi-diagram-3" },
+            { title: "Approvals", desc: "Manager approval workflows.", icon: "bi bi-check2-square" },
+            { title: "Integrations", desc: "Connect Outlook, Excel, SharePoint, and more.", icon: "bi bi-link-45deg" },
+            { title: "Conditions", desc: "Branching logic and expressions.", icon: "bi bi-signpost-split" },
+            { title: "Error Handling", desc: "Reliable production-ready flows.", icon: "bi bi-exclamation-triangle" },
+            { title: "Governance", desc: "Sharing and monitoring automations.", icon: "bi bi-shield-check" }
+        ],
+        courseContentData: [
+            { id: "pa1", title: "Power Automate Foundations", icon: "bi bi-info-circle", defaultOpen: true, items: ["Cloud flows vs desktop flows overview", "Triggers, actions, and connectors", "Building your first automated flow"] },
+            { id: "pa2", title: "Business Workflows", icon: "bi bi-check2-square", items: ["Approval and notification patterns", "Working with Excel and SharePoint data", "Conditions, loops, and expressions"] },
+            { id: "pa3", title: "Reliability & Sharing", icon: "bi bi-shield-check", items: ["Error handling and run history", "Sharing flows with a team", "Capstone automation project"] }
+        ],
+        faqData: [
+            { question: "Is this the same as test automation?", answer: "No—this is business workflow automation (Power Automate), not Selenium/Playwright testing." },
+            { question: "Do I need Microsoft 365?", answer: "Access to Power Automate (trial or org license) is recommended for hands-on practice." }
+        ]
+    },
+    {
+        id: 59,
+        title: "Spoken English",
+        slug: "spoken-english",
+        category: "Spoken Languages",
+        description: "Build confident spoken English communication for interviews, workplace meetings, and global collaboration.",
+        img: "/courses/cards/spoken-english.png",
+        rating: "4.7",
+        students: "1400",
+        locked: true,
+        aboutData: {
+            topic: "Fluent Workplace Communication",
+            content1: "Improve pronunciation, fluency, and professional vocabulary through guided speaking practice for interviews and office scenarios.",
+            content2: "Also introduces pathways to other global languages like French and German for career growth."
+        },
+        whatYouLearnData: [
+            { title: "Fluency", desc: "Speak clearly and confidently.", icon: "bi bi-chat-dots" },
+            { title: "Pronunciation", desc: "Sounds, stress, and intonation.", icon: "bi bi-mic" },
+            { title: "Grammar in Speech", desc: "Practical structures for speaking.", icon: "bi bi-book" },
+            { title: "Interview English", desc: "Answers for common interview questions.", icon: "bi bi-briefcase" },
+            { title: "Meetings", desc: "Present, discuss, and follow up.", icon: "bi bi-people" },
+            { title: "Email & Etiquette", desc: "Professional written communication.", icon: "bi bi-envelope" }
+        ],
+        courseContentData: [
+            { id: "se1", title: "Speaking Foundations", icon: "bi bi-info-circle", defaultOpen: true, items: ["Fluency vs accuracy balance", "Everyday conversation drills", "Pronunciation essentials"] },
+            { id: "se2", title: "Professional English", icon: "bi bi-briefcase", items: ["Interview question practice", "Meeting and presentation language", "Email and workplace etiquette"] },
+            { id: "se3", title: "Confidence & Practice", icon: "bi bi-chat-dots", items: ["Role-plays and feedback sessions", "Vocabulary for tech careers", "Intro to French/German learning paths"] }
+        ],
+        faqData: [
+            { question: "Is this only English?", answer: "The core track is Spoken English, with guidance on French and German learning paths." },
+            { question: "Do beginners benefit?", answer: "Yes—sessions are leveled so beginners and working professionals can improve step by step." }
+        ]
     }
 ];
 
+const removedSlugs = new Set([
+  "c-programming",
+  "ui-ux-design",
+  "data-engineering-fundamentals",
+  "database-management",
+  "digital-marketing-fundamentals",
+  "spoken-english",
+  "excel-for-data-analytics",
+  "sql-for-data-analytics",
+  "python-for-data-analytics",
+  "docker-kubernetes-cloud",
+  "cloud-devops-professional",
+]);
+
 const preferredCourseOrder = [
-    ".Net Fullstack Development",
-    "MERN Stack Development",
-    "Automation Testing",
-    "AWS",
-    "Cisco Certified Network Associate (CCNA)",
-    "MEAN Stack Development",
-    "JAVA Fullstack Development"
+  "AI Software Engineering",
+  "AI Powered Fullstack",
+  "Java Full Stack Development",
+  "MERN Stack",
+  "MEAN Stack",
+  "Python Full Stack",
+  ".NET Angular",
+  "Next.js Development",
+  "AWS",
 ];
 
 const preferredOrderIndex = new Map(
-    preferredCourseOrder.map((title, index) => [title, index])
+  preferredCourseOrder.map((title, index) => [title, index])
 );
 
-const orderedCourses = courses
-    .map((course, index) => ({ course, index }))
-    .sort((a, b) => {
-        const aPriority = preferredOrderIndex.get(a.course.title);
-        const bPriority = preferredOrderIndex.get(b.course.title);
+const mergedCourses = [
+  ...courses.filter((course) => !removedSlugs.has(course.slug)),
+  ...alignedCourses,
+];
 
-        if (aPriority !== undefined && bPriority !== undefined) {
-            return aPriority - bPriority;
-        }
-
-        if (aPriority !== undefined) {
-            return -1;
-        }
-
-        if (bPriority !== undefined) {
-            return 1;
-        }
-
-        return a.index - b.index;
-    })
-    .map(({ course }) => course);
+const orderedCourses = mergedCourses
+  .map((course, index) => ({ course, index }))
+  .sort((a, b) => {
+    const aPriority = preferredOrderIndex.get(a.course.title);
+    const bPriority = preferredOrderIndex.get(b.course.title);
+    if (aPriority !== undefined && bPriority !== undefined) return aPriority - bPriority;
+    if (aPriority !== undefined) return -1;
+    if (bPriority !== undefined) return 1;
+    return a.index - b.index;
+  })
+  .map(({ course }) => ({
+    ...course,
+    // Prefer per-course FAQs when present; fall back to shared defaults.
+    faqData:
+      Array.isArray(course.faqData) && course.faqData.length > 0
+        ? course.faqData
+        : DEFAULT_COURSE_FAQS,
+  }));
 
 export default orderedCourses;
