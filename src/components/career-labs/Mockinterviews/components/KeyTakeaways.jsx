@@ -1,4 +1,5 @@
 'use client';
+import '@/lib/fontawesome';
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -66,7 +67,7 @@ const KeyTakeaways = () => {
 
   return (
     <section className={styles.section}>
-      <h2 ref={titleRef} className={`${styles.title} ${titleVisible ? styles.titleSweep : ""}`}>Key Takeaways</h2>
+      <h2 ref={titleRef} className={`${styles.title} ${titleVisible ? "title-sweep-benefits" : ""}`}>Key Takeaways</h2>
       <p className={styles.description}>
         Here are the main topics that will be covered in the Java bootcamp
         training. You’ll learn everything from Java basics to advanced

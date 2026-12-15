@@ -1,0 +1,250 @@
+.hls-section {
+  padding: 48px 0;
+  font-family: var(--font-inter), sans-serif;
+}
+
+.hls-title {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #2d2d2d;
+  margin: 0 0 14px;
+  letter-spacing: -0.5px;
+}
+
+.hls-title--center {
+  text-align: center;
+}
+
+.hls-lead {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  text-align: center;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #4f4f4f;
+}
+
+.hls-text {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #444;
+}
+
+/* ── Intro ── */
+.hls-intro-card {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  border-radius: 20px;
+  background: #fffbea;
+  border: 1px solid rgba(255, 184, 0, 0.35);
+  box-shadow: 0 14px 34px rgba(20, 20, 20, 0.06);
+}
+
+.hls-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hls-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 184, 0, 0.55);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #2d2d2d;
+}
+
+/* ── Explore courses ── */
+.hls-course-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hls-course-group {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 26px rgba(20, 20, 20, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.hls-group-title {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hls-group-title a {
+  color: #1f1f1f;
+  text-decoration: none;
+}
+
+.hls-group-title a:hover {
+  color: #b88400;
+}
+
+.hls-link-list,
+.hls-track-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hls-link-list a,
+.hls-track-links a {
+  color: #4f4f4f;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.hls-link-list a:hover,
+.hls-track-links a:hover {
+  color: #b88400;
+  text-decoration: underline;
+}
+
+/* ── Interview prep ── */
+.hls-interview {
+  background: #fafaf5;
+}
+
+.hls-career-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto 36px;
+}
+
+.hls-career-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 10px 26px rgba(20, 20, 20, 0.08);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hls-career-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 184, 0, 0.75);
+  box-shadow: 0 18px 36px rgba(20, 20, 20, 0.12);
+}
+
+.hls-career-title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.hls-career-text {
+  flex: 1;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.hls-career-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #b88400;
+}
+
+.hls-subtitle {
+  max-width: 1180px;
+  margin: 0 auto 6px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2d2d2d;
+}
+
+.hls-note {
+  max-width: 1180px;
+  margin: 0 auto 20px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+.hls-track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hls-track {
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.hls-track-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.hls-track-topics {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: #555;
+}
+
+@media (max-width: 1199.98px) {
+  .hls-course-grid,
+  .hls-career-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991.98px) {
+  .hls-track-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hls-section {
+    padding: 36px 0;
+  }
+
+  .hls-title {
+    font-size: 1.6rem;
+  }
+
+  .hls-intro-card {
+    padding: 22px 20px;
+  }
+
+  .hls-course-grid,
+  .hls-career-grid,
+  .hls-track-grid {
+    grid-template-columns: 1fr;
+  }
+}

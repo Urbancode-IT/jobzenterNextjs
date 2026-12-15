@@ -1,4 +1,5 @@
 'use client';
+import '@/lib/fontawesome';
 import { useEffect, useRef, useState } from 'react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -81,7 +82,7 @@ const KeyTakeaways = () => {
     <section className={styles.section}>
       <h2
         ref={headingRef}
-        className={`${styles.title} ${titleVisible ? styles.titleSweep : ''}`}
+        className={`${styles.title} ${titleVisible ? "title-sweep" : ""}`}
       >
         Key Takeaways from Jobzenter’s Interview Preparation Program
       </h2>
