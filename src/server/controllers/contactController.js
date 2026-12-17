@@ -1,6 +1,6 @@
 import { createContactMessage } from "@/server/repositories/contactRepository.js";
 import { sendAdminNotification, sendStudentConfirmation } from "@/server/services/emailService.js";
-import { captureLead } from "@/server/services/leadService.js";
+import { captureLead, zenCardAccepted } from "@/server/services/leadService.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -126,6 +126,15 @@ export async function submitContact(body) {
     );
   } catch (e) {
     console.error("Contact: centralized lead capture failed –", e.message);
+    const err = new Error(e.message || "Failed to send enquiry to Zen");
+    err.statusCode = e.status || 502;
+    throw err;
+  }
+
+  if (!zenCardAccepted(leadCapture?.lead)) {
+    const err = new Error(leadCapture?.lead?.zen_error || "Failed to send enquiry to Zen");
+    err.statusCode = 502;
+    throw err;
   }
 
   try {

@@ -102,18 +102,18 @@ const Register = ({
         }
       );
       if (!leadResult.success) {
-        console.error("Lead capture failed:", leadResult.error);
+        setError(leadResult.error || "Failed to send enquiry. Please try again.");
+        return;
       }
 
       try {
         await sendEmail(templateParams);
-        setSuccess("✅ Registration successful! Email sent to admin.");
-        setError("");
-        setFormData({ name: "", email: "", mobile: "", agree: false });
       } catch (err) {
         console.error("EmailJS Error:", err);
-        setError("❌ Something went wrong while sending the email. Please try again.");
       }
+      setSuccess("✅ Registration successful! Our team will contact you soon.");
+      setError("");
+      setFormData({ name: "", email: "", mobile: "", agree: false });
     })();
   };
 

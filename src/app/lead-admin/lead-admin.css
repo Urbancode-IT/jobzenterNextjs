@@ -312,7 +312,7 @@
 
 .la-stats {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   margin-bottom: 1.15rem;
 }
@@ -369,25 +369,76 @@
   font-size: 0.88rem;
 }
 
-.la-filters {
-  display: grid;
-  grid-template-columns: 1.5fr repeat(3, minmax(120px, 0.9fr)) repeat(2, minmax(130px, 0.85fr)) auto;
+.la-toolbar-row {
+  display: flex;
   gap: 0.75rem;
-  padding: 1rem;
+  align-items: center;
   margin-bottom: 1rem;
-  align-items: end;
 }
 
-.la-filters .la-btn-primary {
-  width: auto;
-  min-width: 96px;
-  height: 44px;
-  align-self: end;
-  padding-inline: 1.25rem;
+.la-search {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #d9d8d1;
+  border-radius: 999px;
+  padding: 0.78rem 1.1rem;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--la-ink);
+}
+
+.la-search:focus {
+  outline: none;
+  border-color: var(--la-ink);
+  box-shadow: 0 0 0 3px rgba(244, 234, 23, 0.45);
+}
+
+.la-toolbar-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .la-table-card {
   overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.la-box-head {
+  padding: 1.05rem 1.1rem 0.35rem;
+}
+
+.la-box-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.la-table th.la-num,
+.la-table td.la-num {
+  text-align: right;
+}
+
+.la-click-row {
+  cursor: pointer;
+}
+
+.la-sub {
+  color: var(--la-muted);
+  font-size: 0.8rem;
+  margin-top: 0.12rem;
+}
+
+.la-date {
+  white-space: nowrap;
+}
+
+.la-page-url {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .la-table-wrap {
@@ -608,15 +659,9 @@
   .la-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .la-filters {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-  .la-filters .la-btn-primary {
-    grid-column: 1 / -1;
-    width: 100%;
-  }
-  .la-sources {
-    grid-template-columns: 1fr;
+  .la-toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
 
@@ -625,9 +670,6 @@
     padding: 1rem 0.85rem 2rem;
   }
   .la-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .la-filters {
     grid-template-columns: 1fr;
   }
   .la-topbar {
@@ -635,5 +677,8 @@
   }
   .la-brand h1 {
     font-size: 1.15rem;
+  }
+  .la-toolbar-actions .la-btn {
+    flex: 1;
   }
 }

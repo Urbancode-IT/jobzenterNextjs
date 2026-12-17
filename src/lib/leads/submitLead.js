@@ -36,10 +36,12 @@ export async function submitLeadToApi(payload, meta = {}) {
   });
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
+  const zenStatus = data?.zen_sync_status || data?.lead?.zen_sync_status;
+  const zenOk = zenStatus === "synced" || zenStatus === "duplicate";
+  if (!res.ok || !zenOk) {
     return {
       success: false,
-      error: data?.error || "Failed to save lead",
+      error: data?.error || "Failed to send enquiry to Zen",
       status: res.status,
       data,
     };
@@ -47,7 +49,7 @@ export async function submitLeadToApi(payload, meta = {}) {
 
   return {
     success: true,
-    duplicate: Boolean(data.duplicate),
+    duplicate: Boolean(data.duplicate) || zenStatus === "duplicate",
     lead: data.lead || data.data || null,
     data,
   };

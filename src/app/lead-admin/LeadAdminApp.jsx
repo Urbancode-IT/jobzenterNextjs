@@ -11,46 +11,27 @@ const STATUSES = ["pending", "contacted", "qualified", "converted", "closed", "s
 function formatDate(value) {
   if (!value) return "—";
   try {
-    return new Date(value).toLocaleString("en-IN", {
-      day: "2-digit",
-      month: "short",
+    return new Date(value).toLocaleString("en-US", {
+      month: "numeric",
+      day: "numeric",
       year: "numeric",
-      hour: "2-digit",
+      hour: "numeric",
       minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
     });
   } catch {
     return String(value);
   }
 }
 
-function StatusBadge({ value }) {
-  return <span className={`la-badge ${value || "pending"}`}>{value || "pending"}</span>;
+function captured(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text || "Not captured";
 }
 
-function SourceBars({ title, rows }) {
-  const max = Math.max(1, ...(rows || []).map((r) => r.count || 0));
-  return (
-    <div className="la-card la-source-card">
-      <h3>{title}</h3>
-      {!rows?.length ? (
-        <p className="la-empty">No data yet</p>
-      ) : (
-        rows.slice(0, 8).map((row) => (
-          <div className="la-bar-row" key={`${title}-${row.label}`}>
-            <div>
-              <div title={row.label} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {row.label}
-              </div>
-              <div className="la-bar-track">
-                <div className="la-bar-fill" style={{ width: `${(row.count / max) * 100}%` }} />
-              </div>
-            </div>
-            <strong>{row.count}</strong>
-          </div>
-        ))
-      )}
-    </div>
-  );
+function StatusBadge({ value }) {
+  return <span className={`la-badge ${value || "pending"}`}>{value || "pending"}</span>;
 }
 
 export default function LeadAdminApp() {
@@ -62,20 +43,12 @@ export default function LeadAdminApp() {
   const [loginError, setLoginError] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
 
-  const [tab, setTab] = useState("leads");
   const [stats, setStats] = useState(null);
-  const [events, setEvents] = useState([]);
   const [sources, setSources] = useState(null);
   const [leads, setLeads] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, limit: 20, total: 0, totalPages: 1 });
-  const [filters, setFilters] = useState({
-    q: "",
-    status: "",
-    course: "",
-    source: "",
-    from: "",
-    to: "",
-  });
+  const [search, setSearch] = useState("");
+  const [queryText, setQueryText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null);
@@ -86,6 +59,14 @@ export default function LeadAdminApp() {
     setToken(saved);
     setAuthReady(true);
   }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setQueryText(search.trim());
+      setPagination((p) => (p.page === 1 ? p : { ...p, page: 1 }));
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   const authHeaders = useMemo(
     () => ({
@@ -132,9 +113,7 @@ export default function LeadAdminApp() {
         page: String(pagination.page),
         limit: String(pagination.limit),
       });
-      Object.entries(filters).forEach(([k, v]) => {
-        if (v) query.set(k, v);
-      });
+      if (queryText) query.set("q", queryText);
 
       const [statsRes, leadsRes, sourcesRes] = await Promise.all([
         fetch("/api/admin/lead-stats", { headers: authHeaders }),
@@ -156,7 +135,6 @@ export default function LeadAdminApp() {
       if (!sourcesRes.ok) throw new Error(sourcesJson.error || "Failed to load sources");
 
       setStats(statsJson.stats);
-      setEvents(statsJson.events || []);
       setLeads(leadsJson.data || []);
       setPagination((p) => ({ ...p, ...(leadsJson.pagination || {}) }));
       setSources(sourcesJson.sources);
@@ -165,7 +143,7 @@ export default function LeadAdminApp() {
     } finally {
       setLoading(false);
     }
-  }, [token, authHeaders, filters, pagination.page, pagination.limit]);
+  }, [token, authHeaders, queryText, pagination.page, pagination.limit]);
 
   useEffect(() => {
     if (token) loadDashboard();
@@ -209,11 +187,9 @@ export default function LeadAdminApp() {
     }
   };
 
-  const exportLeads = async (format) => {
-    const query = new URLSearchParams({ format });
-    Object.entries(filters).forEach(([k, v]) => {
-      if (v) query.set(k, v);
-    });
+  const exportLeads = async () => {
+    const query = new URLSearchParams({ format: "csv" });
+    if (queryText) query.set("q", queryText);
     const res = await fetch(`/api/admin/export?${query}`, { headers: { Authorization: `Bearer ${token}` } });
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
@@ -224,10 +200,19 @@ export default function LeadAdminApp() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = format === "xlsx" ? "jobzenter-leads.xlsx" : "jobzenter-leads.csv";
+    a.download = "jobzenter-leads.csv";
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  const formButtonRows = useMemo(() => {
+    const rows = sources?.byFormButton || [];
+    const term = queryText.toLowerCase();
+    if (!term) return rows;
+    return rows.filter((row) =>
+      `${row.section || ""} ${row.form || ""} ${row.button || ""}`.toLowerCase().includes(term)
+    );
+  }, [sources, queryText]);
 
   if (!authReady) {
     return <div className="la-page">Loading…</div>;
@@ -287,9 +272,6 @@ export default function LeadAdminApp() {
     );
   }
 
-  const courseOptions = Array.from(new Set(leads.map((l) => l.course).filter(Boolean))).sort();
-  const sourceOptions = Array.from(new Set(leads.map((l) => l.lead_source).filter(Boolean))).sort();
-
   return (
     <div className="la-page">
       <div className="la-topbar">
@@ -300,41 +282,15 @@ export default function LeadAdminApp() {
             <p>PostgreSQL source of truth · Zen CRM dual-write</p>
           </div>
         </div>
-        <div className="la-toolbar">
-          <div className="la-tabs">
-            <button type="button" className={`la-tab ${tab === "leads" ? "active" : ""}`} onClick={() => setTab("leads")}>
-              Leads
-            </button>
-            <button
-              type="button"
-              className={`la-tab ${tab === "sources" ? "active" : ""}`}
-              onClick={() => setTab("sources")}
-            >
-              Lead sources
-            </button>
-          </div>
-          <button type="button" className="la-btn la-btn-ghost la-btn-sm" onClick={() => exportLeads("csv")}>
-            Export CSV
-          </button>
-          <button type="button" className="la-btn la-btn-secondary la-btn-sm" onClick={() => exportLeads("xlsx")}>
-            Export Excel
-          </button>
-          <button type="button" className="la-btn la-btn-ghost la-btn-sm" onClick={logout}>
-            Sign out
-          </button>
-        </div>
       </div>
 
       {error ? <div className="la-error">{error}</div> : null}
 
       <div className="la-stats">
         {[
-          ["Total Leads", stats?.total_leads],
+          ["Total enquiries", stats?.total_leads],
           ["Today", stats?.today_leads],
-          ["This Week", stats?.week_leads],
-          ["This Month", stats?.month_leads],
-          ["Pending", stats?.pending_leads],
-          ["Converted", stats?.converted_leads],
+          ["Form and button pairs", sources?.byFormButton?.length ?? 0],
         ].map(([label, value]) => (
           <div className="la-card la-stat" key={label}>
             <div className="label">{label}</div>
@@ -343,224 +299,179 @@ export default function LeadAdminApp() {
         ))}
       </div>
 
-      {events?.length ? (
-        <p className="la-events">
-          CTA events:{" "}
-          {events.map((e) => `${e.event_type.replace("_", " ")} ${e.count} (today ${e.today})`).join(" · ")}
-        </p>
-      ) : null}
+      <div className="la-toolbar-row">
+        <input
+          className="la-search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search section, form, button, name, or page"
+          aria-label="Search section, form, button, name, or page"
+        />
+        <div className="la-toolbar-actions">
+          <button type="button" className="la-btn la-btn-primary" onClick={exportLeads}>
+            Download CSV
+          </button>
+          <button type="button" className="la-btn la-btn-ghost" onClick={loadDashboard} disabled={loading}>
+            Refresh
+          </button>
+          <button type="button" className="la-btn la-btn-ghost" onClick={logout}>
+            Log out
+          </button>
+        </div>
+      </div>
 
-      {tab === "leads" ? (
-        <>
-          <div className="la-card la-filters">
-            <div className="la-field">
-              <label>Search</label>
-              <input
-                value={filters.q}
-                onChange={(e) => setFilters((f) => ({ ...f, q: e.target.value }))}
-                placeholder="Name, email, phone, course"
-              />
-            </div>
-            <div className="la-field">
-              <label>Status</label>
-              <select value={filters.status} onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))}>
-                <option value="">All</option>
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="la-field">
-              <label>Course</label>
-              <select value={filters.course} onChange={(e) => setFilters((f) => ({ ...f, course: e.target.value }))}>
-                <option value="">All</option>
-                {courseOptions.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="la-field">
-              <label>Source</label>
-              <select value={filters.source} onChange={(e) => setFilters((f) => ({ ...f, source: e.target.value }))}>
-                <option value="">All</option>
-                {sourceOptions.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="la-field">
-              <label>From</label>
-              <input type="date" value={filters.from} onChange={(e) => setFilters((f) => ({ ...f, from: e.target.value }))} />
-            </div>
-            <div className="la-field">
-              <label>To</label>
-              <input type="date" value={filters.to} onChange={(e) => setFilters((f) => ({ ...f, to: e.target.value }))} />
-            </div>
+      <section className="la-card la-table-card">
+        <div className="la-box-head">
+          <h2>Form and button</h2>
+        </div>
+        <div className="la-table-wrap">
+          <table className="la-table">
+            <thead>
+              <tr>
+                <th>Page section</th>
+                <th>Form</th>
+                <th>Button</th>
+                <th className="la-num">Leads</th>
+              </tr>
+            </thead>
+            <tbody>
+              {!formButtonRows.length ? (
+                <tr>
+                  <td colSpan={4}>
+                    <div className="la-empty">
+                      {loading ? "Loading…" : "No form and button data yet"}
+                    </div>
+                  </td>
+                </tr>
+              ) : (
+                formButtonRows.map((row) => (
+                  <tr key={`${row.section}-${row.form}-${row.button}`}>
+                    <td>{row.section}</td>
+                    <td>{row.form}</td>
+                    <td>{row.button}</td>
+                    <td className="la-num">{row.count}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="la-card la-table-card">
+        <div className="la-box-head">
+          <h2>All enquiries</h2>
+        </div>
+        <div className="la-table-wrap">
+          <table className="la-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Name</th>
+                <th>Page section</th>
+                <th>Form</th>
+                <th>Button</th>
+                <th>Page</th>
+                <th>Topic</th>
+              </tr>
+            </thead>
+            <tbody>
+              {!leads.length ? (
+                <tr>
+                  <td colSpan={7}>
+                    <div className="la-empty">
+                      {loading ? (
+                        "Loading enquiries…"
+                      ) : (
+                        <>
+                          <strong>No enquiries yet</strong>
+                          Submit an enquiry from the site to see it here.
+                        </>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ) : (
+                leads.map((lead) => (
+                  <tr key={lead.id} className="la-click-row" onClick={() => setSelected(lead)}>
+                    <td className="la-date">{formatDate(lead.submitted_at)}</td>
+                    <td>
+                      <strong>{lead.student_name}</strong>
+                      <div className="la-sub">{lead.email}</div>
+                      <div className="la-sub">{lead.phone}</div>
+                    </td>
+                    <td>{captured(lead.section_name)}</td>
+                    <td>{captured(lead.form_name)}</td>
+                    <td>{captured(lead.button_name)}</td>
+                    <td className="la-page-url" title={lead.page_url || ""}>
+                      {captured(lead.page_url)}
+                    </td>
+                    <td>{captured(lead.course)}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        <div className="la-pagination">
+          <span>
+            Page {pagination.page} of {pagination.totalPages} · {pagination.total} enquiries
+          </span>
+          <div className="la-pagination-btns">
             <button
               type="button"
-              className="la-btn la-btn-primary"
-              onClick={() => {
-                setPagination((p) => ({ ...p, page: 1 }));
-                loadDashboard();
-              }}
+              className="la-btn la-btn-ghost la-btn-sm"
+              disabled={pagination.page <= 1}
+              onClick={() => setPagination((p) => ({ ...p, page: Math.max(1, p.page - 1) }))}
             >
-              Apply
+              Previous
+            </button>
+            <button
+              type="button"
+              className="la-btn la-btn-ghost la-btn-sm"
+              disabled={pagination.page >= pagination.totalPages}
+              onClick={() => setPagination((p) => ({ ...p, page: p.page + 1 }))}
+            >
+              Next
             </button>
           </div>
-
-          <div className="la-card la-table-card">
-            <div className="la-table-wrap">
-              <table className="la-table">
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Phone</th>
-                    <th>Email</th>
-                    <th>Course</th>
-                    <th>Source</th>
-                    <th>Section</th>
-                    <th>Form / Button</th>
-                    <th>Date</th>
-                    <th>Status</th>
-                    <th>Zen</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {!leads.length ? (
-                    <tr>
-                      <td colSpan={11}>
-                        <div className="la-empty">
-                          {loading ? (
-                            "Loading leads…"
-                          ) : (
-                            <>
-                              <strong>No leads yet</strong>
-                              No leads match these filters. Submit an enquiry from the site to see it here.
-                            </>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ) : (
-                    leads.map((lead) => (
-                      <tr key={lead.id}>
-                        <td>
-                          <strong>{lead.student_name}</strong>
-                          <div className="la-id">#{lead.id}</div>
-                        </td>
-                        <td>{lead.phone}</td>
-                        <td>{lead.email}</td>
-                        <td>{lead.course || "—"}</td>
-                        <td>{lead.lead_source || "—"}</td>
-                        <td>{lead.section_name || "—"}</td>
-                        <td>
-                          {lead.form_name || "—"}
-                          {lead.button_name ? ` / ${lead.button_name}` : ""}
-                        </td>
-                        <td>{formatDate(lead.submitted_at)}</td>
-                        <td>
-                          <StatusBadge value={lead.status} />
-                        </td>
-                        <td>
-                          <StatusBadge value={lead.zen_sync_status} />
-                        </td>
-                        <td>
-                          <div className="la-actions">
-                            <button
-                              type="button"
-                              className="la-btn la-btn-ghost la-btn-sm"
-                              onClick={() => setSelected(lead)}
-                            >
-                              View
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-            <div className="la-pagination">
-              <span>
-                Page {pagination.page} of {pagination.totalPages} · {pagination.total} leads
-              </span>
-              <div className="la-pagination-btns">
-                <button
-                  type="button"
-                  className="la-btn la-btn-ghost la-btn-sm"
-                  disabled={pagination.page <= 1}
-                  onClick={() => setPagination((p) => ({ ...p, page: Math.max(1, p.page - 1) }))}
-                >
-                  Previous
-                </button>
-                <button
-                  type="button"
-                  className="la-btn la-btn-ghost la-btn-sm"
-                  disabled={pagination.page >= pagination.totalPages}
-                  onClick={() => setPagination((p) => ({ ...p, page: p.page + 1 }))}
-                >
-                  Next
-                </button>
-              </div>
-            </div>
-          </div>
-        </>
-      ) : (
-        <div className="la-sources">
-          <SourceBars title="By website page" rows={sources?.byPage} />
-          <SourceBars title="By page section" rows={sources?.bySection} />
-          <SourceBars title="By course" rows={sources?.byCourse} />
-          <SourceBars title="By form" rows={sources?.byForm} />
-          <SourceBars title="By button" rows={sources?.byButton} />
-          <SourceBars title="By campaign" rows={sources?.byCampaign} />
-          <SourceBars title="By lead source" rows={sources?.bySource} />
         </div>
-      )}
+      </section>
 
       {selected ? (
         <div className="la-drawer-backdrop" onClick={() => setSelected(null)}>
           <aside className="la-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="la-drawer-head">
-              <h3>Lead #{selected.id}</h3>
+              <h3>{selected.student_name}</h3>
               <button type="button" className="la-btn la-btn-ghost la-btn-sm" onClick={() => setSelected(null)}>
                 Close
               </button>
             </div>
             <dl>
+              <dt>Date</dt>
+              <dd>{formatDate(selected.submitted_at)}</dd>
               <dt>Name</dt>
               <dd>{selected.student_name}</dd>
               <dt>Phone</dt>
               <dd>{selected.phone}</dd>
               <dt>Email</dt>
               <dd>{selected.email}</dd>
-              <dt>Course</dt>
+              <dt>Topic</dt>
               <dd>{selected.course || "—"}</dd>
-              <dt>Source</dt>
-              <dd>{selected.lead_source || "—"}</dd>
-              <dt>Page</dt>
-              <dd>{selected.page_url || "—"}</dd>
-              <dt>Section</dt>
-              <dd>{selected.section_name || "—"}</dd>
+              <dt>Page section</dt>
+              <dd>{captured(selected.section_name)}</dd>
               <dt>Form</dt>
-              <dd>{selected.form_name || "—"}</dd>
+              <dd>{captured(selected.form_name)}</dd>
               <dt>Button</dt>
-              <dd>{selected.button_name || "—"}</dd>
-              <dt>Campaign</dt>
-              <dd>{selected.campaign || "—"}</dd>
+              <dd>{captured(selected.button_name)}</dd>
+              <dt>Page</dt>
+              <dd>{captured(selected.page_url)}</dd>
               <dt>Message</dt>
               <dd>{selected.message || "—"}</dd>
-              <dt>Submitted</dt>
-              <dd>{formatDate(selected.submitted_at)}</dd>
-              <dt>Zen ID</dt>
-              <dd>{selected.zen_lead_id || "—"}</dd>
+              <dt>Status</dt>
+              <dd>
+                <StatusBadge value={selected.status} />
+              </dd>
               <dt>Zen sync</dt>
               <dd>
                 <StatusBadge value={selected.zen_sync_status} />

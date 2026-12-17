@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { handlePostContact } from "@/server/routes/contactRoutes.js";
 import { sendAdminNotification, sendStudentConfirmation, isEmailConfigured } from "@/server/services/emailService.js";
 
+export const maxDuration = 30;
+
 export async function POST(request) {
   return handlePostContact(request);
 }

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { listEnquiries, createEnquiry } from "@/server/services/enquiryService.js";
-import { captureLead } from "@/server/services/leadService.js";
+import { captureLead, zenCardAccepted } from "@/server/services/leadService.js";
 import { authorizeAdminRequest } from "@/server/security/adminToken.js";
 import { enforceRateLimit } from "@/server/security/rateLimit.js";
 
@@ -76,33 +76,53 @@ export async function POST(request) {
       };
     }
 
+    if (!phone) {
+      return NextResponse.json(
+        { error: "phone is required to send the enquiry to Zen" },
+        { status: 400 }
+      );
+    }
+
     let lead = null;
-    if (phone) {
-      try {
-        const capture = await captureLead(
-          {
-            studentName: name,
-            email,
-            phone,
-            course: subject || "Compiler Enquiry",
-            message: message || null,
-            leadSource: "Website",
-            source: "Website",
-            lead_source: "Website",
-            pageUrl: body.pageUrl,
-            sectionName: body.sectionName || "compiler",
-            formName: body.formName || "compiler-lead-capture",
-            buttonName: body.buttonName || "Start Coding",
-            campaign: body.campaign,
-            idempotencyKey: body.idempotencyKey,
-          },
-          // Compiler sign-ups aren't course enquiries, so no enquiry-confirmation email.
-          { syncZen: true, sendConfirmation: false }
-        );
-        lead = capture.lead;
-      } catch (leadErr) {
-        console.error("[POST /api/enquiries] lead capture:", leadErr.message);
-      }
+    try {
+      const capture = await captureLead(
+        {
+          studentName: name,
+          email,
+          phone,
+          course: subject || "Compiler Enquiry",
+          message: message || null,
+          leadSource: "Website",
+          source: "Website",
+          lead_source: "Website",
+          pageUrl: body.pageUrl,
+          sectionName: body.sectionName || "compiler",
+          formName: body.formName || "compiler-lead-capture",
+          buttonName: body.buttonName || "Start Coding",
+          campaign: body.campaign,
+          idempotencyKey: body.idempotencyKey,
+        },
+        // Compiler sign-ups aren't course enquiries, so no enquiry-confirmation email.
+        { syncZen: true, sendConfirmation: false }
+      );
+      lead = capture.lead;
+    } catch (leadErr) {
+      console.error("[POST /api/enquiries] lead capture:", leadErr.message);
+      return NextResponse.json(
+        { error: leadErr.message || "Failed to send enquiry to Zen" },
+        { status: leadErr.status || 502 }
+      );
+    }
+
+    if (!zenCardAccepted(lead)) {
+      return NextResponse.json(
+        {
+          error: lead?.zen_error || "Failed to send enquiry to Zen",
+          data: row,
+          lead,
+        },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({ data: row, lead }, { status: 201 });

@@ -104,17 +104,6 @@ const ReachUs = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      Swal.fire({
-        title: "Mail setup missing",
-        text: "Please configure NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY in .env.local",
-        icon: "error",
-        background: "#242424",
-        color: "#ffffff",
-        confirmButtonText: "OK",
-      });
-      return;
-    }
 
     setIsSending(true);
     try {
@@ -130,7 +119,6 @@ const ReachUs = () => {
         form.message || "-",
       ].join("\n");
 
-      // Central Postgres + Zen dual-write (non-blocking for EmailJS success path)
       const leadResult = await submitLeadToApi(
         {
           name: fullName,
@@ -147,63 +135,67 @@ const ReachUs = () => {
         }
       );
       if (!leadResult.success) {
-        console.error("Lead capture failed:", leadResult.error);
+        throw new Error(leadResult.error || "Failed to send enquiry to Zen");
       }
 
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          // Primary variables used by current Reach Us templates
-          first_name: form.firstName,
-          last_name: form.lastName,
-          from_email: form.email,
-          phone: form.phone,
-          subject: form.subject,
-          message: reachUsMessage,
-          source: "reach-us",
-          // Compatibility aliases so legacy/enroll templates can render values
-          full_name: fullName,
-          name: fullName,
-          from_name: fullName,
-          email: form.email,
-          reply_to: form.email,
-          mobile: form.phone,
-          user_query: form.message,
-          course: form.subject || "General Enquiry",
-          pincode: "-",
-          interested_country: "-",
-          education: "-",
-          preferred_mode: "Contact Form",
-        },
-        {
-          publicKey: EMAILJS_PUBLIC_KEY,
-        }
-      );
-      if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-          {
-            to_email: form.email,
-            to_name: `${form.firstName} ${form.lastName}`.trim(),
-            first_name: form.firstName,
-            last_name: form.lastName,
-            from_email: form.email,
-            email: form.email,
-            reply_to: form.email,
-            phone: form.phone,
-            subject: form.subject,
-            message: reachUsMessage,
-            source: "reach-us",
-            full_name: fullName,
-            name: fullName,
-            from_name: fullName,
-          },
-          {
-            publicKey: EMAILJS_PUBLIC_KEY,
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        try {
+          await emailjs.send(
+            EMAILJS_SERVICE_ID,
+            EMAILJS_TEMPLATE_ID,
+            {
+              first_name: form.firstName,
+              last_name: form.lastName,
+              from_email: form.email,
+              phone: form.phone,
+              subject: form.subject,
+              message: reachUsMessage,
+              source: "reach-us",
+              full_name: fullName,
+              name: fullName,
+              from_name: fullName,
+              email: form.email,
+              reply_to: form.email,
+              mobile: form.phone,
+              user_query: form.message,
+              course: form.subject || "General Enquiry",
+              pincode: "-",
+              interested_country: "-",
+              education: "-",
+              preferred_mode: "Contact Form",
+            },
+            {
+              publicKey: EMAILJS_PUBLIC_KEY,
+            }
+          );
+          if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
+            await emailjs.send(
+              EMAILJS_SERVICE_ID,
+              EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+              {
+                to_email: form.email,
+                to_name: `${form.firstName} ${form.lastName}`.trim(),
+                first_name: form.firstName,
+                last_name: form.lastName,
+                from_email: form.email,
+                email: form.email,
+                reply_to: form.email,
+                phone: form.phone,
+                subject: form.subject,
+                message: reachUsMessage,
+                source: "reach-us",
+                full_name: fullName,
+                name: fullName,
+                from_name: fullName,
+              },
+              {
+                publicKey: EMAILJS_PUBLIC_KEY,
+              }
+            );
           }
-        );
+        } catch (emailErr) {
+          console.error("Reach Us email failed after Zen sync:", emailErr);
+        }
       }
 
       Swal.fire({

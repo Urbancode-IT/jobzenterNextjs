@@ -441,6 +441,57 @@ export function getBrochureAdminHtml(record) {
 }
 
 
+// —— Generic website lead: Admin HTML Notification Template ——
+export function getLeadAdminHtml(lead) {
+  const studentName = lead.student_name || lead.studentName || lead.name || "—";
+  const course = lead.course || "General Enquiry";
+  const message = escapeHtml(lead.message || "—").replace(/\n/g, "<br/>");
+
+  return `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>New Lead – Jobzenter</title></head>
+<body style="margin:0; padding:0; background:#f0f0f0; font-family: 'Segoe UI', Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f0f0f0; padding: 32px 16px;">
+    <tr><td align="center">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px; width:100%; background:#ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.06);">
+        <tr>
+          <td style="background: linear-gradient(135deg, ${PALE} 0%, #fff9c4 100%); padding: 24px 28px; text-align: center; border-bottom: 4px solid ${YELLOW};">
+            <a href="${SITE_URL}" target="_blank" rel="noopener"><img src="${LOGO_URL}" alt="Jobzenter" width="140" height="auto" style="display:block; margin:0 auto; max-height: 44px; width: auto;" /></a>
+            <p style="margin: 12px 0 0 0; font-size: 13px; color: ${TEXT_MUTED}; font-weight: 600;">New Lead – ${escapeHtml(course)}</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 28px 28px 32px 28px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse: collapse;">
+              ${twoColRow("Student Name", studentName)}
+              ${twoColRowLink("Email", lead.email, lead.email ? `mailto:${lead.email}` : "")}
+              ${twoColRow("Phone", lead.phone)}
+              ${twoColRow("Course", course)}
+              ${lead.mode ? twoColRow("Mode", lead.mode) : ""}
+              ${lead.pincode ? twoColRow("Pincode", lead.pincode) : ""}
+              ${lead.form_name ? twoColRow("Form", lead.form_name) : ""}
+              ${lead.zen_lead_id ? twoColRow("Zen Lead ID", lead.zen_lead_id) : ""}
+              <tr>
+                <td style="padding: 12px 16px 12px 0; font-size: 13px; font-weight: 700; color: ${TEXT}; vertical-align: top; width: 140px; ${ROW_BORDER}">Message</td>
+                <td style="padding: 12px 0; font-size: 14px; color: ${TEXT}; line-height: 1.5; ${ROW_BORDER}">${message}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding: 14px 28px; background: #fafafa; border-top: 1px solid ${BORDER}; font-size: 11px; color: ${TEXT_MUTED}; text-align: center;">
+            Jobzenter &middot; <a href="${SITE_URL}" style="color: ${YELLOW}; text-decoration: none; font-weight: 500;">jobzenter.in</a>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
+
+
 // —— Generic lead acknowledgement (sent to the person who submitted any website form) ——
 export function getLeadAcknowledgementHtml(lead) {
   const name = lead.student_name || lead.studentName || lead.name || "there";

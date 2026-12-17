@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { query } from "@/lib/db";
 import { submitZenLead } from "@/server/services/zenLeadService.js";
-import { sendLeadAcknowledgement, isEmailConfigured } from "@/server/services/emailService.js";
+import { sendLeadAcknowledgement, sendLeadAdminNotification, isEmailConfigured } from "@/server/services/emailService.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_COURSE = "General Enquiry";
@@ -174,6 +174,11 @@ async function updateZenResult(leadId, patch) {
 /**
  * Push a stored lead to Zen CRM and update sync fields.
  */
+export function zenCardAccepted(lead) {
+  const status = lead?.zen_sync_status;
+  return status === "synced" || status === "duplicate";
+}
+
 export async function syncLeadToZen(lead) {
   try {
     const result = await submitZenLead({
@@ -212,6 +217,14 @@ export async function syncLeadToZen(lead) {
   }
 }
 
+async function syncLeadToZenWithRetry(lead) {
+  let updated = await syncLeadToZen(lead);
+  if (updated?.zen_sync_status === "failed") {
+    updated = await syncLeadToZen(updated);
+  }
+  return updated;
+}
+
 // In-memory idempotency cache for fast deduplication (active even if DB is temporarily unreachable)
 const inMemoryIdempotencyCache = new Map();
 const IDEMPOTENCY_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -243,35 +256,63 @@ function setCachedLead(key, lead) {
 export async function captureLead(rawBody, { syncZen = true, sendConfirmation = true } = {}) {
   const result = await captureLeadCore(rawBody, { syncZen });
 
-  // Instant acknowledgement to the person who submitted the form (new leads only).
+  // Instant acknowledgement to the user + Jobzenter admin inbox (new leads only).
   if (sendConfirmation && !result.duplicate && result.lead?.email) {
-    await sendLeadConfirmationSafely(result.lead);
+    const zenOk =
+      !syncZen ||
+      result.lead?.zen_sync_status === "synced" ||
+      result.lead?.zen_sync_status === "duplicate";
+    if (zenOk) {
+      await sendLeadEmailsSafely(result.lead);
+    }
   }
   return result;
 }
 
-const CONFIRMATION_TIMEOUT_MS = 8000;
+const CONFIRMATION_TIMEOUT_MS = 20000;
 
 /** Never lets an email problem break lead capture; bounded wait so serverless doesn't drop the send. */
-async function sendLeadConfirmationSafely(lead) {
+async function sendLeadEmailsSafely(lead) {
   if (!isEmailConfigured()) {
-    console.warn("[captureLead] SMTP not configured — confirmation email skipped.");
+    console.warn("[captureLead] SMTP not configured — enquiry emails skipped.");
     return;
   }
   let timer;
   try {
     await Promise.race([
-      sendLeadAcknowledgement(lead),
+      Promise.allSettled([
+        sendLeadAcknowledgement(lead),
+        sendLeadAdminNotification(lead),
+      ]).then((results) => {
+        const userResult = results[0];
+        const adminResult = results[1];
+        if (userResult.status === "fulfilled") {
+          console.info("[captureLead] User confirmation email sent.");
+        } else {
+          console.error(
+            "[captureLead] User confirmation email failed:",
+            userResult.reason?.message || userResult.reason
+          );
+        }
+        if (adminResult.status === "fulfilled") {
+          console.info("[captureLead] Admin new-lead email sent.");
+        } else {
+          console.error(
+            "[captureLead] Admin new-lead email failed:",
+            adminResult.reason?.message || adminResult.reason
+          );
+        }
+      }),
       new Promise((_, reject) => {
         timer = setTimeout(
-          () => reject(new Error("confirmation email timed out")),
+          () => reject(new Error("enquiry emails timed out")),
           CONFIRMATION_TIMEOUT_MS
         );
       }),
     ]);
   } catch (err) {
     console.error(
-      "[captureLead] Confirmation email failed:",
+      "[captureLead] Enquiry emails failed:",
       err?.code === "EAUTH" ? "SMTP login rejected (check SMTP_USER / app password)." : err?.message
     );
   } finally {
@@ -284,7 +325,16 @@ async function captureLeadCore(rawBody, { syncZen = true } = {}) {
 
   const cached = getCachedLead(data.idempotencyKey);
   if (cached) {
-    return { lead: cached, duplicate: true, created: false, db_saved: Boolean(cached.id) };
+    let lead = cached;
+    if (
+      syncZen &&
+      lead.id &&
+      (lead.zen_sync_status === "pending" || lead.zen_sync_status === "failed")
+    ) {
+      lead = await syncLeadToZenWithRetry(lead);
+      setCachedLead(data.idempotencyKey, lead);
+    }
+    return { lead, duplicate: true, created: false, db_saved: Boolean(lead.id) };
   }
 
   let existing = null;
@@ -301,7 +351,7 @@ async function captureLeadCore(rawBody, { syncZen = true } = {}) {
       syncZen &&
       (existing.zen_sync_status === "pending" || existing.zen_sync_status === "failed")
     ) {
-      lead = await syncLeadToZen(existing);
+      lead = await syncLeadToZenWithRetry(existing);
     }
     setCachedLead(data.idempotencyKey, lead);
     return { lead, duplicate: true, created: false, db_saved: true };
@@ -340,7 +390,7 @@ async function captureLeadCore(rawBody, { syncZen = true } = {}) {
       zen_sync_status: "pending",
       zen_error: null,
     };
-    try {
+    const pushSynthetic = async () => {
       const result = await submitZenLead({
         name: syntheticLead.student_name,
         email: syntheticLead.email,
@@ -357,14 +407,22 @@ async function captureLeadCore(rawBody, { syncZen = true } = {}) {
       });
       syntheticLead.zen_lead_id = result.lead_id;
       syntheticLead.zen_sync_status = "synced";
+      syntheticLead.zen_error = null;
+    };
+    try {
+      await pushSynthetic();
     } catch (zenErr) {
-      const msg = String(zenErr.message || "Zen sync failed");
-      if (/duplicate key|unique constraint|idx_leads_unique_name_mobile_course|already exists/i.test(msg)) {
-        syntheticLead.zen_sync_status = "duplicate";
-      } else {
-        syntheticLead.zen_sync_status = "failed";
+      try {
+        await pushSynthetic();
+      } catch (retryErr) {
+        const msg = String(retryErr.message || zenErr.message || "Zen sync failed");
+        if (/duplicate key|unique constraint|idx_leads_unique_name_mobile_course|already exists/i.test(msg)) {
+          syntheticLead.zen_sync_status = "duplicate";
+        } else {
+          syntheticLead.zen_sync_status = "failed";
+        }
+        syntheticLead.zen_error = msg;
       }
-      syntheticLead.zen_error = msg;
     }
     setCachedLead(data.idempotencyKey, syntheticLead);
     return {
@@ -389,14 +447,14 @@ async function captureLeadCore(rawBody, { syncZen = true } = {}) {
       syncZen &&
       (raced.zen_sync_status === "pending" || raced.zen_sync_status === "failed")
     ) {
-      updated = await syncLeadToZen(raced);
+      updated = await syncLeadToZenWithRetry(raced);
     }
     setCachedLead(data.idempotencyKey, updated);
     return { lead: updated, duplicate: true, created: false, db_saved: true };
   }
 
   if (syncZen) {
-    lead = await syncLeadToZen(lead);
+    lead = await syncLeadToZenWithRetry(lead);
   }
 
   setCachedLead(data.idempotencyKey, lead);
@@ -448,7 +506,7 @@ function buildLeadFilters(searchParams) {
     params.push(`%${q}%`);
     const i = params.length;
     where.push(
-      `(student_name ILIKE $${i} OR email ILIKE $${i} OR phone ILIKE $${i} OR course ILIKE $${i} OR COALESCE(message,'') ILIKE $${i})`
+      `(student_name ILIKE $${i} OR email ILIKE $${i} OR phone ILIKE $${i} OR course ILIKE $${i} OR COALESCE(message,'') ILIKE $${i} OR COALESCE(section_name,'') ILIKE $${i} OR COALESCE(form_name,'') ILIKE $${i} OR COALESCE(button_name,'') ILIKE $${i} OR COALESCE(page_url,'') ILIKE $${i})`
     );
   }
 
@@ -513,7 +571,7 @@ export async function getLeadStats() {
 }
 
 export async function getLeadSources() {
-  const [byPage, bySection, byCourse, byForm, byButton, byCampaign, bySource] =
+  const [byPage, bySection, byCourse, byForm, byButton, byCampaign, bySource, byFormButton] =
     await Promise.all([
       query(
         `SELECT COALESCE(page_url, 'unknown') AS label, COUNT(*)::int AS count
@@ -543,6 +601,17 @@ export async function getLeadSources() {
         `SELECT COALESCE(lead_source, 'unknown') AS label, COUNT(*)::int AS count
          FROM leads GROUP BY 1 ORDER BY count DESC LIMIT 50`
       ),
+      query(
+        `SELECT
+           COALESCE(NULLIF(section_name, ''), 'Not captured') AS section,
+           COALESCE(NULLIF(form_name, ''), 'Not captured') AS form,
+           COALESCE(NULLIF(button_name, ''), 'Not captured') AS button,
+           COUNT(*)::int AS count
+         FROM leads
+         GROUP BY 1, 2, 3
+         ORDER BY count DESC, 1, 2, 3
+         LIMIT 200`
+      ),
     ]);
 
   return {
@@ -553,6 +622,7 @@ export async function getLeadSources() {
     byButton: byButton.rows,
     byCampaign: byCampaign.rows,
     bySource: bySource.rows,
+    byFormButton: byFormButton.rows,
   };
 }
 
@@ -574,5 +644,5 @@ export async function exportLeads(searchParams = {}) {
 export async function retryZenSync(id) {
   const lead = await getLeadById(id);
   if (!lead) return null;
-  return syncLeadToZen(lead);
+  return syncLeadToZenWithRetry(lead);
 }

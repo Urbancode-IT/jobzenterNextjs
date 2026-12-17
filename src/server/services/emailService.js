@@ -7,6 +7,7 @@ import {
   getBrochureStudentHtml,
   getBrochureAdminHtml,
   getLeadAcknowledgementHtml,
+  getLeadAdminHtml,
 } from "./emailTemplates.js";
 
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || process.env.SMTP_USER || "admin@jobzenter.in";
@@ -250,6 +251,38 @@ export async function sendLeadAcknowledgement(lead) {
       : "Thank you for contacting Jobzenter",
     text,
     html: getLeadAcknowledgementHtml(lead),
+  });
+}
+
+/**
+ * Notify Jobzenter/admin that a new website enquiry arrived.
+ * @param {{ student_name?: string, email?: string, phone?: string, course?: string, form_name?: string, zen_lead_id?: string }} lead
+ */
+export async function sendLeadAdminNotification(lead) {
+  const studentName = String(lead.student_name || lead.studentName || lead.name || "Student").trim();
+  const course = String(lead.course || "General Enquiry").trim();
+  const adminRecipients = Array.from(
+    new Set(["admin@jobzenter.in", "jobzenter24@gmail.com", ADMIN_EMAIL].filter(Boolean))
+  );
+
+  await getTransporter().sendMail({
+    from: FROM_EMAIL ? `"${FROM_NAME}" <${FROM_EMAIL}>` : FROM_NAME,
+    to: adminRecipients,
+    replyTo: lead.email || ADMIN_EMAIL,
+    subject: `[Jobzenter New Lead] ${course} – ${studentName}`,
+    text: [
+      "New website lead:",
+      `Name: ${studentName}`,
+      `Email: ${lead.email || "-"}`,
+      `Phone: ${lead.phone || "-"}`,
+      `Course: ${course}`,
+      `Form: ${lead.form_name || "-"}`,
+      `Zen Lead ID: ${lead.zen_lead_id || "-"}`,
+      "",
+      "Message:",
+      lead.message || "-",
+    ].join("\n"),
+    html: getLeadAdminHtml(lead),
   });
 }
 

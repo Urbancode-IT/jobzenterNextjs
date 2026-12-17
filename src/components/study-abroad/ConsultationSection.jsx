@@ -58,14 +58,6 @@ const ConsultationSection = ({ location = "chennai" }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      setStatus({
-        type: "error",
-        message:
-          "Mail setup missing. Add NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY.",
-      });
-      return;
-    }
     setLoading(true);
     setStatus({ type: "loading", message: "Sending..." });
     const fullMessage = [
@@ -96,46 +88,52 @@ const ConsultationSection = ({ location = "chennai" }) => {
         }
       );
       if (!leadResult.success) {
-        console.error("Lead capture failed:", leadResult.error);
+        throw new Error(leadResult.error || "Failed to send enquiry to Zen");
       }
 
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          first_name: formData.name,
-          last_name: "",
-          from_email: formData.email,
-          phone: formData.phone,
-          subject: "Study Abroad - Free Consultation",
-          message: fullMessage,
-          source: "consultation",
-          country: formData.preferredCountry || "-",
-          education_level: formData.educationLevel || "-",
-          preferred_course: formData.preferredCourse || "-",
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      );
-      if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-          {
-            to_email: formData.email,
-            to_name: formData.name,
-            first_name: formData.name,
-            last_name: "",
-            from_email: formData.email,
-            phone: formData.phone,
-            subject: "Study Abroad - Free Consultation",
-            message: fullMessage,
-            source: "consultation",
-            country: formData.preferredCountry || "-",
-            education_level: formData.educationLevel || "-",
-            preferred_course: formData.preferredCourse || "-",
-          },
-          { publicKey: EMAILJS_PUBLIC_KEY }
-        );
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        try {
+          await emailjs.send(
+            EMAILJS_SERVICE_ID,
+            EMAILJS_TEMPLATE_ID,
+            {
+              first_name: formData.name,
+              last_name: "",
+              from_email: formData.email,
+              phone: formData.phone,
+              subject: "Study Abroad - Free Consultation",
+              message: fullMessage,
+              source: "consultation",
+              country: formData.preferredCountry || "-",
+              education_level: formData.educationLevel || "-",
+              preferred_course: formData.preferredCourse || "-",
+            },
+            { publicKey: EMAILJS_PUBLIC_KEY }
+          );
+          if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
+            await emailjs.send(
+              EMAILJS_SERVICE_ID,
+              EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+              {
+                to_email: formData.email,
+                to_name: formData.name,
+                first_name: formData.name,
+                last_name: "",
+                from_email: formData.email,
+                phone: formData.phone,
+                subject: "Study Abroad - Free Consultation",
+                message: fullMessage,
+                source: "consultation",
+                country: formData.preferredCountry || "-",
+                education_level: formData.educationLevel || "-",
+                preferred_course: formData.preferredCourse || "-",
+              },
+              { publicKey: EMAILJS_PUBLIC_KEY }
+            );
+          }
+        } catch (emailErr) {
+          console.error("Consultation email failed after Zen sync:", emailErr);
+        }
       }
       setStatus({ type: "success", message: "Thank you! Our study abroad experts will contact you within 24 hours." });
       setFormData({ name: "", email: "", phone: "", preferredCountry: "", educationLevel: "", preferredCourse: "", message: "" });

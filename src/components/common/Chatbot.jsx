@@ -194,8 +194,6 @@ function Chatbot() {
 
         const formattedPhone = formatPhone(currentInput);
         addMessage('user', currentInput);
-        setShowThankYou(true);
-        setStep(4);
         setInput('');
         setSending(true);
         setError('');
@@ -231,15 +229,21 @@ function Chatbot() {
             }
           );
           if (!leadResult.success) {
-            console.error('Lead capture failed:', leadResult.error);
+            throw new Error(leadResult.error || 'Failed to send enquiry to Zen');
           }
 
-          // Keep EmailJS notifications working
-          const res = await sendEmail(enquiryData);
-          console.log('Email Sent:', res);
+          setShowThankYou(true);
+          setStep(4);
+
+          try {
+            const res = await sendEmail(enquiryData);
+            console.log('Email Sent:', res);
+          } catch (sendErr) {
+            console.error('EmailJS Error:', sendErr);
+          }
         } catch (sendErr) {
-          console.error('EmailJS Error:', sendErr);
-          throw sendErr; // rethrow to be handled by outer catch
+          console.error('Lead capture failed:', sendErr);
+          throw sendErr;
         }
       }
     } catch (e) {

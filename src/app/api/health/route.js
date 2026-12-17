@@ -1,4 +1,5 @@
 import { query } from "@/lib/db";
+import { formatDbError } from "@/lib/db/errors.js";
 
 /**
  * GET /api/health
@@ -19,7 +20,7 @@ export async function GET() {
         ok: false,
         service: "jobzenter-api",
         db: "error",
-        error: err.message,
+        error: formatDbError(err),
         timestamp: new Date().toISOString(),
       },
       { status: 503 }

@@ -84,14 +84,6 @@ const StudyAbroadEnquiryModal = ({
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
-    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-      setStatus({
-        type: "error",
-        message:
-          "Mail setup missing. Add NEXT_PUBLIC_EMAILJS_SERVICE_ID, NEXT_PUBLIC_EMAILJS_TEMPLATE_ID, and NEXT_PUBLIC_EMAILJS_PUBLIC_KEY.",
-      });
-      return;
-    }
 
     setLoading(true);
     setStatus({ type: "loading", message: "Sending your enquiry..." });
@@ -145,26 +137,32 @@ const StudyAbroadEnquiryModal = ({
         }
       );
       if (!leadResult.success) {
-        console.error("Lead capture failed:", leadResult.error);
+        throw new Error(leadResult.error || "Failed to send enquiry to Zen");
       }
 
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        emailPayload,
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      );
-      if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
-        await emailjs.send(
-          EMAILJS_SERVICE_ID,
-          EMAILJS_AUTO_REPLY_TEMPLATE_ID,
-          {
-            ...emailPayload,
-            to_email: formData.email,
-            to_name: formData.name,
-          },
-          { publicKey: EMAILJS_PUBLIC_KEY }
-        );
+      if (EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_PUBLIC_KEY) {
+        try {
+          await emailjs.send(
+            EMAILJS_SERVICE_ID,
+            EMAILJS_TEMPLATE_ID,
+            emailPayload,
+            { publicKey: EMAILJS_PUBLIC_KEY }
+          );
+          if (EMAILJS_AUTO_REPLY_TEMPLATE_ID) {
+            await emailjs.send(
+              EMAILJS_SERVICE_ID,
+              EMAILJS_AUTO_REPLY_TEMPLATE_ID,
+              {
+                ...emailPayload,
+                to_email: formData.email,
+                to_name: formData.name,
+              },
+              { publicKey: EMAILJS_PUBLIC_KEY }
+            );
+          }
+        } catch (emailErr) {
+          console.error("Study abroad email failed after Zen sync:", emailErr);
+        }
       }
       setStatus({
         type: "success",

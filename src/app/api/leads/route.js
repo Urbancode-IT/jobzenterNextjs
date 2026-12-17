@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
-import { captureLead } from "@/server/services/leadService.js";
+import { captureLead, zenCardAccepted } from "@/server/services/leadService.js";
 import { enforceRateLimit } from "@/server/security/rateLimit.js";
+
+export const maxDuration = 30;
 
 /**
  * POST /api/leads
@@ -23,6 +25,20 @@ export async function POST(request) {
 
   try {
     const result = await captureLead(body, { syncZen: true });
+    if (!zenCardAccepted(result.lead)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: result.lead?.zen_error || "Failed to send enquiry to Zen",
+          duplicate: result.duplicate,
+          created: result.created,
+          lead: result.lead,
+          zen_sync_status: result.lead?.zen_sync_status,
+          zen_lead_id: result.lead?.zen_lead_id ?? null,
+        },
+        { status: 502 }
+      );
+    }
     return NextResponse.json(
       {
         success: true,

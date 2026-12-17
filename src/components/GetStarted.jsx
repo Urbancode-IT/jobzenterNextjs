@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { IoChevronDown } from "react-icons/io5";
 import "./GetStarted.css";
 import { sendEmail } from "../lib/emailjsClient";
+import { submitLeadToApi } from "../lib/leads/submitLead";
 
 const GetStarted = () => {
   const [form, setForm] = useState({
@@ -59,7 +60,29 @@ const GetStarted = () => {
     };
 
     try {
-      await sendEmail(templateParams);
+      const leadResult = await submitLeadToApi(
+        {
+          name: templateParams.name,
+          email: templateParams.email,
+          phone: templateParams.phone,
+          course: templateParams.course || "General Enquiry",
+          message: "Submitted via Get Started form",
+        },
+        {
+          sectionName: "get-started",
+          formName: "get-started-form",
+          buttonName: "Get Started",
+          leadSource: "get-started",
+        }
+      );
+      if (!leadResult.success) {
+        throw new Error(leadResult.error || "Failed to send enquiry to Zen");
+      }
+      try {
+        await sendEmail(templateParams);
+      } catch (emailErr) {
+        console.error(emailErr);
+      }
       setSuccess("Thanks! We received your request — we'll be in touch soon.");
       setForm({ service: "", name: "", phone: "", email: "" });
     } catch (err) {

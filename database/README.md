@@ -25,7 +25,7 @@
    To show the airplane graphic in Study Abroad emails, add your image as `public/study-abroad-airplane.png`. It will be used in the email header (e.g. `https://jobzenter.in/study-abroad-airplane.png` when deployed).
 
 6. **Run the app**  
-   `npm run dev`  
+   `npm run dev` starts the local PostgreSQL instance on port `5434` when it is installed at `%USERPROFILE%\pgsql-17`. After a PC restart, that database is otherwise stopped and Lead Admin shows **Failed to load stats**.  
    - Health: [http://localhost:3000/api/health](http://localhost:3000/api/health)  
    - Enquiries: [http://localhost:3000/api/enquiries](http://localhost:3000/api/enquiries) (GET list, POST create)  
    - Leads: `POST /api/leads` – central Postgres + Zen dual-write  

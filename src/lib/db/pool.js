@@ -1,5 +1,6 @@
 import pg from "pg";
 import { getDbConfig } from "./config.js";
+import { wrapDbError } from "./errors.js";
 
 const { Pool } = pg;
 
@@ -32,9 +33,28 @@ export function getPool() {
  * @param {Array} [params] - Query parameters
  * @returns {Promise<pg.QueryResult>}
  */
+function isTransientDbError(err) {
+  const message = String(err?.message || err?.cause?.message || "");
+  const code = String(err?.code || "");
+  return (
+    /Connection terminated|ECONNRESET|ECONNREFUSED|ETIMEDOUT|timeout/i.test(message) ||
+    ["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "57P01"].includes(code)
+  );
+}
+
 export async function query(text, params = []) {
-  const client = getPool();
-  return client.query(text, params);
+  try {
+    const client = getPool();
+    return await client.query(text, params);
+  } catch (err) {
+    if (!isTransientDbError(err)) throw wrapDbError(err);
+    try {
+      const client = getPool();
+      return await client.query(text, params);
+    } catch (retryErr) {
+      throw wrapDbError(retryErr);
+    }
+  }
 }
 
 /**
@@ -43,7 +63,11 @@ export async function query(text, params = []) {
  * @returns {Promise<pg.PoolClient>}
  */
 export async function getClient() {
-  return getPool().connect();
+  try {
+    return await getPool().connect();
+  } catch (err) {
+    throw wrapDbError(err);
+  }
 }
 
 export default { getPool, query, getClient };

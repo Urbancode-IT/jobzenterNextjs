@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { sendBrochureEmails, isEmailConfigured } from "@/server/services/emailService.js";
-import { captureLead } from "@/server/services/leadService.js";
+import { captureLead, zenCardAccepted } from "@/server/services/leadService.js";
 import { getWebsiteCourseAlias } from "@/lib/externalCourseAliases.js";
 import { enforceRateLimit } from "@/server/security/rateLimit.js";
+
+export const maxDuration = 30;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -93,7 +95,20 @@ export async function POST(request) {
 
   const zenLeadId = capture.lead?.zen_lead_id ?? null;
   const zenSync = capture.lead?.zen_sync_status;
-  const zenOk = zenSync === "synced" || zenSync === "duplicate";
+  const zenOk = zenCardAccepted(capture.lead);
+  if (!zenOk) {
+    return NextResponse.json(
+      {
+        success: false,
+        error: capture.lead?.zen_error || "Failed to send enquiry to Zen",
+        zen: false,
+        zen_sync_status: zenSync,
+        lead_id: zenLeadId,
+        pg_lead_id: capture.lead?.id ?? null,
+      },
+      { status: 502 }
+    );
+  }
 
   const emailConfigured = isEmailConfigured();
 

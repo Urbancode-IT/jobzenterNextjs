@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
-import { captureLead } from "@/server/services/leadService.js";
+import { captureLead, zenCardAccepted } from "@/server/services/leadService.js";
 import { enforceRateLimit } from "@/server/security/rateLimit.js";
+
+export const maxDuration = 30;
 
 /**
  * POST /api/external-enrollment
  * Dual-write: PostgreSQL leads (source of truth) + Zen CRM.
- * Postgres success is enough for HTTP success; Zen failures are tracked on the lead.
+ * Success requires Zen to accept the card.
  */
 export async function POST(request) {
   const limited = enforceRateLimit(request, {
@@ -32,22 +34,33 @@ export async function POST(request) {
       { syncZen: true }
     );
 
-    const zenOk =
-      result.lead?.zen_sync_status === "synced" ||
-      result.lead?.zen_sync_status === "duplicate";
+    const zenOk = zenCardAccepted(result.lead);
+    if (!zenOk) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: result.lead?.zen_error || "Failed to send enquiry to Zen",
+          lead_id: result.lead?.zen_lead_id ?? null,
+          pg_lead_id: result.lead?.id ?? null,
+          duplicate: result.duplicate,
+          zen_sync_status: result.lead?.zen_sync_status,
+          zen: false,
+        },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
-      message: zenOk
-        ? result.lead?.zen_sync_status === "duplicate"
+      message:
+        result.lead?.zen_sync_status === "duplicate"
           ? "We already have your enquiry. Our team will follow up soon."
-          : "Lead submitted successfully"
-        : "Enquiry saved. Our team will follow up shortly.",
+          : "Lead submitted successfully",
       lead_id: result.lead?.zen_lead_id ?? null,
       pg_lead_id: result.lead?.id ?? null,
       duplicate: result.duplicate,
       zen_sync_status: result.lead?.zen_sync_status,
-      zen: zenOk,
+      zen: true,
     });
   } catch (err) {
     const status = err.status || 500;
